@@ -4,6 +4,8 @@ const path = require('path');
 const crypto = require('crypto');
 const {
   GRADES,
+  initDb,
+  isPostgresEnabled,
   readData,
   writeData,
   computeStrengthReport,
@@ -118,7 +120,11 @@ const server = http.createServer(async (req, res) => {
   try {
     // API Routes
     if (pathname === '/api/health' && req.method === 'GET') {
-      return sendJson(res, 200, { ok: true, grades: GRADES });
+      return sendJson(res, 200, {
+        ok: true,
+        database: isPostgresEnabled() ? 'postgresql' : 'local-json',
+        grades: GRADES
+      });
     }
 
     // Auth Routes
@@ -265,7 +271,7 @@ const server = http.createServer(async (req, res) => {
       if (newEnquiry.status === 'Admitted') {
         data.settings.lastStrengthUpdated = formatNowStamp();
       }
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 201, { enquiry: newEnquiry });
     }
 
@@ -291,7 +297,7 @@ const server = http.createServer(async (req, res) => {
       if (existing.status !== updated.status && (existing.status === 'Admitted' || updated.status === 'Admitted')) {
         data.settings.lastStrengthUpdated = formatNowStamp();
       }
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, { enquiry: updated });
     }
 
@@ -308,7 +314,7 @@ const server = http.createServer(async (req, res) => {
       if (removed.status === 'Admitted') {
         data.settings.lastStrengthUpdated = formatNowStamp();
       }
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -352,7 +358,7 @@ const server = http.createServer(async (req, res) => {
       data.tcs.push(newTc);
       const targetCycle = data.strengthCycles.find(c => c.id === cycleId);
       if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 201, { tc: newTc });
     }
 
@@ -378,7 +384,7 @@ const server = http.createServer(async (req, res) => {
       data.tcs[idx] = updated;
       const targetCycle = data.strengthCycles.find(c => c.id === updated.cycleId);
       if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, { tc: updated });
     }
 
@@ -393,7 +399,7 @@ const server = http.createServer(async (req, res) => {
       const removed = data.tcs.splice(idx, 1)[0];
       const targetCycle = data.strengthCycles.find(c => c.id === removed.cycleId);
       if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -420,7 +426,7 @@ const server = http.createServer(async (req, res) => {
       const data = readData();
       const newCycle = createNextStrengthCycle(data);
       newCycle.lastUpdated = formatNowStamp();
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 201, {
         ...computeStrengthReport(data, newCycle.id),
         cycles: data.strengthCycles.map(c => ({
@@ -462,7 +468,7 @@ const server = http.createServer(async (req, res) => {
 
       cycle.lastUpdated = formatNowStamp();
       data.settings.lastStrengthUpdated = cycle.lastUpdated;
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, {
         ...computeStrengthReport(data, cycle.id),
         cycles: data.strengthCycles.map(c => ({
@@ -510,7 +516,7 @@ const server = http.createServer(async (req, res) => {
         createdAt: new Date().toISOString()
       };
       data.users.push(newUser);
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 201, { user: sanitizeUser(newUser) });
     }
 
@@ -529,7 +535,7 @@ const server = http.createServer(async (req, res) => {
       if (body.password && String(body.password).length >= 4) {
         user.passwordHash = hashPassword(String(body.password));
       }
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, { user: sanitizeUser(user) });
     }
 
@@ -545,7 +551,7 @@ const server = http.createServer(async (req, res) => {
       const idx = data.users.findIndex(u => u.id === id);
       if (idx === -1) return sendJson(res, 404, { error: 'User not found' });
       data.users.splice(idx, 1);
-      writeData(data);
+      await writeData(data);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -568,6 +574,13 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
-  console.log(`MVM Admission Enquiry & School Strength App running at http://localhost:${PORT}`);
-});
+initDb()
+  .then(() => {
+    server.listen(PORT, () => {
+      console.log(`MVM Admission Enquiry & School Strength App running at http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error('Failed to initialize database:', err);
+    process.exit(1);
+  });

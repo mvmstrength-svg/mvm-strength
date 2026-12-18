@@ -1,9 +1,29 @@
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const { Pool } = require('pg');
 
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'school_data.json');
+const DATABASE_URL = process.env.DATABASE_URL || '';
+
+let pool = null;
+let cachedData = null;
+
+function isPostgresEnabled() {
+  return Boolean(DATABASE_URL);
+}
+
+function getPool() {
+  if (!pool && DATABASE_URL) {
+    const isLocal = DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1');
+    pool = new Pool({
+      connectionString: DATABASE_URL,
+      ssl: isLocal ? false : { rejectUnauthorized: false }
+    });
+  }
+  return pool;
+}
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -182,17 +202,73 @@ function migrateDataStructure(data) {
   return changed;
 }
 
-function readData() {
+async function initDb() {
+  if (isPostgresEnabled()) {
+    const pgPool = getPool();
+    await pgPool.query(`
+      CREATE TABLE IF NOT EXISTS app_state (
+        key TEXT PRIMARY KEY,
+        data JSONB NOT NULL,
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+    `);
+    const res = await pgPool.query('SELECT data FROM app_state WHERE key = $1', ['school_data']);
+    if (res.rows.length > 0) {
+      cachedData = res.rows[0].data;
+    } else {
+      // Seed from local file if present, otherwise DEFAULT_SEED
+      if (fs.existsSync(DATA_FILE)) {
+        cachedData = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+      } else {
+        cachedData = JSON.parse(JSON.stringify(DEFAULT_SEED));
+      }
+      migrateDataStructure(cachedData);
+      await pgPool.query(
+        'INSERT INTO app_state (key, data, updated_at) VALUES ($1, $2::jsonb, NOW())',
+        ['school_data', JSON.stringify(cachedData)]
+      );
+    }
+    if (migrateDataStructure(cachedData)) {
+      await writeData(cachedData);
+    }
+    console.log('Connected to PostgreSQL database (persistent storage active).');
+    return;
+  }
+
   ensureDataFile();
   const raw = fs.readFileSync(DATA_FILE, 'utf8');
-  const data = JSON.parse(raw);
-  if (migrateDataStructure(data)) {
-    writeData(data);
+  cachedData = JSON.parse(raw);
+  if (migrateDataStructure(cachedData)) {
+    await writeData(cachedData);
   }
-  return data;
+  console.log('Using local JSON storage (set DATABASE_URL for PostgreSQL).');
 }
 
-function writeData(data) {
+function readData() {
+  if (cachedData) {
+    return cachedData;
+  }
+  ensureDataFile();
+  const raw = fs.readFileSync(DATA_FILE, 'utf8');
+  cachedData = JSON.parse(raw);
+  if (migrateDataStructure(cachedData)) {
+    writeData(cachedData);
+  }
+  return cachedData;
+}
+
+async function writeData(data) {
+  cachedData = data;
+  if (isPostgresEnabled()) {
+    const pgPool = getPool();
+    await pgPool.query(
+      `INSERT INTO app_state (key, data, updated_at)
+       VALUES ($1, $2::jsonb, NOW())
+       ON CONFLICT (key) DO UPDATE SET data = EXCLUDED.data, updated_at = NOW()`,
+      ['school_data', JSON.stringify(data)]
+    );
+    return;
+  }
   ensureDataFile();
   const tmpFile = `${DATA_FILE}.tmp`;
   fs.writeFileSync(tmpFile, JSON.stringify(data, null, 2), 'utf8');
@@ -378,6 +454,8 @@ function createNextStrengthCycle(data) {
 
 module.exports = {
   GRADES,
+  initDb,
+  isPostgresEnabled,
   readData,
   writeData,
   computeStrengthReport,
