@@ -1,0 +1,821 @@
+const GRADES = [
+  'Pre-KG', 'LKG', 'UKG', 'I', 'II', 'III', 'IV', 'V',
+  'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'
+];
+
+let state = {
+  user: null,
+  dashboard: null,
+  enquiries: [],
+  nextSrNo: 201,
+  strength: null
+};
+
+// Utilities
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+async function api(url, options = {}) {
+  const res = await fetch(url, {
+    headers: { 'Content-Type': 'application/json' },
+    ...options
+  });
+  const data = await res.json();
+  if (res.status === 401 && !url.startsWith('/api/auth/')) {
+    showLoginScreen();
+    throw new Error('Session expired. Please sign in.');
+  }
+  if (!res.ok) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+function isAdmin() {
+  return state.user && state.user.role === 'admin';
+}
+
+function showLoginScreen() {
+  state.user = null;
+  document.getElementById('appShell').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+}
+
+function applyRoleUI() {
+  const admin = isAdmin();
+  const badge = document.getElementById('currentUserBadge');
+  badge.innerHTML = `
+    <span>${escapeHtml(state.user.name)}</span>
+    <span class="role-tag ${admin ? 'role-admin' : 'role-staff'}">${escapeHtml(state.user.role)}</span>
+  `;
+  document.getElementById('btnManageUsers').style.display = admin ? 'inline-flex' : 'none';
+  document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
+  document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
+
+  // Staff only sees Admission Enquiry; Admin sees Dashboard, Admission Enquiry, and School Strength
+  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
+}
+
+function showAppShell(user) {
+  state.user = user;
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'flex';
+  applyRoleUI();
+  switchTab(isAdmin() ? 'dashboard' : 'enquiries');
+}
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function statusBadge(status) {
+  const map = {
+    'New': 'badge-new',
+    'Follow-up': 'badge-followup',
+    'Admitted': 'badge-admitted',
+    'Closed': 'badge-closed'
+  };
+  return `<span class="badge ${map[status] || 'badge-muted'}">${escapeHtml(status)}</span>`;
+}
+
+// Initialize Grade Dropdowns
+function populateGradeSelects() {
+  const filterGrade = document.getElementById('enqFilterGrade');
+  const formGrade = document.getElementById('fGrade');
+  for (const g of GRADES) {
+    filterGrade.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
+    formGrade.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
+  }
+}
+
+// Navigation Tabs
+function switchTab(tabName) {
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll('.tab-panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+  });
+  if (tabName === 'dashboard') loadDashboard();
+  if (tabName === 'enquiries') loadEnquiries();
+  if (tabName === 'strength') loadStrength();
+}
+
+// DASHBOARD
+async function loadDashboard() {
+  const data = await api('/api/dashboard');
+  state.dashboard = data;
+
+  const { strength, enquiryStats } = data;
+  document.getElementById('dashLastUpdated').textContent = `Updated: ${strength.lastUpdated}`;
+
+  const kpis = [
+    {
+      label: '25-26 Strength',
+      value: strength.totals.prev25_26,
+      sub: `TC Confirm: ${strength.totals.tcConfirm}`
+    },
+    {
+      label: '26-27 Overall Strength',
+      value: strength.totals.overall26_27,
+      sub: `New Admn: ${strength.totals.newAdmn26_27}`
+    },
+    {
+      label: 'Total Enquiries',
+      value: enquiryStats.total,
+      sub: `Walk-in: ${enquiryStats.byType['Walk-in'] || 0} • Phone: ${enquiryStats.byType['Telephonic'] || 0}`
+    },
+    {
+      label: 'Admitted (26-27)',
+      value: enquiryStats.byStatus.Admitted || 0,
+      sub: `Pending Follow-ups: ${(enquiryStats.byStatus.New || 0) + (enquiryStats.byStatus['Follow-up'] || 0)}`
+    },
+    {
+      label: 'TC Summary Total',
+      value: strength.tcSummary.total,
+      sub: `Applied: ${strength.tcSummary.tcApplied} • XII-TC: ${strength.tcSummary.xiiTc}`
+    }
+  ];
+
+  document.getElementById('dashboardKpis').innerHTML = kpis.map(k => `
+    <div class="kpi-card">
+      <div class="kpi-label">${k.label}</div>
+      <div class="kpi-value">${k.value}</div>
+      <div class="kpi-sub">${k.sub}</div>
+    </div>
+  `).join('');
+
+  // Chart
+  const maxVal = Math.max(
+    10,
+    ...strength.rows.map(r => Math.max(r.prev25_26, r.overall26_27))
+  );
+  const chartHtml = `
+    <div class="chart-legend">
+      <span><span class="legend-dot" style="background:#f59e0b"></span>25-26 Strength</span>
+      <span><span class="legend-dot" style="background:#2563eb"></span>26-27 Overall Strength</span>
+    </div>
+    ${strength.rows.map(r => `
+      <div class="chart-row">
+        <div class="chart-grade">${r.grade}</div>
+        <div class="chart-bars">
+          <div class="bar-track"><div class="bar-fill-prev" style="width:${(r.prev25_26 / maxVal) * 100}%"></div></div>
+          <div class="bar-track"><div class="bar-fill-next" style="width:${(r.overall26_27 / maxVal) * 100}%"></div></div>
+        </div>
+        <div class="chart-nums">${r.prev25_26} → <strong>${r.overall26_27}</strong></div>
+      </div>
+    `).join('')}
+  `;
+  document.getElementById('strengthChart').innerHTML = chartHtml;
+
+  // Enquiry Breakdown
+  const statuses = ['New', 'Follow-up', 'Admitted', 'Closed'];
+  document.getElementById('enquiryBreakdown').innerHTML = statuses.map(s => `
+    <div class="breakdown-item">
+      <span>${statusBadge(s)}</span>
+      <strong>${enquiryStats.byStatus[s] || 0}</strong>
+    </div>
+  `).join('');
+
+  // Recent Enquiries
+  const enqRes = await api('/api/enquiries');
+  const recent = enqRes.enquiries.slice(0, 5);
+  document.getElementById('recentEnquiriesList').innerHTML = recent.length
+    ? recent.map(e => `
+      <div class="recent-item">
+        <div>
+          <strong>#${e.srNo} ${escapeHtml(e.childName)}</strong>
+          <div style="font-size:12px;color:#64748b">Grade ${escapeHtml(e.admissionSoughtIn)} • ${escapeHtml(e.fatherMobile || e.motherMobile || '—')}</div>
+        </div>
+        ${statusBadge(e.status)}
+      </div>
+    `).join('')
+    : '<p style="color:#64748b;font-size:13px;">No enquiries yet.</p>';
+}
+
+// ADMISSION ENQUIRIES
+async function loadEnquiries() {
+  const data = await api('/api/enquiries');
+  state.enquiries = data.enquiries;
+  state.nextSrNo = data.nextSrNo;
+  renderEnquiriesTable();
+}
+
+function getFilteredEnquiries() {
+  const q = document.getElementById('enqSearch').value.trim().toLowerCase();
+  const grade = document.getElementById('enqFilterGrade').value;
+  const status = document.getElementById('enqFilterStatus').value;
+  const type = document.getElementById('enqFilterType').value;
+
+  return state.enquiries.filter(e => {
+    if (grade && e.admissionSoughtIn !== grade) return false;
+    if (status && e.status !== status) return false;
+    if (type && e.enquiryType !== type) return false;
+    if (q) {
+      const hay = [
+        e.srNo, e.childName, e.fatherName, e.motherName,
+        e.fatherMobile, e.motherMobile, e.areaLocality, e.previousSchooling
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderEnquiriesTable() {
+  const list = getFilteredEnquiries();
+  const tbody = document.getElementById('enquiriesTbody');
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:28px;color:#64748b;">No matching enquiries found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(e => {
+    const filledFollowUps = (e.followUps || []).filter(f => f.date || f.response || f.observation).length;
+    const dob = (e.dobDay && e.dobMonth && e.dobYear) ? `${e.dobDay}/${e.dobMonth}/${e.dobYear}` : '—';
+    return `
+      <tr>
+        <td data-label="Sr. No"><strong>#${e.srNo}</strong></td>
+        <td data-label="Date">${escapeHtml(e.date)}</td>
+        <td data-label="Child Name">
+          <strong>${escapeHtml(e.childName)}</strong>
+          <div style="font-size:12px;color:#64748b">${escapeHtml(e.sex)} • DOB: ${escapeHtml(dob)}</div>
+        </td>
+        <td data-label="Grade"><strong>${escapeHtml(e.admissionSoughtIn)}</strong></td>
+        <td data-label="Type">${escapeHtml(e.enquiryType)}</td>
+        <td data-label="Parents &amp; Mobile">
+          <div>${escapeHtml(e.fatherName || '—')} ${e.fatherMobile ? `(${escapeHtml(e.fatherMobile)})` : ''}</div>
+          <div style="font-size:12px;color:#64748b">${escapeHtml(e.motherName || '—')} ${e.motherMobile ? `(${escapeHtml(e.motherMobile)})` : ''}</div>
+        </td>
+        <td data-label="Area / School">
+          <div>${escapeHtml(e.areaLocality || '—')}</div>
+          <div style="font-size:12px;color:#64748b">${escapeHtml(e.previousSchooling || '—')} • ${escapeHtml(e.dayScholarOrHostel)}</div>
+        </td>
+        <td data-label="Follow-ups">${filledFollowUps} / 4</td>
+        <td data-label="Status">
+          ${statusBadge(e.status)}
+          ${e.enteredBy ? `<div style="font-size:11px;color:#64748b;margin-top:3px;">By: ${escapeHtml(e.enteredBy)}</div>` : ''}
+        </td>
+        <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
+          <button class="btn btn-sm btn-outline" onclick="openEditEnquiry('${e.id}')">Edit</button>
+          <button class="btn btn-sm btn-outline" onclick="printSingleEnquiry('${e.id}')">Print</button>
+          ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteEnquiry('${e.id}')">Delete</button>` : ''}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+// Modal Open / Close / Save
+function renderFollowUpInputs(followUps = []) {
+  const tbody = document.getElementById('followUpRows');
+  tbody.innerHTML = [0, 1, 2, 3].map(idx => {
+    const f = followUps[idx] || { date: '', response: '', observation: '' };
+    return `
+      <tr>
+        <td><strong>Follow up ${idx + 1}</strong></td>
+        <td><input type="date" class="input fu-date" data-idx="${idx}" value="${escapeHtml(f.date)}" /></td>
+        <td><input type="text" class="input fu-response" data-idx="${idx}" value="${escapeHtml(f.response)}" placeholder="Parent response" /></td>
+        <td><input type="text" class="input fu-obs" data-idx="${idx}" value="${escapeHtml(f.observation)}" placeholder="Staff observation" /></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function autoCalculateAge() {
+  const d = parseInt(document.getElementById('fDobDay').value, 10);
+  const m = parseInt(document.getElementById('fDobMonth').value, 10);
+  const y = parseInt(document.getElementById('fDobYear').value, 10);
+  if (!d || !m || !y || y < 1995 || y > 2030) return;
+
+  const dob = new Date(y, m - 1, d);
+  const ref = new Date();
+  if (isNaN(dob.getTime())) return;
+
+  let years = ref.getFullYear() - dob.getFullYear();
+  let months = ref.getMonth() - dob.getMonth();
+  if (ref.getDate() < dob.getDate()) months -= 1;
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+  if (years >= 0) {
+    document.getElementById('fAgeYears').value = years;
+    document.getElementById('fAgeMonths').value = months;
+  }
+}
+
+async function openNewEnquiryModal() {
+  const data = await api('/api/enquiries');
+  state.nextSrNo = data.nextSrNo;
+
+  document.getElementById('modalTitle').textContent = 'New Enquiry Form';
+  document.getElementById('enqId').value = '';
+  document.getElementById('enquiryForm').reset();
+  document.getElementById('fSrNo').value = state.nextSrNo;
+  document.getElementById('fAcademicYear').value = '2026-2027';
+  document.getElementById('fDate').value = new Date().toISOString().slice(0, 10);
+  renderFollowUpInputs();
+  document.getElementById('enquiryModal').classList.add('open');
+}
+
+window.openEditEnquiry = function(id) {
+  const e = state.enquiries.find(item => item.id === id);
+  if (!e) return;
+
+  document.getElementById('modalTitle').textContent = `Edit Enquiry #${e.srNo}`;
+  document.getElementById('enqId').value = e.id;
+  document.getElementById('fSrNo').value = e.srNo;
+  document.getElementById('fAcademicYear').value = e.academicYear || '2026-2027';
+  document.getElementById('fDate').value = e.date || '';
+  document.getElementById('fChildName').value = e.childName || '';
+
+  const typeRadio = document.querySelector(`input[name="enquiryType"][value="${e.enquiryType}"]`);
+  if (typeRadio) typeRadio.checked = true;
+
+  document.getElementById('fDobDay').value = e.dobDay || '';
+  document.getElementById('fDobMonth').value = e.dobMonth || '';
+  document.getElementById('fDobYear').value = e.dobYear || '';
+  document.getElementById('fAgeYears').value = e.ageYears ?? '';
+  document.getElementById('fAgeMonths').value = e.ageMonths ?? '';
+
+  const sexRadio = document.querySelector(`input[name="sex"][value="${e.sex}"]`);
+  if (sexRadio) sexRadio.checked = true;
+
+  document.getElementById('fGrade').value = e.admissionSoughtIn || 'Pre-KG';
+  document.getElementById('fFatherName').value = e.fatherName || '';
+  document.getElementById('fMotherName').value = e.motherName || '';
+  document.getElementById('fFatherOcc').value = e.fatherOccupation || '';
+  document.getElementById('fMotherOcc').value = e.motherOccupation || '';
+  document.getElementById('fFatherMobile').value = e.fatherMobile || '';
+  document.getElementById('fMotherMobile').value = e.motherMobile || '';
+  document.getElementById('fArea').value = e.areaLocality || '';
+  document.getElementById('fBoarding').value = e.dayScholarOrHostel || 'Day Scholar';
+  document.getElementById('fPrevSchool').value = e.previousSchooling || '';
+  document.getElementById('fSource').value = e.referralSource || '';
+  document.getElementById('fStatus').value = e.status || 'New';
+
+  renderFollowUpInputs(e.followUps);
+  document.getElementById('enquiryModal').classList.add('open');
+};
+
+function closeEnquiryModal() {
+  document.getElementById('enquiryModal').classList.remove('open');
+}
+
+async function saveEnquiryForm(ev) {
+  ev.preventDefault();
+  const id = document.getElementById('enqId').value;
+
+  const followUps = [0, 1, 2, 3].map(idx => ({
+    date: document.querySelector(`.fu-date[data-idx="${idx}"]`).value,
+    response: document.querySelector(`.fu-response[data-idx="${idx}"]`).value.trim(),
+    observation: document.querySelector(`.fu-obs[data-idx="${idx}"]`).value.trim()
+  }));
+
+  const payload = {
+    srNo: Number(document.getElementById('fSrNo').value),
+    academicYear: document.getElementById('fAcademicYear').value.trim(),
+    date: document.getElementById('fDate').value,
+    childName: document.getElementById('fChildName').value.trim(),
+    enquiryType: document.querySelector('input[name="enquiryType"]:checked')?.value || 'Walk-in',
+    dobDay: document.getElementById('fDobDay').value.trim(),
+    dobMonth: document.getElementById('fDobMonth').value.trim(),
+    dobYear: document.getElementById('fDobYear').value.trim(),
+    ageYears: document.getElementById('fAgeYears').value,
+    ageMonths: document.getElementById('fAgeMonths').value,
+    sex: document.querySelector('input[name="sex"]:checked')?.value || 'Female',
+    admissionSoughtIn: document.getElementById('fGrade').value,
+    fatherName: document.getElementById('fFatherName').value.trim(),
+    motherName: document.getElementById('fMotherName').value.trim(),
+    fatherOccupation: document.getElementById('fFatherOcc').value.trim(),
+    motherOccupation: document.getElementById('fMotherOcc').value.trim(),
+    fatherMobile: document.getElementById('fFatherMobile').value.trim(),
+    motherMobile: document.getElementById('fMotherMobile').value.trim(),
+    areaLocality: document.getElementById('fArea').value.trim(),
+    dayScholarOrHostel: document.getElementById('fBoarding').value,
+    previousSchooling: document.getElementById('fPrevSchool').value.trim(),
+    referralSource: document.getElementById('fSource').value,
+    status: document.getElementById('fStatus').value,
+    followUps
+  };
+
+  if (id) {
+    await api(`/api/enquiries/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    showToast('Enquiry updated');
+  } else {
+    await api('/api/enquiries', { method: 'POST', body: JSON.stringify(payload) });
+    showToast('New enquiry saved');
+  }
+
+  closeEnquiryModal();
+  await loadEnquiries();
+  if (document.getElementById('tab-dashboard').classList.contains('active')) {
+    loadDashboard();
+  }
+}
+
+window.deleteEnquiry = async function(id) {
+  if (!confirm('Delete this enquiry record?')) return;
+  await api(`/api/enquiries/${id}`, { method: 'DELETE' });
+  showToast('Enquiry deleted');
+  await loadEnquiries();
+};
+
+window.printSingleEnquiry = function(id) {
+  const e = state.enquiries.find(item => item.id === id);
+  if (!e) return;
+
+  const chk = (cond) => cond ? '[✓]' : '[ ]';
+  const container = document.getElementById('enquiryPrintSheet');
+  container.innerHTML = `
+    <div class="p-form-box">
+      <div class="p-form-header">
+        <div>
+          <strong>MAHARISHI VIDYA MANDIR</strong><br/>
+          <small>Knowledge is Structured in Consciousness</small>
+        </div>
+        <div class="p-form-title">Enquiry Form</div>
+        <div style="text-align:right;font-size:13px;">
+          Sr. No.: <strong>${escapeHtml(e.srNo)}</strong><br/>
+          Academic Year: <strong>${escapeHtml(e.academicYear)}</strong><br/>
+          Date: <strong>${escapeHtml(e.date)}</strong>
+        </div>
+      </div>
+
+      <table class="p-form-grid">
+        <tr><td style="width:200px;">Name of Child</td><td>: <span class="p-line">${escapeHtml(e.childName)}</span></td></tr>
+        <tr><td>Enquiry Type</td><td>: Telephonic Enquiry ${chk(e.enquiryType === 'Telephonic')} &nbsp;&nbsp; Walk in Enquiry ${chk(e.enquiryType === 'Walk-in')}</td></tr>
+        <tr><td>Date of Birth</td><td>: Day [${escapeHtml(e.dobDay)}] &nbsp; Month [${escapeHtml(e.dobMonth)}] &nbsp; Year [${escapeHtml(e.dobYear)}]</td></tr>
+        <tr><td>Age</td><td>: Years [${escapeHtml(e.ageYears)}] &nbsp; Months [${escapeHtml(e.ageMonths)}]</td></tr>
+        <tr><td>Sex</td><td>: Male ${chk(e.sex === 'Male')} &nbsp;&nbsp; Female ${chk(e.sex === 'Female')}</td></tr>
+        <tr><td>Admission sought in</td><td>: <span class="p-line">${escapeHtml(e.admissionSoughtIn)}</span></td></tr>
+        <tr><td>Father's Name</td><td>: <span class="p-line">${escapeHtml(e.fatherName)}</span></td></tr>
+        <tr><td>Mother's Name</td><td>: <span class="p-line">${escapeHtml(e.motherName)}</span></td></tr>
+        <tr><td>Occupation</td><td>: Father <span class="p-line" style="min-width:130px;">${escapeHtml(e.fatherOccupation)}</span> &nbsp; Mother <span class="p-line" style="min-width:130px;">${escapeHtml(e.motherOccupation)}</span></td></tr>
+        <tr><td>Mobile No.</td><td>: Father <span class="p-line" style="min-width:130px;">${escapeHtml(e.fatherMobile)}</span> &nbsp; Mother <span class="p-line" style="min-width:130px;">${escapeHtml(e.motherMobile)}</span></td></tr>
+        <tr><td>Area / Locality</td><td>: <span class="p-line">${escapeHtml(e.areaLocality)}</span></td></tr>
+        <tr><td>Day Scholar / Hostel</td><td>: <span class="p-line">${escapeHtml(e.dayScholarOrHostel)}</span></td></tr>
+        <tr><td>Previous Schooling</td><td>: <span class="p-line">${escapeHtml(e.previousSchooling)}</span></td></tr>
+        <tr><td colspan="2" style="padding-top:10px;">
+          How did you come to know about our school ?<br/>
+          Newspaper Advertisement ${chk(e.referralSource === 'Newspaper Advertisement')} &nbsp;
+          Social media ${chk(e.referralSource === 'Social media')} &nbsp;
+          Friend or Acquaintance ${chk(e.referralSource === 'Friend or Acquaintance')} &nbsp;
+          Others ${chk(e.referralSource === 'Others')}
+        </td></tr>
+      </table>
+
+      <table class="p-followup">
+        <thead>
+          <tr><th style="width:110px;"></th><th style="width:120px;">Date</th><th>Response</th><th>Observation</th></tr>
+        </thead>
+        <tbody>
+          ${[0, 1, 2, 3].map(i => {
+            const f = (e.followUps && e.followUps[i]) || {};
+            return `<tr><td>Follow up ${i + 1}</td><td>${escapeHtml(f.date || '')}</td><td>${escapeHtml(f.response || '')}</td><td>${escapeHtml(f.observation || '')}</td></tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  document.body.classList.add('printing-enquiry');
+  window.print();
+  setTimeout(() => document.body.classList.remove('printing-enquiry'), 300);
+};
+
+// SCHOOL STRENGTH
+async function loadStrength() {
+  const data = await api('/api/strength');
+  state.strength = data;
+  renderStrengthTable();
+}
+
+function recalculateStrengthDraft() {
+  const tbody = document.getElementById('strengthTbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  const syncChecked = document.getElementById('toggleSyncAdmitted').checked;
+
+  let totalPrev = 0;
+  let totalTc = 0;
+  let totalNew = 0;
+  let totalOverall = 0;
+
+  const draft = rows.map(tr => ({
+    grade: tr.dataset.grade,
+    prev25_26: Math.max(0, Number(tr.querySelector('.inp-prev').value) || 0),
+    tcConfirm: Math.max(0, Number(tr.querySelector('.inp-tc').value) || 0),
+    manualNewAdmn: Math.max(0, Number(tr.querySelector('.inp-new').value) || 0),
+    admittedFromEnquiries: Number(tr.dataset.admitted || 0)
+  }));
+
+  draft.forEach((curr, i) => {
+    const promoted = i === 0 ? 0 : Math.max(0, draft[i - 1].prev25_26 - draft[i - 1].tcConfirm);
+    const syncedNew = syncChecked ? curr.admittedFromEnquiries : 0;
+    const newAdmn = curr.manualNewAdmn + syncedNew;
+    const overall = promoted + newAdmn;
+
+    totalPrev += curr.prev25_26;
+    totalTc += curr.tcConfirm;
+    totalNew += newAdmn;
+    totalOverall += overall;
+
+    const tr = rows[i];
+    tr.querySelector('.overall-val').textContent = overall;
+    tr.querySelector('.overall-sub').textContent = `Promoted: ${promoted} + New: ${newAdmn}`;
+    tr.querySelector('.print-prev').textContent = curr.prev25_26;
+    tr.querySelector('.print-tc').textContent = curr.tcConfirm;
+    tr.querySelector('.print-new').textContent = newAdmn;
+  });
+
+  document.getElementById('totPrev').textContent = totalPrev;
+  document.getElementById('totTc').textContent = totalTc;
+  document.getElementById('totNew').textContent = totalNew;
+  document.getElementById('totOverall').textContent = totalOverall;
+
+  const tcApplied = Math.max(0, Number(document.getElementById('inputTcApplied').value) || 0);
+  const xiiTc = Math.max(0, Number(document.getElementById('inputXiiTc').value) || 0);
+  document.getElementById('tcSummaryTotal').textContent = tcApplied + xiiTc;
+  document.getElementById('printTcApplied').textContent = tcApplied;
+  document.getElementById('printXiiTc').textContent = xiiTc;
+}
+
+function renderStrengthTable() {
+  const s = state.strength;
+  document.getElementById('strengthUpdatedText').textContent = `Updated as on ${s.lastUpdated}`;
+  document.getElementById('toggleSyncAdmitted').checked = s.syncAdmittedFromEnquiries;
+
+  const tbody = document.getElementById('strengthTbody');
+  tbody.innerHTML = s.rows.map(r => `
+    <tr data-grade="${r.grade}" data-admitted="${r.admittedFromEnquiries}">
+      <td class="col-grade">${r.grade}</td>
+      <td>
+        <input type="number" min="0" class="strength-input inp-prev" value="${r.prev25_26}" />
+        <span class="print-only print-prev">${r.prev25_26}</span>
+      </td>
+      <td>
+        <input type="number" min="0" class="strength-input inp-tc" value="${r.tcConfirm}" />
+        <span class="print-only print-tc">${r.tcConfirm}</span>
+      </td>
+      <td>
+        <div class="new-admn-wrap">
+          <input type="number" min="0" class="strength-input inp-new" value="${r.manualNewAdmn}" />
+          ${r.admittedFromEnquiries > 0 && s.syncAdmittedFromEnquiries
+            ? `<span class="admitted-chip" title="From Admitted Enquiries">+${r.admittedFromEnquiries} enq</span>`
+            : ''}
+        </div>
+        <span class="print-only print-new">${r.newAdmn26_27}</span>
+      </td>
+      <td class="col-overall">
+        <span class="overall-val">${r.overall26_27}</span>
+        <span class="overall-sub">Promoted: ${r.promotedFromPrev} + New: ${r.newAdmn26_27}</span>
+      </td>
+    </tr>
+  `).join('');
+
+  document.getElementById('strengthTfoot').innerHTML = `
+    <tr>
+      <td>TOTAL</td>
+      <td id="totPrev">${s.totals.prev25_26}</td>
+      <td id="totTc">${s.totals.tcConfirm}</td>
+      <td id="totNew">${s.totals.newAdmn26_27}</td>
+      <td class="col-overall-total" id="totOverall">${s.totals.overall26_27}</td>
+    </tr>
+  `;
+
+  document.getElementById('inputTcApplied').value = s.tcSummary.tcApplied;
+  document.getElementById('inputXiiTc').value = s.tcSummary.xiiTc;
+  document.getElementById('tcSummaryTotal').textContent = s.tcSummary.total;
+  document.getElementById('printTcApplied').textContent = s.tcSummary.tcApplied;
+  document.getElementById('printXiiTc').textContent = s.tcSummary.xiiTc;
+
+  tbody.querySelectorAll('.strength-input').forEach(inp => {
+    inp.disabled = !isAdmin();
+    inp.addEventListener('input', recalculateStrengthDraft);
+  });
+  document.getElementById('inputTcApplied').disabled = !isAdmin();
+  document.getElementById('inputXiiTc').disabled = !isAdmin();
+  document.getElementById('toggleSyncAdmitted').disabled = !isAdmin();
+}
+
+async function saveStrength() {
+  const rows = Array.from(document.getElementById('strengthTbody').querySelectorAll('tr'));
+  const grades = rows.map(tr => ({
+    grade: tr.dataset.grade,
+    prev25_26: Number(tr.querySelector('.inp-prev').value) || 0,
+    tcConfirm: Number(tr.querySelector('.inp-tc').value) || 0,
+    manualNewAdmn: Number(tr.querySelector('.inp-new').value) || 0
+  }));
+
+  const payload = {
+    grades,
+    tcApplied: Number(document.getElementById('inputTcApplied').value) || 0,
+    xiiTc: Number(document.getElementById('inputXiiTc').value) || 0,
+    syncAdmittedFromEnquiries: document.getElementById('toggleSyncAdmitted').checked
+  };
+
+  state.strength = await api('/api/strength', {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  });
+  renderStrengthTable();
+  showToast('School strength updated');
+}
+
+// CSV EXPORTS
+function downloadCsv(filename, rows) {
+  const csv = rows.map(r => r.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = filename;
+  link.click();
+}
+
+function exportEnquiriesCsv() {
+  const list = getFilteredEnquiries();
+  const header = [
+    'Sr No', 'Academic Year', 'Date', 'Child Name', 'Enquiry Type', 'DOB',
+    'Sex', 'Grade', 'Father Name', 'Mother Name', 'Father Mobile', 'Mother Mobile',
+    'Area', 'Day Scholar/Hostel', 'Previous School', 'Source', 'Status'
+  ];
+  const rows = list.map(e => [
+    e.srNo, e.academicYear, e.date, e.childName, e.enquiryType,
+    `${e.dobDay}-${e.dobMonth}-${e.dobYear}`, e.sex, e.admissionSoughtIn,
+    e.fatherName, e.motherName, e.fatherMobile, e.motherMobile,
+    e.areaLocality, e.dayScholarOrHostel, e.previousSchooling, e.referralSource, e.status
+  ]);
+  downloadCsv('admission_enquiries.csv', [header, ...rows]);
+}
+
+function exportStrengthCsv() {
+  if (!state.strength) return;
+  const header = ['Grade', '25-26', 'TC Confirm 25-26', 'New Admn 26-27', 'Overall Strength (26-27)'];
+  const rows = state.strength.rows.map(r => [
+    r.grade, r.prev25_26, r.tcConfirm, r.newAdmn26_27, r.overall26_27
+  ]);
+  rows.push([
+    'TOTAL',
+    state.strength.totals.prev25_26,
+    state.strength.totals.tcConfirm,
+    state.strength.totals.newAdmn26_27,
+    state.strength.totals.overall26_27
+  ]);
+  rows.push([]);
+  rows.push(['TC Applied', 'XII - TC', 'Total']);
+  rows.push([state.strength.tcSummary.tcApplied, state.strength.tcSummary.xiiTc, state.strength.tcSummary.total]);
+  downloadCsv('school_strength_report.csv', [header, ...rows]);
+}
+
+// USER MANAGEMENT (Admin)
+async function openUsersModal() {
+  document.getElementById('usersModal').classList.add('open');
+  await loadUsers();
+}
+
+function closeUsersModal() {
+  document.getElementById('usersModal').classList.remove('open');
+}
+
+async function loadUsers() {
+  const data = await api('/api/users');
+  const tbody = document.getElementById('usersTbody');
+  tbody.innerHTML = data.users.map(u => `
+    <tr>
+      <td><strong>${escapeHtml(u.name)}</strong></td>
+      <td><code>${escapeHtml(u.username)}</code></td>
+      <td><span class="role-tag ${u.role === 'admin' ? 'role-admin' : 'role-staff'}">${escapeHtml(u.role)}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm btn-outline" onclick="resetUserPassword('${u.id}', '${escapeHtml(u.username)}')">Reset Password</button>
+        ${u.id !== state.user.id ? `<button class="btn btn-sm btn-danger-text" onclick="deleteUserAccount('${u.id}')">Delete</button>` : ''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+window.resetUserPassword = async function(id, username) {
+  const newPwd = prompt(`Enter new password for "${username}" (min 4 characters):`);
+  if (!newPwd) return;
+  if (newPwd.length < 4) return alert('Password must be at least 4 characters.');
+  await api(`/api/users/${id}`, { method: 'PUT', body: JSON.stringify({ password: newPwd }) });
+  showToast(`Password updated for ${username}`);
+};
+
+window.deleteUserAccount = async function(id) {
+  if (!confirm('Delete this user account?')) return;
+  await api(`/api/users/${id}`, { method: 'DELETE' });
+  showToast('User deleted');
+  await loadUsers();
+};
+
+// Event Wiring
+document.addEventListener('DOMContentLoaded', async () => {
+  populateGradeSelects();
+
+  // Auth listeners
+  document.getElementById('btnFillAdmin').addEventListener('click', () => {
+    document.getElementById('loginUsername').value = 'admin';
+    document.getElementById('loginPassword').value = 'admin123';
+  });
+  document.getElementById('btnFillStaff').addEventListener('click', () => {
+    document.getElementById('loginUsername').value = 'staff';
+    document.getElementById('loginPassword').value = 'staff123';
+  });
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('loginError');
+    errEl.hidden = true;
+    try {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const res = await api('/api/auth/login', {
+        method: 'POST',
+        body: JSON.stringify({ username, password })
+      });
+      document.getElementById('loginForm').reset();
+      showAppShell(res.user);
+    } catch (err) {
+      errEl.textContent = err.message;
+      errEl.hidden = false;
+    }
+  });
+
+  document.getElementById('btnLogout').addEventListener('click', async () => {
+    await api('/api/auth/logout', { method: 'POST' });
+    showLoginScreen();
+  });
+
+  document.getElementById('btnManageUsers').addEventListener('click', openUsersModal);
+  document.getElementById('btnCloseUsersModal').addEventListener('click', closeUsersModal);
+  document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    try {
+      await api('/api/users', {
+        method: 'POST',
+        body: JSON.stringify({
+          name: document.getElementById('uName').value.trim(),
+          username: document.getElementById('uUsername').value.trim(),
+          password: document.getElementById('uPassword').value,
+          role: document.getElementById('uRole').value
+        })
+      });
+      document.getElementById('addUserForm').reset();
+      showToast('User created');
+      await loadUsers();
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+  });
+
+  document.getElementById('btnQuickNewEnquiry').addEventListener('click', openNewEnquiryModal);
+  document.getElementById('btnNewEnquiry').addEventListener('click', openNewEnquiryModal);
+  document.getElementById('btnCloseModal').addEventListener('click', closeEnquiryModal);
+  document.getElementById('btnCancelModal').addEventListener('click', closeEnquiryModal);
+  document.getElementById('enquiryForm').addEventListener('submit', saveEnquiryForm);
+
+  ['fDobDay', 'fDobMonth', 'fDobYear'].forEach(id => {
+    document.getElementById(id).addEventListener('input', autoCalculateAge);
+  });
+
+  ['enqSearch', 'enqFilterGrade', 'enqFilterStatus', 'enqFilterType'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderEnquiriesTable);
+    document.getElementById(id).addEventListener('change', renderEnquiriesTable);
+  });
+
+  document.getElementById('btnExportEnquiries').addEventListener('click', exportEnquiriesCsv);
+  document.getElementById('btnExportStrength').addEventListener('click', exportStrengthCsv);
+  document.getElementById('btnSaveStrength').addEventListener('click', saveStrength);
+  document.getElementById('btnPrintStrength').addEventListener('click', () => {
+    document.body.classList.remove('printing-enquiry');
+    window.print();
+  });
+
+  document.getElementById('inputTcApplied').addEventListener('input', recalculateStrengthDraft);
+  document.getElementById('inputXiiTc').addEventListener('input', recalculateStrengthDraft);
+  document.getElementById('toggleSyncAdmitted').addEventListener('change', recalculateStrengthDraft);
+
+  // Check existing session on load
+  try {
+    const me = await api('/api/auth/me');
+    showAppShell(me.user);
+  } catch {
+    showLoginScreen();
+  }
+});

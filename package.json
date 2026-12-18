@@ -1,0 +1,9 @@
+{
+  "name": "mvm-admission-strength",
+  "version": "1.0.0",
+  "description": "Admission Enquiry & School Strength Management App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

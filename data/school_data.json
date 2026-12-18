@@ -1,0 +1,179 @@
+{
+  "settings": {
+    "schoolName": "Maharishi Vidya Mandir",
+    "motto": "Knowledge is Structured in Consciousness",
+    "currentAcademicYear": "2025-2026",
+    "nextAcademicYear": "2026-2027",
+    "lastStrengthUpdated": "17.12.2026 (05.10pm)"
+  },
+  "strength": {
+    "grades": [
+      {
+        "grade": "Pre-KG",
+        "prev25_26": 28,
+        "tcConfirm": 1,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "LKG",
+        "prev25_26": 46,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "UKG",
+        "prev25_26": 40,
+        "tcConfirm": 1,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "I",
+        "prev25_26": 48,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "II",
+        "prev25_26": 56,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "III",
+        "prev25_26": 62,
+        "tcConfirm": 1,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "IV",
+        "prev25_26": 58,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "V",
+        "prev25_26": 46,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "VI",
+        "prev25_26": 51,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "VII",
+        "prev25_26": 46,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "VIII",
+        "prev25_26": 50,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "IX",
+        "prev25_26": 42,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "X",
+        "prev25_26": 45,
+        "tcConfirm": 45,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "XI",
+        "prev25_26": 39,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      },
+      {
+        "grade": "XII",
+        "prev25_26": 45,
+        "tcConfirm": 0,
+        "manualNewAdmn": 0
+      }
+    ],
+    "tcApplied": 3,
+    "xiiTc": 90,
+    "syncAdmittedFromEnquiries": true
+  },
+  "enquiries": [
+    {
+      "id": "enq-201",
+      "srNo": 201,
+      "academicYear": "2026-2027",
+      "date": "2026-11-30",
+      "childName": "K. DHANVI",
+      "enquiryType": "Walk-in",
+      "dobDay": "31",
+      "dobMonth": "01",
+      "dobYear": "2017",
+      "ageYears": "9",
+      "ageMonths": "10",
+      "sex": "Female",
+      "admissionSoughtIn": "V",
+      "fatherName": "KARTHIK",
+      "motherName": "KALAISELVI",
+      "fatherOccupation": "BUSINESS",
+      "motherOccupation": "HOUSE WIFE",
+      "fatherMobile": "9442834517",
+      "motherMobile": "7373115877",
+      "areaLocality": "VCV NAGAR, PANIKAMPALAYAM",
+      "dayScholarOrHostel": "Day Scholar",
+      "previousSchooling": "BHARATHI MATRIC",
+      "referralSource": "",
+      "status": "Follow-up",
+      "followUps": [
+        {
+          "date": "",
+          "response": "",
+          "observation": ""
+        },
+        {
+          "date": "",
+          "response": "",
+          "observation": ""
+        },
+        {
+          "date": "",
+          "response": "",
+          "observation": ""
+        },
+        {
+          "date": "",
+          "response": "",
+          "observation": ""
+        }
+      ],
+      "createdAt": "2026-11-30T10:00:00.000Z",
+      "updatedAt": "2026-12-18T10:41:51.648Z",
+      "enteredBy": "Principal / Admin",
+      "enteredByUsername": "admin",
+      "updatedBy": "Principal / Admin"
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-admin",
+      "username": "admin",
+      "name": "Principal / Admin",
+      "role": "admin",
+      "passwordHash": "5eb2f0d8605f103e8e2454af780ca1a9:3c8d379d8f5b7a3637eef03c4fd08f13e06ca31ac71c73c27e4930b8f42bdc43cbc77bc4472dfc58e55503404b10431950abc8cf49e33a1d969863a3f9ff8e4e",
+      "createdAt": "2026-12-18T10:34:12.712Z"
+    },
+    {
+      "id": "usr-staff",
+      "username": "staff",
+      "name": "Office Staff",
+      "role": "staff",
+      "passwordHash": "e6a2b5251d96cef4a9edd817c6212095:77b9eaaf6951ac73793a738da429432051a734eda8a03fcfb4b3c45a8cbac190a0b2775f9e71168918930e18e34efb079755ff61d1900b121842936402472740",
+      "createdAt": "2026-12-18T10:34:12.746Z"
+    }
+  ]
+}

@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVM — Admission Enquiry &amp; School Strength</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-crest login-crest">MVM</div>
+        <h1>Maharishi Vidya Mandir</h1>
+        <p>Admission Enquiry &amp; School Strength Portal</p>
+      </div>
+
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginUsername">Username</label>
+          <input type="text" id="loginUsername" class="input" placeholder="Enter username (admin or staff)" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="input" placeholder="Enter password" required autocomplete="current-password" />
+        </div>
+        <div id="loginError" class="login-error" hidden></div>
+        <button type="submit" class="btn btn-primary login-btn">Sign In</button>
+      </form>
+
+      <div class="login-hints">
+        <div class="login-hints-title">Default Accounts</div>
+        <div class="login-hint-row">
+          <span><strong>Admin</strong> (Full Access): <code>admin</code> / <code>admin123</code></span>
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillAdmin">Use Admin</button>
+        </div>
+        <div class="login-hint-row">
+          <span><strong>Staff</strong> (Enquiry Entry &amp; View): <code>staff</code> / <code>staff123</code></span>
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillStaff">Use Staff</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" style="display:none;">
+    <!-- Top Header -->
+    <header class="topbar no-print">
+      <div class="brand">
+        <div class="brand-crest" aria-hidden="true">MVM</div>
+        <div>
+          <h1>Maharishi Vidya Mandir</h1>
+          <p class="brand-sub">Admission Enquiry &amp; School Strength Management</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="dashboard" role="tab">Dashboard</button>
+        <button class="nav-tab" data-tab="enquiries" role="tab">Admission Enquiry</button>
+        <button class="nav-tab" data-tab="strength" role="tab">School Strength</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btnQuickNewEnquiry">+ New Enquiry</button>
+        <button class="btn btn-topbar-ghost" id="btnManageUsers" style="display:none;">Users</button>
+        <div class="user-pill" id="currentUserBadge"></div>
+        <button class="btn btn-topbar-ghost" id="btnLogout">Logout</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- DASHBOARD TAB -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <div class="card-header">
+              <h2>Grade-wise Strength (25-26 vs 26-27)</h2>
+              <span class="badge badge-muted" id="dashLastUpdated">Updated: —</span>
+            </div>
+            <div class="chart-container" id="strengthChart"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>Enquiry Pipeline</h2>
+              <button class="btn btn-sm btn-ghost" data-goto="enquiries">View All →</button>
+            </div>
+            <div id="enquiryBreakdown" class="breakdown-list"></div>
+            <h3 class="sub-heading">Recent Enquiries</h3>
+            <div id="recentEnquiriesList" class="recent-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMISSION ENQUIRY TAB -->
+      <section id="tab-enquiries" class="tab-panel">
+        <div class="card">
+          <div class="toolbar no-print">
+            <div class="toolbar-left">
+              <input type="search" id="enqSearch" class="input search-input" placeholder="Search child name, parent, mobile, Sr. No..." />
+              <select id="enqFilterGrade" class="input select-sm">
+                <option value="">All Grades</option>
+              </select>
+              <select id="enqFilterStatus" class="input select-sm">
+                <option value="">All Status</option>
+                <option value="New">New</option>
+                <option value="Follow-up">Follow-up</option>
+                <option value="Admitted">Admitted</option>
+                <option value="Closed">Closed</option>
+              </select>
+              <select id="enqFilterType" class="input select-sm">
+                <option value="">All Types</option>
+                <option value="Walk-in">Walk-in</option>
+                <option value="Telephonic">Telephonic</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportEnquiries">Export CSV</button>
+              <button class="btn btn-primary" id="btnNewEnquiry">+ New Enquiry</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="enquiriesTable">
+              <thead>
+                <tr>
+                  <th>Sr. No</th>
+                  <th>Date</th>
+                  <th>Child Name</th>
+                  <th>Grade</th>
+                  <th>Type</th>
+                  <th>Parents &amp; Mobile</th>
+                  <th>Area / Previous School</th>
+                  <th>Follow-ups</th>
+                  <th>Status</th>
+                  <th class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="enquiriesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHOOL STRENGTH TAB -->
+      <section id="tab-strength" class="tab-panel">
+        <div class="card strength-card">
+          <div class="toolbar no-print">
+            <div class="toolbar-left">
+              <label class="toggle-label">
+                <input type="checkbox" id="toggleSyncAdmitted" checked />
+                <span>Auto-sync <strong>Admitted</strong> enquiries into New Admn (26-27)</span>
+              </label>
+              <span id="strengthReadOnlyNotice" class="badge badge-followup" style="display:none;">View Only (Admin login required to edit)</span>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportStrength">Export CSV</button>
+              <button class="btn btn-outline" id="btnPrintStrength">Print Report</button>
+              <button class="btn btn-primary" id="btnSaveStrength">Save Changes</button>
+            </div>
+          </div>
+
+          <div id="strengthPrintArea">
+            <div class="strength-report-header">
+              <div class="report-school-title">Maharishi Vidya Mandir</div>
+              <div class="report-updated" id="strengthUpdatedText">Updated as on —</div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="strength-table" id="strengthTable">
+                <thead>
+                  <tr>
+                    <th>Grade</th>
+                    <th>25-26</th>
+                    <th>TC Confirm<br />25-26</th>
+                    <th>New Admn<br />26-27</th>
+                    <th>Overall Strength<br />(26-27)</th>
+                  </tr>
+                </thead>
+                <tbody id="strengthTbody"></tbody>
+                <tfoot id="strengthTfoot"></tfoot>
+              </table>
+            </div>
+
+            <div class="tc-summary-wrap">
+              <table class="tc-summary-table">
+                <thead>
+                  <tr>
+                    <th>TC Applied</th>
+                    <th>XII - TC</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <input type="number" min="0" id="inputTcApplied" class="strength-input tc-input" />
+                      <span class="print-only" id="printTcApplied"></span>
+                    </td>
+                    <td>
+                      <input type="number" min="0" id="inputXiiTc" class="strength-input tc-input" />
+                      <span class="print-only" id="printXiiTc"></span>
+                    </td>
+                    <td class="tc-total-cell" id="tcSummaryTotal">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ENQUIRY FORM MODAL -->
+  <div class="modal-backdrop no-print" id="enquiryModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle">New Enquiry Form</h2>
+          <p class="modal-sub">Knowledge is Structured in Consciousness</p>
+        </div>
+        <button class="btn-icon" id="btnCloseModal" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="enquiryForm" class="modal-body">
+        <input type="hidden" id="enqId" />
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="fSrNo">Sr. No.</label>
+            <input type="number" id="fSrNo" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="fAcademicYear">Academic Year</label>
+            <input type="text" id="fAcademicYear" class="input" value="2026-2027" required />
+          </div>
+          <div class="form-group">
+            <label for="fDate">Enquiry Date</label>
+            <input type="date" id="fDate" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="fChildName">Name of Child *</label>
+            <input type="text" id="fChildName" class="input" placeholder="e.g. K. DHANVI" required />
+          </div>
+          <div class="form-group">
+            <label>Enquiry Type</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="enquiryType" value="Walk-in" checked /> Walk-in Enquiry</label>
+              <label class="radio-pill"><input type="radio" name="enquiryType" value="Telephonic" /> Telephonic Enquiry</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row form-row-4">
+          <div class="form-group">
+            <label>Date of Birth (DD / MM / YYYY)</label>
+            <div class="dob-inputs">
+              <input type="text" id="fDobDay" class="input" maxlength="2" placeholder="DD" />
+              <input type="text" id="fDobMonth" class="input" maxlength="2" placeholder="MM" />
+              <input type="text" id="fDobYear" class="input" maxlength="4" placeholder="YYYY" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Age (Auto / Manual)</label>
+            <div class="age-inputs">
+              <input type="number" id="fAgeYears" class="input" min="0" placeholder="Yrs" />
+              <input type="number" id="fAgeMonths" class="input" min="0" max="11" placeholder="Mos" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Sex</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="sex" value="Male" /> Male</label>
+              <label class="radio-pill"><input type="radio" name="sex" value="Female" checked /> Female</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fGrade">Admission Sought In *</label>
+            <select id="fGrade" class="input" required></select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="fFatherName">Father's Name</label>
+            <input type="text" id="fFatherName" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="fMotherName">Mother's Name</label>
+            <input type="text" id="fMotherName" class="input" />
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="fFatherOcc">Father's Occupation</label>
+            <input type="text" id="fFatherOcc" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="fMotherOcc">Mother's Occupation</label>
+            <input type="text" id="fMotherOcc" class="input" />
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="fFatherMobile">Father's Mobile No.</label>
+            <input type="tel" id="fFatherMobile" class="input" placeholder="10-digit mobile" />
+          </div>
+          <div class="form-group">
+            <label for="fMotherMobile">Mother's Mobile No.</label>
+            <input type="tel" id="fMotherMobile" class="input" placeholder="10-digit mobile" />
+          </div>
+        </div>
+
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="fArea">Area / Locality</label>
+            <input type="text" id="fArea" class="input" />
+          </div>
+          <div class="form-group">
+            <label for="fBoarding">Day Scholar / Hostel</label>
+            <select id="fBoarding" class="input">
+              <option value="Day Scholar">Day Scholar (D.S.)</option>
+              <option value="Hostel">Hostel</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fPrevSchool">Previous Schooling</label>
+            <input type="text" id="fPrevSchool" class="input" />
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="fSource">How did you come to know about our school?</label>
+            <select id="fSource" class="input">
+              <option value="">-- Select --</option>
+              <option value="Newspaper Advertisement">Newspaper Advertisement</option>
+              <option value="Social media">Social media</option>
+              <option value="Friend or Acquaintance">Friend or Acquaintance</option>
+              <option value="Others">Others</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fStatus">Enquiry Status</label>
+            <select id="fStatus" class="input">
+              <option value="New">New</option>
+              <option value="Follow-up">Follow-up</option>
+              <option value="Admitted">Admitted (Counts in 26-27 Strength)</option>
+              <option value="Closed">Closed / Not Interested</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="followup-section">
+          <h3>Follow-up Tracker</h3>
+          <table class="followup-table">
+            <thead>
+              <tr>
+                <th style="width: 110px;">Stage</th>
+                <th style="width: 150px;">Date</th>
+                <th>Response</th>
+                <th>Observation</th>
+              </tr>
+            </thead>
+            <tbody id="followUpRows"></tbody>
+          </table>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="btnSaveEnquiry">Save Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- USER MANAGEMENT MODAL (Admin Only) -->
+  <div class="modal-backdrop no-print" id="usersModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 680px;">
+      <div class="modal-header">
+        <div>
+          <h2>User Management</h2>
+          <p class="modal-sub">Manage Admin &amp; Staff Login Accounts</p>
+        </div>
+        <button class="btn-icon" id="btnCloseUsersModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addUserForm" class="add-user-grid">
+          <input type="text" id="uName" class="input" placeholder="Full Name (e.g. Office Staff 2)" required />
+          <input type="text" id="uUsername" class="input" placeholder="Username" required />
+          <input type="password" id="uPassword" class="input" placeholder="Password (min 4 chars)" minlength="4" required />
+          <select id="uRole" class="input">
+            <option value="staff">Staff</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Add User</button>
+        </form>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINTABLE ENQUIRY FORM CONTAINER (Hidden on screen, shown on print when printing an enquiry) -->
+  <div id="enquiryPrintSheet" class="enquiry-print-sheet"></div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast no-print"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
