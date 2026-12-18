@@ -1053,6 +1053,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('inputXiiTc').addEventListener('input', recalculateStrengthDraft);
   document.getElementById('toggleSyncAdmitted').addEventListener('change', recalculateStrengthDraft);
 
+  // Register PWA Service Worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+
   // Check existing session on load
   try {
     const me = await api('/api/auth/me');
