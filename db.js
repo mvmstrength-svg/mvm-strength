@@ -122,12 +122,71 @@ function ensureDataFile() {
   }
 }
 
+function buildCycleFromPrevious(prevCycleReport, fromYear, toYear, fromAcad, toAcad) {
+  const id = `${fromYear}_${toYear}`;
+  const grades = prevCycleReport.rows.map(r => ({
+    grade: r.grade,
+    prev25_26: r.overall26_27,
+    tcConfirm: 0,
+    manualNewAdmn: 0
+  }));
+  return {
+    id,
+    label: `${fromYear} to ${toYear}`,
+    fromYear,
+    toYear,
+    fromAcademicYear: fromAcad,
+    toAcademicYear: toAcad,
+    grades,
+    tcApplied: 0,
+    xiiTc: 0,
+    syncAdmittedFromEnquiries: true,
+    syncTcRecords: true,
+    lastUpdated: prevCycleReport.lastUpdated || 'New Cycle'
+  };
+}
+
+function migrateDataStructure(data) {
+  let changed = false;
+  if (!Array.isArray(data.users) || data.users.length === 0) {
+    data.users = getDefaultUsers();
+    changed = true;
+  }
+  if (!Array.isArray(data.tcs)) {
+    data.tcs = [];
+    changed = true;
+  }
+  if (!Array.isArray(data.strengthCycles) || data.strengthCycles.length === 0) {
+    const baseStrength = data.strength || DEFAULT_SEED.strength;
+    const cycle1 = {
+      id: '25-26_26-27',
+      label: '25-26 to 26-27',
+      fromYear: '25-26',
+      toYear: '26-27',
+      fromAcademicYear: '2025-2026',
+      toAcademicYear: '2026-2027',
+      grades: baseStrength.grades,
+      tcApplied: baseStrength.tcApplied ?? 3,
+      xiiTc: baseStrength.xiiTc ?? 90,
+      syncAdmittedFromEnquiries: baseStrength.syncAdmittedFromEnquiries !== false,
+      syncTcRecords: true,
+      lastUpdated: (data.settings && data.settings.lastStrengthUpdated) || '17.12.2026 (05.10pm)'
+    };
+    data.strengthCycles = [cycle1];
+    // Pre-create 26-27 to 27-28 so 3 years (25-26, 26-27, 27-28) are always present
+    const c1Report = computeStrengthReport(data, '25-26_26-27');
+    const cycle2 = buildCycleFromPrevious(c1Report, '26-27', '27-28', '2026-2027', '2027-2028');
+    data.strengthCycles.push(cycle2);
+    changed = true;
+  }
+  return changed;
+}
+
 function readData() {
   ensureDataFile();
   const raw = fs.readFileSync(DATA_FILE, 'utf8');
   const data = JSON.parse(raw);
-  if (!Array.isArray(data.users) || data.users.length === 0) {
-    data.users = getDefaultUsers();
+  if (migrateDataStructure(data)) {
     writeData(data);
   }
   return data;
@@ -140,15 +199,52 @@ function writeData(data) {
   fs.renameSync(tmpFile, DATA_FILE);
 }
 
-function computeStrengthReport(data) {
-  const { grades, tcApplied, xiiTc, syncAdmittedFromEnquiries } = data.strength;
+function computeStrengthReport(data, cycleId) {
+  const cycles = data.strengthCycles || [];
+  const cycle = cycles.find(c => c.id === cycleId) || cycles[0] || {
+    id: '25-26_26-27',
+    label: '25-26 to 26-27',
+    fromYear: '25-26',
+    toYear: '26-27',
+    fromAcademicYear: '2025-2026',
+    toAcademicYear: '2026-2027',
+    grades: data.strength ? data.strength.grades : [],
+    tcApplied: data.strength ? data.strength.tcApplied : 0,
+    xiiTc: data.strength ? data.strength.xiiTc : 0,
+    syncAdmittedFromEnquiries: true,
+    syncTcRecords: true,
+    lastUpdated: data.settings ? data.settings.lastStrengthUpdated : ''
+  };
+
+  const { grades, tcApplied, xiiTc, syncAdmittedFromEnquiries } = cycle;
+  const syncTc = cycle.syncTcRecords !== false;
+
   const admittedByGrade = {};
-  for (const g of GRADES) admittedByGrade[g] = 0;
+  const tcConfirmByGrade = {};
+  const tcDoubtByGrade = {};
+  for (const g of GRADES) {
+    admittedByGrade[g] = 0;
+    tcConfirmByGrade[g] = 0;
+    tcDoubtByGrade[g] = 0;
+  }
 
   if (syncAdmittedFromEnquiries) {
-    for (const enq of data.enquiries) {
-      if (enq.status === 'Admitted' && admittedByGrade[enq.admissionSoughtIn] !== undefined) {
+    for (const enq of (data.enquiries || [])) {
+      const matchesAcad = !cycle.toAcademicYear || !enq.academicYear || enq.academicYear === cycle.toAcademicYear;
+      if (enq.status === 'Admitted' && matchesAcad && admittedByGrade[enq.admissionSoughtIn] !== undefined) {
         admittedByGrade[enq.admissionSoughtIn] += 1;
+      }
+    }
+  }
+
+  if (syncTc) {
+    for (const tc of (data.tcs || [])) {
+      if ((tc.cycleId || '25-26_26-27') === cycle.id && tcConfirmByGrade[tc.grade] !== undefined) {
+        if (tc.status === 'Doubt') {
+          tcDoubtByGrade[tc.grade] += 1;
+        } else {
+          tcConfirmByGrade[tc.grade] += 1;
+        }
       }
     }
   }
@@ -156,14 +252,23 @@ function computeStrengthReport(data) {
   const rows = [];
   let total25_26 = 0;
   let totalTcConfirm = 0;
+  let totalTcDoubt = 0;
   let totalNewAdmn = 0;
   let totalOverall26_27 = 0;
+
+  // Pre-compute each grade's outgoing TC deduction (Confirm + Doubt both subtract!)
+  const tcDeductionByIdx = grades.map(g => {
+    const manualTc = Number(g.tcConfirm || 0);
+    const recConfirm = tcConfirmByGrade[g.grade] || 0;
+    const recDoubt = tcDoubtByGrade[g.grade] || 0;
+    return manualTc + recConfirm + recDoubt;
+  });
 
   for (let i = 0; i < grades.length; i++) {
     const curr = grades[i];
     const promotedFromPrev = i === 0
       ? 0
-      : Math.max(0, Number(grades[i - 1].prev25_26 || 0) - Number(grades[i - 1].tcConfirm || 0));
+      : Math.max(0, Number(grades[i - 1].prev25_26 || 0) - tcDeductionByIdx[i - 1]);
 
     const admittedFromEnq = admittedByGrade[curr.grade] || 0;
     const manualNew = Number(curr.manualNewAdmn || 0);
@@ -171,17 +276,25 @@ function computeStrengthReport(data) {
     const overall26_27 = promotedFromPrev + newAdmn26_27;
 
     const prev25_26 = Number(curr.prev25_26 || 0);
-    const tcConfirm = Number(curr.tcConfirm || 0);
+    const manualTc = Number(curr.tcConfirm || 0);
+    const tcConfirmRec = tcConfirmByGrade[curr.grade] || 0;
+    const tcDoubtRec = tcDoubtByGrade[curr.grade] || 0;
+    const effectiveTcConfirm = manualTc + tcConfirmRec;
 
     total25_26 += prev25_26;
-    totalTcConfirm += tcConfirm;
+    totalTcConfirm += effectiveTcConfirm;
+    totalTcDoubt += tcDoubtRec;
     totalNewAdmn += newAdmn26_27;
     totalOverall26_27 += overall26_27;
 
     rows.push({
       grade: curr.grade,
       prev25_26,
-      tcConfirm,
+      manualTcConfirm: manualTc,
+      tcConfirmRecords: tcConfirmRec,
+      tcDoubtRecords: tcDoubtRec,
+      tcConfirm: effectiveTcConfirm,
+      totalTcDeduction: effectiveTcConfirm + tcDoubtRec,
       manualNewAdmn: manualNew,
       admittedFromEnquiries: admittedFromEnq,
       newAdmn26_27,
@@ -194,21 +307,73 @@ function computeStrengthReport(data) {
   const xiiTcNum = Number(xiiTc || 0);
 
   return {
+    cycleId: cycle.id,
+    label: cycle.label,
+    fromYear: cycle.fromYear,
+    toYear: cycle.toYear,
+    fromAcademicYear: cycle.fromAcademicYear,
+    toAcademicYear: cycle.toAcademicYear,
     rows,
     totals: {
       prev25_26: total25_26,
       tcConfirm: totalTcConfirm,
+      tcDoubt: totalTcDoubt,
       newAdmn26_27: totalNewAdmn,
       overall26_27: totalOverall26_27
     },
     tcSummary: {
       tcApplied: tcAppliedNum,
+      tcDoubtCount: totalTcDoubt,
       xiiTc: xiiTcNum,
-      total: tcAppliedNum + xiiTcNum
+      total: tcAppliedNum + totalTcDoubt + xiiTcNum
     },
     syncAdmittedFromEnquiries: Boolean(syncAdmittedFromEnquiries),
-    lastUpdated: data.settings.lastStrengthUpdated
+    syncTcRecords: Boolean(syncTc),
+    lastUpdated: cycle.lastUpdated || (data.settings && data.settings.lastStrengthUpdated) || ''
   };
+}
+
+function getThreeYearComparison(data) {
+  const cycles = data.strengthCycles || [];
+  if (cycles.length === 0) return { years: [], rows: [], totals: [] };
+  const reports = cycles.map(c => computeStrengthReport(data, c.id));
+  // Build year columns: [cycle0.fromYear, cycle0.toYear, cycle1.toYear, ...]
+  const yearCols = [{ label: reports[0].fromYear, values: reports[0].rows.map(r => r.prev25_26), total: reports[0].totals.prev25_26 }];
+  for (const rep of reports) {
+    yearCols.push({
+      label: rep.toYear,
+      values: rep.rows.map(r => r.overall26_27),
+      total: rep.totals.overall26_27
+    });
+  }
+  // Keep latest 3 years (or all if <= 3)
+  const latestThree = yearCols.slice(-3);
+  const rows = GRADES.map((grade, idx) => ({
+    grade,
+    values: latestThree.map(y => y.values[idx] ?? 0)
+  }));
+  return {
+    years: latestThree.map(y => y.label),
+    rows,
+    totals: latestThree.map(y => y.total)
+  };
+}
+
+function createNextStrengthCycle(data) {
+  const cycles = data.strengthCycles || [];
+  const last = cycles[cycles.length - 1];
+  const lastReport = computeStrengthReport(data, last.id);
+
+  // Parse e.g. "26-27" -> next "27-28" and "27-28" -> "28-29"
+  const [y1, y2] = last.toYear.split('-').map(n => parseInt(n, 10));
+  const nextFrom = `${String(y1).padStart(2, '0')}-${String(y2).padStart(2, '0')}`;
+  const nextTo = `${String(y1 + 1).padStart(2, '0')}-${String(y2 + 1).padStart(2, '0')}`;
+  const fromAcad = `20${y1}-20${y2}`;
+  const toAcad = `20${y1 + 1}-20${y2 + 1}`;
+
+  const newCycle = buildCycleFromPrevious(lastReport, nextFrom, nextTo, fromAcad, toAcad);
+  data.strengthCycles.push(newCycle);
+  return newCycle;
 }
 
 module.exports = {
@@ -216,6 +381,8 @@ module.exports = {
   readData,
   writeData,
   computeStrengthReport,
+  getThreeYearComparison,
+  createNextStrengthCycle,
   hashPassword,
   verifyPassword
 };

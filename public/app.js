@@ -8,6 +8,9 @@ let state = {
   dashboard: null,
   enquiries: [],
   nextSrNo: 201,
+  tcs: [],
+  cycles: [],
+  activeCycleId: '25-26_26-27',
   strength: null
 };
 
@@ -54,9 +57,11 @@ function applyRoleUI() {
   document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
 
-  // Staff only sees Admission Enquiry; Admin sees Dashboard, Admission Enquiry, and School Strength
+  // Staff only sees Admission Enquiry; Admin sees Dashboard, Admission Enquiry, TC, and School Strength
   document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
+  document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
 }
 
 function showAppShell(user) {
@@ -87,11 +92,16 @@ function statusBadge(status) {
 
 // Initialize Grade Dropdowns
 function populateGradeSelects() {
-  const filterGrade = document.getElementById('enqFilterGrade');
-  const formGrade = document.getElementById('fGrade');
+  const targets = [
+    document.getElementById('enqFilterGrade'),
+    document.getElementById('fGrade'),
+    document.getElementById('tcFilterGrade'),
+    document.getElementById('tcGrade')
+  ];
   for (const g of GRADES) {
-    filterGrade.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
-    formGrade.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
+    targets.forEach(sel => {
+      if (sel) sel.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
+    });
   }
 }
 
@@ -105,7 +115,8 @@ function switchTab(tabName) {
   });
   if (tabName === 'dashboard') loadDashboard();
   if (tabName === 'enquiries') loadEnquiries();
-  if (tabName === 'strength') loadStrength();
+  if (tabName === 'tc') loadTcs();
+  if (tabName === 'strength') loadStrength(state.activeCycleId);
 }
 
 // DASHBOARD
@@ -493,11 +504,191 @@ window.printSingleEnquiry = function(id) {
   setTimeout(() => document.body.classList.remove('printing-enquiry'), 300);
 };
 
+// TC (TRANSFER CERTIFICATE)
+async function loadTcs() {
+  const data = await api('/api/tcs');
+  state.tcs = data.tcs || [];
+  state.cycles = data.cycles || [];
+
+  const filterCycle = document.getElementById('tcFilterCycle');
+  const formCycle = document.getElementById('tcCycle');
+  const prevFilter = filterCycle.value;
+
+  filterCycle.innerHTML = `<option value="">All Cycles</option>` +
+    state.cycles.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
+  if (prevFilter) filterCycle.value = prevFilter;
+
+  formCycle.innerHTML = state.cycles.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
+  renderTcsTable();
+}
+
+function getFilteredTcs() {
+  const q = document.getElementById('tcSearch').value.trim().toLowerCase();
+  const grade = document.getElementById('tcFilterGrade').value;
+  const status = document.getElementById('tcFilterStatus').value;
+  const cycleId = document.getElementById('tcFilterCycle').value;
+
+  return state.tcs.filter(t => {
+    if (grade && t.grade !== grade) return false;
+    if (status && t.status !== status) return false;
+    if (cycleId && t.cycleId !== cycleId) return false;
+    if (q) {
+      const hay = `${t.studentName} ${t.reason} ${t.grade}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderTcsTable() {
+  const list = getFilteredTcs();
+  const tbody = document.getElementById('tcsTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:#64748b;">No TC entries yet. Click "+ Add TC" to record a Doubt or Confirm TC.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(t => {
+    const cycleLabel = (state.cycles.find(c => c.id === t.cycleId) || {}).label || t.cycleId;
+    const badgeCls = t.status === 'Confirm' ? 'badge-confirm' : 'badge-doubt';
+    const nextStatus = t.status === 'Confirm' ? 'Doubt' : 'Confirm';
+    return `
+      <tr>
+        <td data-label="Date">${escapeHtml(t.date || '—')}</td>
+        <td data-label="Student Name"><strong>${escapeHtml(t.studentName)}</strong></td>
+        <td data-label="Class"><strong>${escapeHtml(t.grade)}</strong></td>
+        <td data-label="TC Reason">${escapeHtml(t.reason || '—')}</td>
+        <td data-label="Status">
+          <span class="badge ${badgeCls}">${escapeHtml(t.status)}</span>
+          ${t.enteredBy ? `<div style="font-size:11px;color:#64748b;margin-top:2px;">By: ${escapeHtml(t.enteredBy)}</div>` : ''}
+        </td>
+        <td data-label="Cycle">${escapeHtml(cycleLabel)}</td>
+        <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
+          <button class="btn btn-sm btn-outline" onclick="toggleTcStatus('${t.id}', '${nextStatus}')">Mark ${nextStatus}</button>
+          <button class="btn btn-sm btn-outline" onclick="openEditTc('${t.id}')">Edit</button>
+          ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteTc('${t.id}')">Delete</button>` : ''}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+async function openNewTcModal() {
+  if (!state.cycles.length) await loadTcs();
+  document.getElementById('tcModalTitle').textContent = 'Add TC Entry';
+  document.getElementById('tcId').value = '';
+  document.getElementById('tcForm').reset();
+  document.getElementById('tcDate').value = new Date().toISOString().slice(0, 10);
+  if (state.activeCycleId) document.getElementById('tcCycle').value = state.activeCycleId;
+  document.getElementById('tcModal').classList.add('open');
+}
+
+window.openEditTc = function(id) {
+  const t = state.tcs.find(item => item.id === id);
+  if (!t) return;
+  document.getElementById('tcModalTitle').textContent = 'Edit TC Entry';
+  document.getElementById('tcId').value = t.id;
+  document.getElementById('tcStudentName').value = t.studentName;
+  document.getElementById('tcGrade').value = t.grade;
+  document.getElementById('tcCycle').value = t.cycleId;
+  document.getElementById('tcDate').value = t.date || '';
+  document.getElementById('tcReason').value = t.reason || '';
+  const r = document.querySelector(`input[name="tcStatus"][value="${t.status}"]`);
+  if (r) r.checked = true;
+  document.getElementById('tcModal').classList.add('open');
+};
+
+function closeTcModal() {
+  document.getElementById('tcModal').classList.remove('open');
+}
+
+async function saveTcForm(ev) {
+  ev.preventDefault();
+  const id = document.getElementById('tcId').value;
+  const payload = {
+    studentName: document.getElementById('tcStudentName').value.trim(),
+    grade: document.getElementById('tcGrade').value,
+    cycleId: document.getElementById('tcCycle').value,
+    date: document.getElementById('tcDate').value,
+    reason: document.getElementById('tcReason').value.trim(),
+    status: document.querySelector('input[name="tcStatus"]:checked')?.value || 'Doubt'
+  };
+  if (id) {
+    await api(`/api/tcs/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    showToast('TC updated & strength recalculated');
+  } else {
+    await api('/api/tcs', { method: 'POST', body: JSON.stringify(payload) });
+    showToast('TC added & deducted from Overall Strength');
+  }
+  closeTcModal();
+  await loadTcs();
+}
+
+window.toggleTcStatus = async function(id, nextStatus) {
+  await api(`/api/tcs/${id}`, { method: 'PUT', body: JSON.stringify({ status: nextStatus }) });
+  showToast(`TC marked as ${nextStatus}`);
+  await loadTcs();
+};
+
+window.deleteTc = async function(id) {
+  if (!confirm('Delete this TC entry?')) return;
+  await api(`/api/tcs/${id}`, { method: 'DELETE' });
+  showToast('TC deleted');
+  await loadTcs();
+};
+
+function exportTcsCsv() {
+  const list = getFilteredTcs();
+  const header = ['Date', 'Student Name', 'Class', 'TC Reason', 'Status', 'Academic Cycle', 'Entered By'];
+  const rows = list.map(t => [
+    t.date, t.studentName, t.grade, t.reason, t.status, t.cycleId, t.enteredBy || ''
+  ]);
+  downloadCsv('tc_records.csv', [header, ...rows]);
+}
+
 // SCHOOL STRENGTH
-async function loadStrength() {
-  const data = await api('/api/strength');
+async function loadStrength(cycleId) {
+  const q = cycleId ? `?cycleId=${encodeURIComponent(cycleId)}` : '';
+  const data = await api(`/api/strength${q}`);
   state.strength = data;
+  state.cycles = data.cycles || [];
+  state.activeCycleId = data.cycleId;
+  renderCycleTabs();
   renderStrengthTable();
+  renderThreeYearTable(data.threeYearSummary);
+}
+
+function renderCycleTabs() {
+  const bar = document.getElementById('cycleTabsBar');
+  bar.innerHTML = state.cycles.map(c => `
+    <button type="button" class="cycle-tab ${c.id === state.activeCycleId ? 'active' : ''}" onclick="loadStrength('${c.id}')">
+      ${escapeHtml(c.label)}
+    </button>
+  `).join('');
+}
+
+window.loadStrength = loadStrength;
+
+function renderThreeYearTable(summary) {
+  if (!summary || !summary.years.length) return;
+  document.getElementById('threeYearThead').innerHTML = `
+    <tr>
+      <th>Grade</th>
+      ${summary.years.map(y => `<th>${escapeHtml(y)}</th>`).join('')}
+    </tr>
+  `;
+  document.getElementById('threeYearTbody').innerHTML = summary.rows.map(r => `
+    <tr>
+      <td class="col-grade">${escapeHtml(r.grade)}</td>
+      ${r.values.map((v, idx) => `<td class="${idx === r.values.length - 1 ? 'col-overall' : ''}">${v}</td>`).join('')}
+    </tr>
+  `).join('');
+  document.getElementById('threeYearTfoot').innerHTML = `
+    <tr>
+      <td>TOTAL</td>
+      ${summary.totals.map((t, idx) => `<td class="${idx === summary.totals.length - 1 ? 'col-overall-total' : ''}">${t}</td>`).join('')}
+    </tr>
+  `;
 }
 
 function recalculateStrengthDraft() {
@@ -513,19 +704,26 @@ function recalculateStrengthDraft() {
   const draft = rows.map(tr => ({
     grade: tr.dataset.grade,
     prev25_26: Math.max(0, Number(tr.querySelector('.inp-prev').value) || 0),
-    tcConfirm: Math.max(0, Number(tr.querySelector('.inp-tc').value) || 0),
+    manualTcConfirm: Math.max(0, Number(tr.querySelector('.inp-tc').value) || 0),
+    tcConfirmRec: Number(tr.dataset.tcConfirmRec || 0),
+    tcDoubtRec: Number(tr.dataset.tcDoubtRec || 0),
     manualNewAdmn: Math.max(0, Number(tr.querySelector('.inp-new').value) || 0),
     admittedFromEnquiries: Number(tr.dataset.admitted || 0)
   }));
 
   draft.forEach((curr, i) => {
-    const promoted = i === 0 ? 0 : Math.max(0, draft[i - 1].prev25_26 - draft[i - 1].tcConfirm);
+    const prevDeduction = i === 0
+      ? 0
+      : (draft[i - 1].manualTcConfirm + draft[i - 1].tcConfirmRec + draft[i - 1].tcDoubtRec);
+    const promoted = i === 0 ? 0 : Math.max(0, draft[i - 1].prev25_26 - prevDeduction);
     const syncedNew = syncChecked ? curr.admittedFromEnquiries : 0;
     const newAdmn = curr.manualNewAdmn + syncedNew;
     const overall = promoted + newAdmn;
 
+    const effectiveTc = curr.manualTcConfirm + curr.tcConfirmRec;
+
     totalPrev += curr.prev25_26;
-    totalTc += curr.tcConfirm;
+    totalTc += effectiveTc;
     totalNew += newAdmn;
     totalOverall += overall;
 
@@ -533,7 +731,7 @@ function recalculateStrengthDraft() {
     tr.querySelector('.overall-val').textContent = overall;
     tr.querySelector('.overall-sub').textContent = `Promoted: ${promoted} + New: ${newAdmn}`;
     tr.querySelector('.print-prev').textContent = curr.prev25_26;
-    tr.querySelector('.print-tc').textContent = curr.tcConfirm;
+    tr.querySelector('.print-tc').textContent = effectiveTc + curr.tcDoubtRec;
     tr.querySelector('.print-new').textContent = newAdmn;
   });
 
@@ -543,28 +741,39 @@ function recalculateStrengthDraft() {
   document.getElementById('totOverall').textContent = totalOverall;
 
   const tcApplied = Math.max(0, Number(document.getElementById('inputTcApplied').value) || 0);
+  const tcDoubtCount = state.strength ? state.strength.tcSummary.tcDoubtCount : 0;
   const xiiTc = Math.max(0, Number(document.getElementById('inputXiiTc').value) || 0);
-  document.getElementById('tcSummaryTotal').textContent = tcApplied + xiiTc;
-  document.getElementById('printTcApplied').textContent = tcApplied;
+  document.getElementById('tcSummaryTotal').textContent = tcApplied + tcDoubtCount + xiiTc;
+  document.getElementById('printTcApplied').textContent = tcApplied + tcDoubtCount;
   document.getElementById('printXiiTc').textContent = xiiTc;
 }
 
 function renderStrengthTable() {
   const s = state.strength;
-  document.getElementById('strengthUpdatedText').textContent = `Updated as on ${s.lastUpdated}`;
+  document.getElementById('strengthUpdatedText').textContent = `${s.label} • Updated as on ${s.lastUpdated}`;
   document.getElementById('toggleSyncAdmitted').checked = s.syncAdmittedFromEnquiries;
+  document.getElementById('syncNewAdmnLabel').textContent = `New Admn (${s.toYear})`;
+
+  document.getElementById('thFromYear').textContent = s.fromYear;
+  document.getElementById('thTcYear').innerHTML = `TC Confirm / Doubt<br />${escapeHtml(s.fromYear)}`;
+  document.getElementById('thNewYear').innerHTML = `New Admn<br />${escapeHtml(s.toYear)}`;
+  document.getElementById('thOverallYear').innerHTML = `Overall Strength<br />(${escapeHtml(s.toYear)})`;
 
   const tbody = document.getElementById('strengthTbody');
   tbody.innerHTML = s.rows.map(r => `
-    <tr data-grade="${r.grade}" data-admitted="${r.admittedFromEnquiries}">
+    <tr data-grade="${r.grade}" data-admitted="${r.admittedFromEnquiries}" data-tc-confirm-rec="${r.tcConfirmRecords}" data-tc-doubt-rec="${r.tcDoubtRecords}">
       <td class="col-grade">${r.grade}</td>
       <td>
         <input type="number" min="0" class="strength-input inp-prev" value="${r.prev25_26}" />
         <span class="print-only print-prev">${r.prev25_26}</span>
       </td>
       <td>
-        <input type="number" min="0" class="strength-input inp-tc" value="${r.tcConfirm}" />
-        <span class="print-only print-tc">${r.tcConfirm}</span>
+        <div class="new-admn-wrap">
+          <input type="number" min="0" class="strength-input inp-tc" value="${r.manualTcConfirm}" />
+          ${r.tcConfirmRecords > 0 ? `<span class="admitted-chip" style="background:#fee2e2;color:#b91c1c;" title="Confirmed TC entries">+${r.tcConfirmRecords} conf</span>` : ''}
+          ${r.tcDoubtRecords > 0 ? `<span class="tc-chip-doubt" title="Doubt TC entries (also subtracted)">+${r.tcDoubtRecords} doubt</span>` : ''}
+        </div>
+        <span class="print-only print-tc">${r.totalTcDeduction}</span>
       </td>
       <td>
         <div class="new-admn-wrap">
@@ -586,16 +795,23 @@ function renderStrengthTable() {
     <tr>
       <td>TOTAL</td>
       <td id="totPrev">${s.totals.prev25_26}</td>
-      <td id="totTc">${s.totals.tcConfirm}</td>
+      <td id="totTc">${s.totals.tcConfirm}${s.totals.tcDoubt > 0 ? ` (+${s.totals.tcDoubt} doubt)` : ''}</td>
       <td id="totNew">${s.totals.newAdmn26_27}</td>
       <td class="col-overall-total" id="totOverall">${s.totals.overall26_27}</td>
     </tr>
   `;
 
   document.getElementById('inputTcApplied').value = s.tcSummary.tcApplied;
+  const doubtBadge = document.getElementById('tcDoubtSyncedBadge');
+  if (s.tcSummary.tcDoubtCount > 0) {
+    doubtBadge.textContent = `+${s.tcSummary.tcDoubtCount} Doubt`;
+    doubtBadge.style.display = 'inline-block';
+  } else {
+    doubtBadge.style.display = 'none';
+  }
   document.getElementById('inputXiiTc').value = s.tcSummary.xiiTc;
   document.getElementById('tcSummaryTotal').textContent = s.tcSummary.total;
-  document.getElementById('printTcApplied').textContent = s.tcSummary.tcApplied;
+  document.getElementById('printTcApplied').textContent = s.tcSummary.tcApplied + s.tcSummary.tcDoubtCount;
   document.getElementById('printXiiTc').textContent = s.tcSummary.xiiTc;
 
   tbody.querySelectorAll('.strength-input').forEach(inp => {
@@ -617,6 +833,7 @@ async function saveStrength() {
   }));
 
   const payload = {
+    cycleId: state.activeCycleId,
     grades,
     tcApplied: Number(document.getElementById('inputTcApplied').value) || 0,
     xiiTc: Number(document.getElementById('inputXiiTc').value) || 0,
@@ -627,7 +844,10 @@ async function saveStrength() {
     method: 'PUT',
     body: JSON.stringify(payload)
   });
+  state.cycles = state.strength.cycles || state.cycles;
+  renderCycleTabs();
   renderStrengthTable();
+  renderThreeYearTable(state.strength.threeYearSummary);
   showToast('School strength updated');
 }
 
@@ -802,6 +1022,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnExportEnquiries').addEventListener('click', exportEnquiriesCsv);
   document.getElementById('btnExportStrength').addEventListener('click', exportStrengthCsv);
   document.getElementById('btnSaveStrength').addEventListener('click', saveStrength);
+  document.getElementById('btnCreateNextCycle').addEventListener('click', async () => {
+    if (!confirm('Create the next academic year cycle carrying forward the latest Overall Strength?')) return;
+    const data = await api('/api/strength/cycles/next', { method: 'POST' });
+    state.strength = data;
+    state.cycles = data.cycles || [];
+    state.activeCycleId = data.cycleId;
+    renderCycleTabs();
+    renderStrengthTable();
+    renderThreeYearTable(data.threeYearSummary);
+    showToast(`Created ${data.label}`);
+  });
+
+  // TC listeners
+  document.getElementById('btnNewTc').addEventListener('click', openNewTcModal);
+  document.getElementById('btnCloseTcModal').addEventListener('click', closeTcModal);
+  document.getElementById('btnCancelTcModal').addEventListener('click', closeTcModal);
+  document.getElementById('tcForm').addEventListener('submit', saveTcForm);
+  document.getElementById('btnExportTcs').addEventListener('click', exportTcsCsv);
+  ['tcSearch', 'tcFilterGrade', 'tcFilterStatus', 'tcFilterCycle'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderTcsTable);
+    document.getElementById(id).addEventListener('change', renderTcsTable);
+  });
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');
     window.print();

@@ -57,6 +57,7 @@
       <nav class="nav-tabs" role="tablist">
         <button class="nav-tab active" data-tab="dashboard" role="tab">Dashboard</button>
         <button class="nav-tab" data-tab="enquiries" role="tab">Admission Enquiry</button>
+        <button class="nav-tab" data-tab="tc" role="tab">TC</button>
         <button class="nav-tab" data-tab="strength" role="tab">School Strength</button>
       </nav>
 
@@ -145,14 +146,64 @@
         </div>
       </section>
 
+      <!-- TC (TRANSFER CERTIFICATE) TAB -->
+      <section id="tab-tc" class="tab-panel">
+        <div class="card">
+          <div class="toolbar no-print">
+            <div class="toolbar-left">
+              <input type="search" id="tcSearch" class="input search-input" placeholder="Search student name or TC reason..." />
+              <select id="tcFilterGrade" class="input select-sm">
+                <option value="">All Classes</option>
+              </select>
+              <select id="tcFilterStatus" class="input select-sm">
+                <option value="">All Status</option>
+                <option value="Doubt">Doubt</option>
+                <option value="Confirm">Confirm</option>
+              </select>
+              <select id="tcFilterCycle" class="input select-sm"></select>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportTcs">Export CSV</button>
+              <button class="btn btn-primary" id="btnNewTc">+ Add TC</button>
+            </div>
+          </div>
+
+          <div class="tc-info-banner">
+            Both <strong>Doubt</strong> and <strong>Confirm</strong> TC entries are automatically subtracted from Overall Strength.
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="tcsTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>TC Reason</th>
+                  <th>Status (Doubt / Confirm)</th>
+                  <th>Academic Cycle</th>
+                  <th class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="tcsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       <!-- SCHOOL STRENGTH TAB -->
       <section id="tab-strength" class="tab-panel">
         <div class="card strength-card">
+          <div class="cycle-bar no-print">
+            <div class="cycle-tabs" id="cycleTabsBar"></div>
+            <button class="btn btn-sm btn-primary" id="btnCreateNextCycle">+ Create Next Year</button>
+          </div>
+
           <div class="toolbar no-print">
             <div class="toolbar-left">
               <label class="toggle-label">
                 <input type="checkbox" id="toggleSyncAdmitted" checked />
-                <span>Auto-sync <strong>Admitted</strong> enquiries into New Admn (26-27)</span>
+                <span>Auto-sync <strong>Admitted</strong> enquiries into <span id="syncNewAdmnLabel">New Admn</span></span>
               </label>
               <span id="strengthReadOnlyNotice" class="badge badge-followup" style="display:none;">View Only (Admin login required to edit)</span>
             </div>
@@ -174,10 +225,10 @@
                 <thead>
                   <tr>
                     <th>Grade</th>
-                    <th>25-26</th>
-                    <th>TC Confirm<br />25-26</th>
-                    <th>New Admn<br />26-27</th>
-                    <th>Overall Strength<br />(26-27)</th>
+                    <th id="thFromYear">25-26</th>
+                    <th id="thTcYear">TC Confirm / Doubt<br />25-26</th>
+                    <th id="thNewYear">New Admn<br />26-27</th>
+                    <th id="thOverallYear">Overall Strength<br />(26-27)</th>
                   </tr>
                 </thead>
                 <tbody id="strengthTbody"></tbody>
@@ -189,7 +240,7 @@
               <table class="tc-summary-table">
                 <thead>
                   <tr>
-                    <th>TC Applied</th>
+                    <th>TC Applied / Doubt</th>
                     <th>XII - TC</th>
                     <th>Total</th>
                   </tr>
@@ -198,6 +249,7 @@
                   <tr>
                     <td>
                       <input type="number" min="0" id="inputTcApplied" class="strength-input tc-input" />
+                      <span class="badge badge-followup no-print" id="tcDoubtSyncedBadge" style="display:none;margin-left:4px;">+0 Doubt</span>
                       <span class="print-only" id="printTcApplied"></span>
                     </td>
                     <td>
@@ -209,6 +261,21 @@
                 </tbody>
               </table>
             </div>
+          </div>
+        </div>
+
+        <!-- 3-Year Comparison Card -->
+        <div class="card strength-card" style="margin-top: 18px;" id="threeYearCard">
+          <div class="card-header">
+            <h2>3-Year Strength Overview</h2>
+            <span class="badge badge-muted">Always tracks latest 3 academic years</span>
+          </div>
+          <div class="table-wrap">
+            <table class="strength-table" id="threeYearTable">
+              <thead id="threeYearThead"></thead>
+              <tbody id="threeYearTbody"></tbody>
+              <tfoot id="threeYearTfoot"></tfoot>
+            </table>
           </div>
         </div>
       </section>
@@ -378,6 +445,61 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" id="btnCancelModal">Cancel</button>
           <button type="submit" class="btn btn-primary" id="btnSaveEnquiry">Save Enquiry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TC MODAL -->
+  <div class="modal-backdrop no-print" id="tcModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 540px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="tcModalTitle">Add TC Entry</h2>
+          <p class="modal-sub">Doubt &amp; Confirm TCs both deduct from Overall Strength</p>
+        </div>
+        <button class="btn-icon" id="btnCloseTcModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="tcForm" class="modal-body">
+        <input type="hidden" id="tcId" />
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="tcStudentName">Student Name *</label>
+            <input type="text" id="tcStudentName" class="input" placeholder="e.g. R. KAVYA" required />
+          </div>
+          <div class="form-group">
+            <label for="tcGrade">Class / Grade *</label>
+            <select id="tcGrade" class="input" required></select>
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="tcCycle">Academic Cycle</label>
+            <select id="tcCycle" class="input"></select>
+          </div>
+          <div class="form-group">
+            <label for="tcDate">Date</label>
+            <input type="date" id="tcDate" class="input" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tcReason">TC Reason</label>
+          <input type="text" id="tcReason" class="input" placeholder="e.g. Parent transfer / Relocation / Higher studies" />
+        </div>
+
+        <div class="form-group">
+          <label>TC Status *</label>
+          <div class="radio-group">
+            <label class="radio-pill"><input type="radio" name="tcStatus" value="Doubt" checked /> Doubt</label>
+            <label class="radio-pill"><input type="radio" name="tcStatus" value="Confirm" /> Confirm</label>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelTcModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save TC</button>
         </div>
       </form>
     </div>

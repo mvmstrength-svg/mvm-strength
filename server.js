@@ -2,7 +2,16 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { GRADES, readData, writeData, computeStrengthReport, hashPassword, verifyPassword } = require('./db');
+const {
+  GRADES,
+  readData,
+  writeData,
+  computeStrengthReport,
+  getThreeYearComparison,
+  createNextStrengthCycle,
+  hashPassword,
+  verifyPassword
+} = require('./db');
 
 const PORT = process.env.PORT || 3480;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -155,8 +164,11 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/dashboard' && req.method === 'GET') {
       const data = readData();
-      const strength = computeStrengthReport(data);
+      const cycleId = urlObj.searchParams.get('cycleId') || (data.strengthCycles[0] && data.strengthCycles[0].id);
+      const strength = computeStrengthReport(data, cycleId);
+      const threeYearSummary = getThreeYearComparison(data);
       const enquiries = data.enquiries;
+      const tcs = data.tcs || [];
 
       const byStatus = { New: 0, 'Follow-up': 0, Admitted: 0, Closed: 0 };
       const byType = { 'Walk-in': 0, Telephonic: 0 };
@@ -171,9 +183,18 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
+      const tcStats = {
+        total: tcs.length,
+        doubt: tcs.filter(t => t.status === 'Doubt').length,
+        confirm: tcs.filter(t => t.status === 'Confirm').length
+      };
+
       return sendJson(res, 200, {
         settings: data.settings,
         strength,
+        threeYearSummary,
+        cycles: data.strengthCycles.map(c => ({ id: c.id, label: c.label, fromYear: c.fromYear, toYear: c.toYear })),
+        tcStats,
         enquiryStats: {
           total: enquiries.length,
           byStatus,
@@ -291,10 +312,125 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true });
     }
 
-    // Strength Report
+    // TC (Transfer Certificate) CRUD
+    if (pathname === '/api/tcs' && req.method === 'GET') {
+      const data = readData();
+      const sorted = [...(data.tcs || [])].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      return sendJson(res, 200, {
+        tcs: sorted,
+        cycles: data.strengthCycles.map(c => ({ id: c.id, label: c.label }))
+      });
+    }
+
+    if (pathname === '/api/tcs' && req.method === 'POST') {
+      const body = await parseBody(req);
+      const data = readData();
+      const studentName = String(body.studentName || '').trim();
+      const grade = String(body.grade || '').trim();
+      const reason = String(body.reason || '').trim();
+      const status = body.status === 'Confirm' ? 'Confirm' : 'Doubt';
+      const cycleId = body.cycleId || (data.strengthCycles[0] && data.strengthCycles[0].id);
+
+      if (!studentName || !grade) {
+        return sendJson(res, 400, { error: 'Student Name and Class/Grade are required' });
+      }
+
+      const nowIso = new Date().toISOString();
+      const newTc = {
+        id: `tc-${Date.now()}`,
+        studentName,
+        grade,
+        reason,
+        status,
+        cycleId,
+        date: body.date || nowIso.slice(0, 10),
+        enteredBy: currentUser.name,
+        enteredByUsername: currentUser.username,
+        createdAt: nowIso,
+        updatedAt: nowIso
+      };
+      data.tcs.push(newTc);
+      const targetCycle = data.strengthCycles.find(c => c.id === cycleId);
+      if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
+      writeData(data);
+      return sendJson(res, 201, { tc: newTc });
+    }
+
+    if (pathname.startsWith('/api/tcs/') && req.method === 'PUT') {
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const data = readData();
+      const idx = (data.tcs || []).findIndex(t => t.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'TC record not found' });
+
+      const existing = data.tcs[idx];
+      const updated = {
+        ...existing,
+        studentName: body.studentName !== undefined ? String(body.studentName).trim() : existing.studentName,
+        grade: body.grade !== undefined ? String(body.grade).trim() : existing.grade,
+        reason: body.reason !== undefined ? String(body.reason).trim() : existing.reason,
+        status: body.status === 'Confirm' ? 'Confirm' : (body.status === 'Doubt' ? 'Doubt' : existing.status),
+        cycleId: body.cycleId || existing.cycleId,
+        date: body.date || existing.date,
+        updatedBy: currentUser.name,
+        updatedAt: new Date().toISOString()
+      };
+      data.tcs[idx] = updated;
+      const targetCycle = data.strengthCycles.find(c => c.id === updated.cycleId);
+      if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
+      writeData(data);
+      return sendJson(res, 200, { tc: updated });
+    }
+
+    if (pathname.startsWith('/api/tcs/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required to delete TC records' });
+      }
+      const id = pathname.split('/').pop();
+      const data = readData();
+      const idx = (data.tcs || []).findIndex(t => t.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'TC record not found' });
+      const removed = data.tcs.splice(idx, 1)[0];
+      const targetCycle = data.strengthCycles.find(c => c.id === removed.cycleId);
+      if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
+      writeData(data);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    // Strength Report & Multi-Year Cycles
     if (pathname === '/api/strength' && req.method === 'GET') {
       const data = readData();
-      return sendJson(res, 200, computeStrengthReport(data));
+      const cycleId = urlObj.searchParams.get('cycleId') || (data.strengthCycles[0] && data.strengthCycles[0].id);
+      return sendJson(res, 200, {
+        ...computeStrengthReport(data, cycleId),
+        cycles: data.strengthCycles.map(c => ({
+          id: c.id,
+          label: c.label,
+          fromYear: c.fromYear,
+          toYear: c.toYear
+        })),
+        threeYearSummary: getThreeYearComparison(data)
+      });
+    }
+
+    if (pathname === '/api/strength/cycles/next' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required to create a new academic year' });
+      }
+      const data = readData();
+      const newCycle = createNextStrengthCycle(data);
+      newCycle.lastUpdated = formatNowStamp();
+      writeData(data);
+      return sendJson(res, 201, {
+        ...computeStrengthReport(data, newCycle.id),
+        cycles: data.strengthCycles.map(c => ({
+          id: c.id,
+          label: c.label,
+          fromYear: c.fromYear,
+          toYear: c.toYear
+        })),
+        threeYearSummary: getThreeYearComparison(data)
+      });
     }
 
     if (pathname === '/api/strength' && req.method === 'PUT') {
@@ -303,10 +439,11 @@ const server = http.createServer(async (req, res) => {
       }
       const body = await parseBody(req);
       const data = readData();
+      const cycle = data.strengthCycles.find(c => c.id === body.cycleId) || data.strengthCycles[0];
 
       if (Array.isArray(body.grades)) {
         for (const incoming of body.grades) {
-          const target = data.strength.grades.find(g => g.grade === incoming.grade);
+          const target = cycle.grades.find(g => g.grade === incoming.grade);
           if (target) {
             if (incoming.prev25_26 !== undefined) target.prev25_26 = Math.max(0, Number(incoming.prev25_26) || 0);
             if (incoming.tcConfirm !== undefined) target.tcConfirm = Math.max(0, Number(incoming.tcConfirm) || 0);
@@ -314,15 +451,28 @@ const server = http.createServer(async (req, res) => {
           }
         }
       }
-      if (body.tcApplied !== undefined) data.strength.tcApplied = Math.max(0, Number(body.tcApplied) || 0);
-      if (body.xiiTc !== undefined) data.strength.xiiTc = Math.max(0, Number(body.xiiTc) || 0);
+      if (body.tcApplied !== undefined) cycle.tcApplied = Math.max(0, Number(body.tcApplied) || 0);
+      if (body.xiiTc !== undefined) cycle.xiiTc = Math.max(0, Number(body.xiiTc) || 0);
       if (body.syncAdmittedFromEnquiries !== undefined) {
-        data.strength.syncAdmittedFromEnquiries = Boolean(body.syncAdmittedFromEnquiries);
+        cycle.syncAdmittedFromEnquiries = Boolean(body.syncAdmittedFromEnquiries);
+      }
+      if (body.syncTcRecords !== undefined) {
+        cycle.syncTcRecords = Boolean(body.syncTcRecords);
       }
 
-      data.settings.lastStrengthUpdated = formatNowStamp();
+      cycle.lastUpdated = formatNowStamp();
+      data.settings.lastStrengthUpdated = cycle.lastUpdated;
       writeData(data);
-      return sendJson(res, 200, computeStrengthReport(data));
+      return sendJson(res, 200, {
+        ...computeStrengthReport(data, cycle.id),
+        cycles: data.strengthCycles.map(c => ({
+          id: c.id,
+          label: c.label,
+          fromYear: c.fromYear,
+          toYear: c.toYear
+        })),
+        threeYearSummary: getThreeYearComparison(data)
+      });
     }
 
     // User Management (Admin only)

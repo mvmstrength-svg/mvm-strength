@@ -175,5 +175,218 @@
       "passwordHash": "e6a2b5251d96cef4a9edd817c6212095:77b9eaaf6951ac73793a738da429432051a734eda8a03fcfb4b3c45a8cbac190a0b2775f9e71168918930e18e34efb079755ff61d1900b121842936402472740",
       "createdAt": "2026-12-18T10:34:12.746Z"
     }
+  ],
+  "tcs": [],
+  "strengthCycles": [
+    {
+      "id": "25-26_26-27",
+      "label": "25-26 to 26-27",
+      "fromYear": "25-26",
+      "toYear": "26-27",
+      "fromAcademicYear": "2025-2026",
+      "toAcademicYear": "2026-2027",
+      "grades": [
+        {
+          "grade": "Pre-KG",
+          "prev25_26": 28,
+          "tcConfirm": 1,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "LKG",
+          "prev25_26": 46,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "UKG",
+          "prev25_26": 40,
+          "tcConfirm": 1,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "I",
+          "prev25_26": 48,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "II",
+          "prev25_26": 56,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "III",
+          "prev25_26": 62,
+          "tcConfirm": 1,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "IV",
+          "prev25_26": 58,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "V",
+          "prev25_26": 46,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "VI",
+          "prev25_26": 51,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "VII",
+          "prev25_26": 46,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "VIII",
+          "prev25_26": 50,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "IX",
+          "prev25_26": 42,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "X",
+          "prev25_26": 45,
+          "tcConfirm": 45,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "XI",
+          "prev25_26": 39,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "XII",
+          "prev25_26": 45,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        }
+      ],
+      "tcApplied": 3,
+      "xiiTc": 90,
+      "syncAdmittedFromEnquiries": true,
+      "syncTcRecords": true,
+      "lastUpdated": "18.12.2026 (04.54pm)"
+    },
+    {
+      "id": "26-27_27-28",
+      "label": "26-27 to 27-28",
+      "fromYear": "26-27",
+      "toYear": "27-28",
+      "fromAcademicYear": "2026-2027",
+      "toAcademicYear": "2027-2028",
+      "grades": [
+        {
+          "grade": "Pre-KG",
+          "prev25_26": 0,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "LKG",
+          "prev25_26": 27,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "UKG",
+          "prev25_26": 46,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "I",
+          "prev25_26": 39,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "II",
+          "prev25_26": 48,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "III",
+          "prev25_26": 56,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "IV",
+          "prev25_26": 61,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "V",
+          "prev25_26": 58,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "VI",
+          "prev25_26": 46,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "VII",
+          "prev25_26": 51,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "VIII",
+          "prev25_26": 46,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "IX",
+          "prev25_26": 50,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "X",
+          "prev25_26": 42,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "XI",
+          "prev25_26": 0,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        },
+        {
+          "grade": "XII",
+          "prev25_26": 39,
+          "tcConfirm": 0,
+          "manualNewAdmn": 0
+        }
+      ],
+      "tcApplied": 0,
+      "xiiTc": 0,
+      "syncAdmittedFromEnquiries": true,
+      "syncTcRecords": true,
+      "lastUpdated": "17.12.2026 (05.10pm)"
+    }
   ]
 }
