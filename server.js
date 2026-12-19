@@ -174,7 +174,9 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/dashboard' && req.method === 'GET') {
       const data = readData();
-      const cycleId = urlObj.searchParams.get('cycleId') || (data.strengthCycles[0] && data.strengthCycles[0].id);
+      const preferredCycle = data.strengthCycles.find(c => c.id === '26-27_27-28')
+        || data.strengthCycles[data.strengthCycles.length - 1];
+      const cycleId = urlObj.searchParams.get('cycleId') || (preferredCycle && preferredCycle.id);
       const strength = computeStrengthReport(data, cycleId);
       const threeYearSummary = getThreeYearComparison(data);
       const enquiries = data.enquiries;
@@ -234,7 +236,7 @@ const server = http.createServer(async (req, res) => {
       const newEnquiry = {
         id: `enq-${Date.now()}`,
         srNo,
-        academicYear: body.academicYear || data.settings.nextAcademicYear,
+        academicYear: body.academicYear || '2027-2028',
         date: body.date || nowIso.slice(0, 10),
         childName: (body.childName || '').trim(),
         enquiryType: body.enquiryType || 'Walk-in',

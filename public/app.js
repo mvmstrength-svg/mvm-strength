@@ -90,7 +90,7 @@ function statusBadge(status) {
   return `<span class="badge ${map[status] || 'badge-muted'}">${escapeHtml(status)}</span>`;
 }
 
-// Initialize Grade Dropdowns
+// Initialize Grade & DOB Dropdowns
 function populateGradeSelects() {
   const targets = [
     document.getElementById('enqFilterGrade'),
@@ -102,6 +102,24 @@ function populateGradeSelects() {
     targets.forEach(sel => {
       if (sel) sel.insertAdjacentHTML('beforeend', `<option value="${g}">${g}</option>`);
     });
+  }
+
+  const daySel = document.getElementById('fDobDay');
+  for (let d = 1; d <= 31; d++) {
+    const val = String(d).padStart(2, '0');
+    daySel.insertAdjacentHTML('beforeend', `<option value="${val}">${val}</option>`);
+  }
+
+  const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const monthSel = document.getElementById('fDobMonth');
+  for (let m = 1; m <= 12; m++) {
+    const val = String(m).padStart(2, '0');
+    monthSel.insertAdjacentHTML('beforeend', `<option value="${val}">${val} - ${monthNames[m - 1]}</option>`);
+  }
+
+  const yearSel = document.getElementById('fDobYear');
+  for (let y = 2026; y >= 2005; y--) {
+    yearSel.insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`);
   }
 }
 
@@ -124,19 +142,22 @@ async function loadDashboard() {
   const data = await api('/api/dashboard');
   state.dashboard = data;
 
-  const { strength, enquiryStats } = data;
+  const { strength, enquiryStats, tcStats } = data;
+  const fromYr = strength.fromYear || '26-27';
+  const toYr = strength.toYear || '27-28';
   document.getElementById('dashLastUpdated').textContent = `Updated: ${strength.lastUpdated}`;
+  document.getElementById('dashChartTitle').textContent = `Grade-wise Strength (${fromYr} vs ${toYr})`;
 
   const kpis = [
     {
-      label: '25-26 Strength',
+      label: `${fromYr} Strength`,
       value: strength.totals.prev25_26,
-      sub: `TC Confirm: ${strength.totals.tcConfirm}`
+      sub: ''
     },
     {
-      label: '26-27 Overall Strength',
+      label: `${toYr} Overall Strength`,
       value: strength.totals.overall26_27,
-      sub: `New Admn: ${strength.totals.newAdmn26_27}`
+      sub: ''
     },
     {
       label: 'Total Enquiries',
@@ -144,14 +165,14 @@ async function loadDashboard() {
       sub: `Walk-in: ${enquiryStats.byType['Walk-in'] || 0} • Phone: ${enquiryStats.byType['Telephonic'] || 0}`
     },
     {
-      label: 'Admitted (26-27)',
+      label: `Admitted (${toYr})`,
       value: enquiryStats.byStatus.Admitted || 0,
       sub: `Pending Follow-ups: ${(enquiryStats.byStatus.New || 0) + (enquiryStats.byStatus['Follow-up'] || 0)}`
     },
     {
-      label: 'TC Summary Total',
-      value: strength.tcSummary.total,
-      sub: `Applied: ${strength.tcSummary.tcApplied} • XII-TC: ${strength.tcSummary.xiiTc}`
+      label: 'Total Summary',
+      value: tcStats ? tcStats.total : 0,
+      sub: `Doubt: ${tcStats ? tcStats.doubt : 0} • Confirm: ${tcStats ? tcStats.confirm : 0}`
     }
   ];
 
@@ -159,7 +180,7 @@ async function loadDashboard() {
     <div class="kpi-card">
       <div class="kpi-label">${k.label}</div>
       <div class="kpi-value">${k.value}</div>
-      <div class="kpi-sub">${k.sub}</div>
+      ${k.sub ? `<div class="kpi-sub">${k.sub}</div>` : ''}
     </div>
   `).join('');
 
@@ -170,8 +191,8 @@ async function loadDashboard() {
   );
   const chartHtml = `
     <div class="chart-legend">
-      <span><span class="legend-dot" style="background:#f59e0b"></span>25-26 Strength</span>
-      <span><span class="legend-dot" style="background:#2563eb"></span>26-27 Overall Strength</span>
+      <span><span class="legend-dot" style="background:#f59e0b"></span>${escapeHtml(fromYr)} Strength</span>
+      <span><span class="legend-dot" style="background:#2563eb"></span>${escapeHtml(toYr)} Overall Strength</span>
     </div>
     ${strength.rows.map(r => `
       <div class="chart-row">
@@ -254,15 +275,12 @@ function renderEnquiriesTable() {
     const dob = (e.dobDay && e.dobMonth && e.dobYear) ? `${e.dobDay}/${e.dobMonth}/${e.dobYear}` : '—';
     return `
       <tr>
-        <td data-label="Sr. No"><strong>#${e.srNo}</strong></td>
+        <td data-label="Sl. No"><strong>#${e.srNo}</strong></td>
         <td data-label="Date">${escapeHtml(e.date)}</td>
-        <td data-label="Child Name">
-          <strong>${escapeHtml(e.childName)}</strong>
-          <div style="font-size:12px;color:#64748b">${escapeHtml(e.sex)} • DOB: ${escapeHtml(dob)}</div>
-        </td>
+        <td data-label="Student Name"><strong>${escapeHtml(e.childName)}</strong></td>
         <td data-label="Grade"><strong>${escapeHtml(e.admissionSoughtIn)}</strong></td>
         <td data-label="Type">${escapeHtml(e.enquiryType)}</td>
-        <td data-label="Parents &amp; Mobile">
+        <td data-label="Parents Name and Mobile">
           <div>${escapeHtml(e.fatherName || '—')} ${e.fatherMobile ? `(${escapeHtml(e.fatherMobile)})` : ''}</div>
           <div style="font-size:12px;color:#64748b">${escapeHtml(e.motherName || '—')} ${e.motherMobile ? `(${escapeHtml(e.motherMobile)})` : ''}</div>
         </td>
@@ -324,6 +342,21 @@ function autoCalculateAge() {
   }
 }
 
+function ensureAcademicYearOption(acadYear) {
+  const sel = document.getElementById('fAcademicYear');
+  if (!acadYear) return;
+  const exists = Array.from(sel.options).some(o => o.value === acadYear);
+  if (!exists) {
+    const addOpt = sel.querySelector('option[value="__add_next__"]');
+    const opt = document.createElement('option');
+    opt.value = acadYear;
+    const parts = acadYear.split('-');
+    opt.textContent = parts.length === 2 ? `${parts[0].slice(-2)}-${parts[1].slice(-2)} (${acadYear})` : acadYear;
+    sel.insertBefore(opt, addOpt);
+  }
+  sel.value = acadYear;
+}
+
 async function openNewEnquiryModal() {
   const data = await api('/api/enquiries');
   state.nextSrNo = data.nextSrNo;
@@ -332,8 +365,10 @@ async function openNewEnquiryModal() {
   document.getElementById('enqId').value = '';
   document.getElementById('enquiryForm').reset();
   document.getElementById('fSrNo').value = state.nextSrNo;
-  document.getElementById('fAcademicYear').value = '2026-2027';
+  ensureAcademicYearOption('2027-2028');
   document.getElementById('fDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('fAgeYears').value = '';
+  document.getElementById('fAgeMonths').value = '';
   renderFollowUpInputs();
   document.getElementById('enquiryModal').classList.add('open');
 }
@@ -345,18 +380,19 @@ window.openEditEnquiry = function(id) {
   document.getElementById('modalTitle').textContent = `Edit Enquiry #${e.srNo}`;
   document.getElementById('enqId').value = e.id;
   document.getElementById('fSrNo').value = e.srNo;
-  document.getElementById('fAcademicYear').value = e.academicYear || '2026-2027';
+  ensureAcademicYearOption(e.academicYear || '2027-2028');
   document.getElementById('fDate').value = e.date || '';
   document.getElementById('fChildName').value = e.childName || '';
 
   const typeRadio = document.querySelector(`input[name="enquiryType"][value="${e.enquiryType}"]`);
   if (typeRadio) typeRadio.checked = true;
 
-  document.getElementById('fDobDay').value = e.dobDay || '';
-  document.getElementById('fDobMonth').value = e.dobMonth || '';
+  document.getElementById('fDobDay').value = e.dobDay ? String(e.dobDay).padStart(2, '0') : '';
+  document.getElementById('fDobMonth').value = e.dobMonth ? String(e.dobMonth).padStart(2, '0') : '';
   document.getElementById('fDobYear').value = e.dobYear || '';
   document.getElementById('fAgeYears').value = e.ageYears ?? '';
   document.getElementById('fAgeMonths').value = e.ageMonths ?? '';
+  if (e.dobDay && e.dobMonth && e.dobYear) autoCalculateAge();
 
   const sexRadio = document.querySelector(`input[name="sex"][value="${e.sex}"]`);
   if (sexRadio) sexRadio.checked = true;
@@ -1011,7 +1047,19 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('enquiryForm').addEventListener('submit', saveEnquiryForm);
 
   ['fDobDay', 'fDobMonth', 'fDobYear'].forEach(id => {
-    document.getElementById(id).addEventListener('input', autoCalculateAge);
+    document.getElementById(id).addEventListener('change', autoCalculateAge);
+  });
+
+  document.getElementById('fAcademicYear').addEventListener('change', (e) => {
+    if (e.target.value === '__add_next__') {
+      const sel = e.target;
+      const yearOpts = Array.from(sel.options).filter(o => o.value !== '__add_next__' && /^\d{4}-\d{4}$/.test(o.value));
+      const last = yearOpts[yearOpts.length - 1]?.value || '2028-2029';
+      const [y1, y2] = last.split('-').map(Number);
+      const nextVal = `${y1 + 1}-${y2 + 1}`;
+      ensureAcademicYearOption(nextVal);
+      showToast(`Added Academic Year ${nextVal}`);
+    }
   });
 
   ['enqSearch', 'enqFilterGrade', 'enqFilterStatus', 'enqFilterType'].forEach(id => {

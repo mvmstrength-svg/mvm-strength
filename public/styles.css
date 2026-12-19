@@ -1384,3 +1384,9 @@ body {
     display: none;
   }
 }
+
+.input-locked {
+  background: #f1f5f9 !important;
+  color: #475569 !important;
+  cursor: not-allowed;
+}

@@ -84,7 +84,7 @@
         <div class="dashboard-grid">
           <div class="card">
             <div class="card-header">
-              <h2>Grade-wise Strength (25-26 vs 26-27)</h2>
+              <h2 id="dashChartTitle">Grade-wise Strength (26-27 vs 27-28)</h2>
               <span class="badge badge-muted" id="dashLastUpdated">Updated: —</span>
             </div>
             <div class="chart-container" id="strengthChart"></div>
@@ -107,7 +107,7 @@
         <div class="card">
           <div class="toolbar no-print">
             <div class="toolbar-left">
-              <input type="search" id="enqSearch" class="input search-input" placeholder="Search child name, parent, mobile, Sr. No..." />
+              <input type="search" id="enqSearch" class="input search-input" placeholder="Search student name, parent, mobile, Sl. No..." />
               <select id="enqFilterGrade" class="input select-sm">
                 <option value="">All Grades</option>
               </select>
@@ -134,12 +134,12 @@
             <table class="data-table" id="enquiriesTable">
               <thead>
                 <tr>
-                  <th>Sr. No</th>
+                  <th>Sl. No</th>
                   <th>Date</th>
-                  <th>Child Name</th>
+                  <th>Student Name</th>
                   <th>Grade</th>
                   <th>Type</th>
-                  <th>Parents &amp; Mobile</th>
+                  <th>Parents Name and Mobile</th>
                   <th>Area / Previous School</th>
                   <th>Follow-ups</th>
                   <th>Status</th>
@@ -304,54 +304,64 @@
 
         <div class="form-row form-row-3">
           <div class="form-group">
-            <label for="fSrNo">Sr. No.</label>
-            <input type="number" id="fSrNo" class="input" required />
+            <label for="fSrNo">Sl. No.</label>
+            <input type="number" id="fSrNo" class="input input-locked" readonly required />
           </div>
           <div class="form-group">
-            <label for="fAcademicYear">Academic Year</label>
-            <input type="text" id="fAcademicYear" class="input" value="2026-2027" required />
+            <label for="fAcademicYear">Academic Year *</label>
+            <select id="fAcademicYear" class="input" required>
+              <option value="2027-2028">27-28 (2027-2028)</option>
+              <option value="2028-2029">28-29 (2028-2029)</option>
+              <option value="__add_next__">+ Add Next Year...</option>
+            </select>
           </div>
           <div class="form-group">
             <label for="fDate">Enquiry Date</label>
-            <input type="date" id="fDate" class="input" required />
+            <input type="date" id="fDate" class="input input-locked" readonly required />
           </div>
         </div>
 
         <div class="form-row form-row-2">
           <div class="form-group">
-            <label for="fChildName">Name of Child *</label>
+            <label for="fChildName">Student Name *</label>
             <input type="text" id="fChildName" class="input" placeholder="e.g. K. DHANVI" required />
           </div>
           <div class="form-group">
-            <label>Enquiry Type</label>
+            <label>Enquiry Type *</label>
             <div class="radio-group">
-              <label class="radio-pill"><input type="radio" name="enquiryType" value="Walk-in" checked /> Walk-in Enquiry</label>
-              <label class="radio-pill"><input type="radio" name="enquiryType" value="Telephonic" /> Telephonic Enquiry</label>
+              <label class="radio-pill"><input type="radio" name="enquiryType" value="Walk-in" checked required /> Walk-in Enquiry</label>
+              <label class="radio-pill"><input type="radio" name="enquiryType" value="Telephonic" required /> Telephonic Enquiry</label>
             </div>
           </div>
         </div>
 
         <div class="form-row form-row-4">
           <div class="form-group">
-            <label>Date of Birth (DD / MM / YYYY)</label>
+            <label>Date of Birth (DD / MM / YYYY) *</label>
             <div class="dob-inputs">
-              <input type="text" id="fDobDay" class="input" maxlength="2" placeholder="DD" />
-              <input type="text" id="fDobMonth" class="input" maxlength="2" placeholder="MM" />
-              <input type="text" id="fDobYear" class="input" maxlength="4" placeholder="YYYY" />
+              <select id="fDobDay" class="input" required>
+                <option value="">DD</option>
+              </select>
+              <select id="fDobMonth" class="input" required>
+                <option value="">MM</option>
+              </select>
+              <select id="fDobYear" class="input" required>
+                <option value="">YYYY</option>
+              </select>
             </div>
           </div>
           <div class="form-group">
-            <label>Age (Auto / Manual)</label>
+            <label>Age (Auto Calculated)</label>
             <div class="age-inputs">
-              <input type="number" id="fAgeYears" class="input" min="0" placeholder="Yrs" />
-              <input type="number" id="fAgeMonths" class="input" min="0" max="11" placeholder="Mos" />
+              <input type="number" id="fAgeYears" class="input input-locked" min="0" placeholder="Yrs" readonly />
+              <input type="number" id="fAgeMonths" class="input input-locked" min="0" max="11" placeholder="Mos" readonly />
             </div>
           </div>
           <div class="form-group">
-            <label>Sex</label>
+            <label>Sex *</label>
             <div class="radio-group">
-              <label class="radio-pill"><input type="radio" name="sex" value="Male" /> Male</label>
-              <label class="radio-pill"><input type="radio" name="sex" value="Female" checked /> Female</label>
+              <label class="radio-pill"><input type="radio" name="sex" value="Male" required /> Male</label>
+              <label class="radio-pill"><input type="radio" name="sex" value="Female" checked required /> Female</label>
             </div>
           </div>
           <div class="form-group">
@@ -362,59 +372,59 @@
 
         <div class="form-row form-row-2">
           <div class="form-group">
-            <label for="fFatherName">Father's Name</label>
-            <input type="text" id="fFatherName" class="input" />
+            <label for="fFatherName">Father's Name *</label>
+            <input type="text" id="fFatherName" class="input" required />
           </div>
           <div class="form-group">
-            <label for="fMotherName">Mother's Name</label>
-            <input type="text" id="fMotherName" class="input" />
-          </div>
-        </div>
-
-        <div class="form-row form-row-2">
-          <div class="form-group">
-            <label for="fFatherOcc">Father's Occupation</label>
-            <input type="text" id="fFatherOcc" class="input" />
-          </div>
-          <div class="form-group">
-            <label for="fMotherOcc">Mother's Occupation</label>
-            <input type="text" id="fMotherOcc" class="input" />
+            <label for="fMotherName">Mother's Name *</label>
+            <input type="text" id="fMotherName" class="input" required />
           </div>
         </div>
 
         <div class="form-row form-row-2">
           <div class="form-group">
-            <label for="fFatherMobile">Father's Mobile No.</label>
-            <input type="tel" id="fFatherMobile" class="input" placeholder="10-digit mobile" />
+            <label for="fFatherOcc">Father's Occupation *</label>
+            <input type="text" id="fFatherOcc" class="input" required />
           </div>
           <div class="form-group">
-            <label for="fMotherMobile">Mother's Mobile No.</label>
-            <input type="tel" id="fMotherMobile" class="input" placeholder="10-digit mobile" />
+            <label for="fMotherOcc">Mother's Occupation *</label>
+            <input type="text" id="fMotherOcc" class="input" required />
+          </div>
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="fFatherMobile">Father's Mobile No. *</label>
+            <input type="tel" id="fFatherMobile" class="input" placeholder="10-digit mobile" required />
+          </div>
+          <div class="form-group">
+            <label for="fMotherMobile">Mother's Mobile No. *</label>
+            <input type="tel" id="fMotherMobile" class="input" placeholder="10-digit mobile" required />
           </div>
         </div>
 
         <div class="form-row form-row-3">
           <div class="form-group">
-            <label for="fArea">Area / Locality</label>
-            <input type="text" id="fArea" class="input" />
+            <label for="fArea">Area / Locality *</label>
+            <input type="text" id="fArea" class="input" required />
           </div>
           <div class="form-group">
-            <label for="fBoarding">Day Scholar / Hostel</label>
-            <select id="fBoarding" class="input">
+            <label for="fBoarding">Day Scholar / Hostel *</label>
+            <select id="fBoarding" class="input" required>
               <option value="Day Scholar">Day Scholar (D.S.)</option>
               <option value="Hostel">Hostel</option>
             </select>
           </div>
           <div class="form-group">
-            <label for="fPrevSchool">Previous Schooling</label>
-            <input type="text" id="fPrevSchool" class="input" />
+            <label for="fPrevSchool">Previous Schooling *</label>
+            <input type="text" id="fPrevSchool" class="input" required />
           </div>
         </div>
 
         <div class="form-row form-row-2">
           <div class="form-group">
-            <label for="fSource">How did you come to know about our school?</label>
-            <select id="fSource" class="input">
+            <label for="fSource">How did you come to know about our school? *</label>
+            <select id="fSource" class="input" required>
               <option value="">-- Select --</option>
               <option value="Newspaper Advertisement">Newspaper Advertisement</option>
               <option value="Social media">Social media</option>
@@ -423,11 +433,11 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="fStatus">Enquiry Status</label>
-            <select id="fStatus" class="input">
+            <label for="fStatus">Enquiry Status *</label>
+            <select id="fStatus" class="input" required>
               <option value="New">New</option>
               <option value="Follow-up">Follow-up</option>
-              <option value="Admitted">Admitted (Counts in 26-27 Strength)</option>
+              <option value="Admitted">Admitted</option>
               <option value="Closed">Closed / Not Interested</option>
             </select>
           </div>
