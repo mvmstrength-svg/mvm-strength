@@ -346,8 +346,8 @@ const server = http.createServer(async (req, res) => {
       const formFilled = body.formFilled === 'Yes' ? 'Yes' : 'No';
       const cycleId = body.cycleId || (data.strengthCycles[0] && data.strengthCycles[0].id);
 
-      if (!studentName || !grade) {
-        return sendJson(res, 400, { error: 'Student Name and Class/Grade are required' });
+      if (!studentName || !grade || !reason) {
+        return sendJson(res, 400, { error: 'Student Name, Class/Grade, and TC Reason are mandatory' });
       }
 
       const nowIso = new Date().toISOString();

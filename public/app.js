@@ -554,14 +554,12 @@ async function loadTcs() {
   state.cycles = data.cycles || [];
 
   const filterCycle = document.getElementById('tcFilterCycle');
-  const formCycle = document.getElementById('tcCycle');
   const prevFilter = filterCycle.value;
 
   filterCycle.innerHTML = `<option value="">All Cycles</option>` +
     state.cycles.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
   if (prevFilter) filterCycle.value = prevFilter;
 
-  formCycle.innerHTML = state.cycles.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
   if (!state.students.length) {
     const stuRes = await api('/api/students');
     state.students = stuRes.students || [];
@@ -664,8 +662,6 @@ async function openNewTcModal() {
   document.getElementById('tcModalTitle').textContent = 'Add TC Entry';
   document.getElementById('tcId').value = '';
   document.getElementById('tcForm').reset();
-  document.getElementById('tcDate').value = new Date().toISOString().slice(0, 10);
-  if (state.activeCycleId) document.getElementById('tcCycle').value = state.activeCycleId;
   const filterGrade = document.getElementById('tcFilterGrade').value;
   if (filterGrade) document.getElementById('tcGrade').value = filterGrade;
   document.getElementById('tcStudentSuggestions').hidden = true;
@@ -682,12 +678,16 @@ async function saveTcForm(ev) {
   const payload = {
     studentName: document.getElementById('tcStudentName').value.trim(),
     grade: document.getElementById('tcGrade').value,
-    cycleId: document.getElementById('tcCycle').value,
-    date: document.getElementById('tcDate').value,
+    cycleId: state.activeCycleId || '26-27_27-28',
+    date: new Date().toISOString().slice(0, 10),
     reason: document.getElementById('tcReason').value.trim(),
     status: document.querySelector('input[name="tcStatus"]:checked')?.value || 'Doubt',
     formFilled: document.querySelector('input[name="tcFormFilled"]:checked')?.value || 'No'
   };
+  if (!payload.studentName || !payload.grade || !payload.reason) {
+    alert('Please fill all mandatory TC details (Class, Student Name, and TC Reason).');
+    return;
+  }
   await api('/api/tcs', { method: 'POST', body: JSON.stringify(payload) });
   showToast('TC added & deducted from Overall Strength');
   closeTcModal();
