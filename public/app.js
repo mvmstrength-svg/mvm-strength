@@ -176,8 +176,8 @@ async function loadDashboard() {
     },
     {
       label: 'TC',
-      value: tcStats ? tcStats.total : 0,
-      sub: `Doubt: ${tcStats ? tcStats.doubt : 0} • Confirm: ${tcStats ? tcStats.confirm : 0} • XII - ${strength.tcSummary.xiiTc}`
+      value: (tcStats ? tcStats.total : 0) + (strength.tcSummary ? strength.tcSummary.xiiTc : 0),
+      sub: `Doubt: ${tcStats ? tcStats.doubt : 0} • Confirm: ${tcStats ? tcStats.confirm : 0} • XII - ${strength.tcSummary ? strength.tcSummary.xiiTc : 0}`
     }
   ];
 
