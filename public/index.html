@@ -62,10 +62,7 @@
 
       <nav class="nav-tabs" role="tablist">
         <button class="nav-tab active" data-tab="dashboard" role="tab">Dashboard</button>
-        <button class="nav-tab" data-tab="enquiries" role="tab">Admission Enquiry</button>
-        <button class="nav-tab" data-tab="tc" role="tab">TC</button>
-        <button class="nav-tab" data-tab="strength" role="tab">School Strength</button>
-        <button class="nav-tab" data-tab="students" role="tab">Student List</button>
+        <button class="nav-tab" data-tab="admission" id="navAdmissionGroup" role="tab">Admission</button>
         <button class="nav-tab" data-tab="bufee" role="tab">B&amp;U Fee</button>
         <button class="nav-tab" data-tab="mirrornote" role="tab">Mirror Note</button>
       </nav>
@@ -77,6 +74,16 @@
         <button class="btn btn-topbar-ghost" id="btnLogout">Logout</button>
       </div>
     </header>
+
+    <!-- Admission Sub-Navigation Bar -->
+    <div id="admissionSubBar" class="sub-nav-bar no-print" style="display:none;">
+      <div class="sub-nav-inner">
+        <button class="sub-nav-tab active" data-tab="enquiries">Admission Enquiry</button>
+        <button class="sub-nav-tab" data-tab="tc">TC</button>
+        <button class="sub-nav-tab" data-tab="strength">School Strength</button>
+        <button class="sub-nav-tab" data-tab="students">Student List</button>
+      </div>
+    </div>
 
     <!-- Main Content -->
     <main class="main-content">

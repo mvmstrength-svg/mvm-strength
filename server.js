@@ -113,6 +113,34 @@ function getNextSrNo(enquiries) {
   return maxSr + 1;
 }
 
+const sseClients = new Set();
+
+function broadcastUpdate(topic = 'all') {
+  const payload = `data: ${JSON.stringify({ topic, ts: Date.now() })}\n\n`;
+  for (const clientRes of sseClients) {
+    try {
+      clientRes.write(payload);
+    } catch {
+      sseClients.delete(clientRes);
+    }
+  }
+}
+
+async function persistAndBroadcast(data, topic = 'all') {
+  await writeData(data);
+  broadcastUpdate(topic);
+}
+
+setInterval(() => {
+  for (const clientRes of sseClients) {
+    try {
+      clientRes.write(': ping\n\n');
+    } catch {
+      sseClients.delete(clientRes);
+    }
+  }
+}, 25000);
+
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url, `http://${req.headers.host}`);
   const pathname = urlObj.pathname;
@@ -170,6 +198,20 @@ const server = http.createServer(async (req, res) => {
       if (!currentUser) {
         return sendJson(res, 401, { error: 'Authentication required' });
       }
+    }
+
+    if (pathname === '/api/events' && req.method === 'GET') {
+      res.writeHead(200, {
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        Connection: 'keep-alive'
+      });
+      res.write(`data: ${JSON.stringify({ topic: 'connected', ts: Date.now() })}\n\n`);
+      sseClients.add(res);
+      req.on('close', () => {
+        sseClients.delete(res);
+      });
+      return;
     }
 
     if (pathname === '/api/dashboard' && req.method === 'GET') {
@@ -371,7 +413,7 @@ const server = http.createServer(async (req, res) => {
       if (newEnquiry.status === 'Admitted') {
         data.settings.lastStrengthUpdated = formatNowStamp();
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 201, { enquiry: newEnquiry });
     }
 
@@ -397,7 +439,7 @@ const server = http.createServer(async (req, res) => {
       if (existing.status !== updated.status && (existing.status === 'Admitted' || updated.status === 'Admitted')) {
         data.settings.lastStrengthUpdated = formatNowStamp();
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { enquiry: updated });
     }
 
@@ -414,7 +456,7 @@ const server = http.createServer(async (req, res) => {
       if (removed.status === 'Admitted') {
         data.settings.lastStrengthUpdated = formatNowStamp();
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -462,7 +504,7 @@ const server = http.createServer(async (req, res) => {
       data.tcs.push(newTc);
       const targetCycle = data.strengthCycles.find(c => c.id === cycleId);
       if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 201, { tc: newTc });
     }
 
@@ -488,7 +530,7 @@ const server = http.createServer(async (req, res) => {
       data.tcs[idx] = updated;
       const targetCycle = data.strengthCycles.find(c => c.id === updated.cycleId);
       if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { tc: updated });
     }
 
@@ -503,7 +545,7 @@ const server = http.createServer(async (req, res) => {
       const removed = data.tcs.splice(idx, 1)[0];
       const targetCycle = data.strengthCycles.find(c => c.id === removed.cycleId);
       if (targetCycle) targetCycle.lastUpdated = formatNowStamp();
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -532,7 +574,7 @@ const server = http.createServer(async (req, res) => {
       newCycle.lastUpdated = formatNowStamp();
       data.settings = data.settings || {};
       data.settings.activeDashboardCycleId = newCycle.id;
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 201, {
         ...computeStrengthReport(data, newCycle.id),
         cycles: data.strengthCycles.map(c => ({
@@ -574,7 +616,7 @@ const server = http.createServer(async (req, res) => {
 
       cycle.lastUpdated = formatNowStamp();
       data.settings.lastStrengthUpdated = cycle.lastUpdated;
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, {
         ...computeStrengthReport(data, cycle.id),
         cycles: data.strengthCycles.map(c => ({
@@ -621,7 +663,7 @@ const server = http.createServer(async (req, res) => {
         updatedAt: new Date().toISOString()
       };
       data.students.push(newStudent);
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 201, { student: newStudent });
     }
 
@@ -653,7 +695,7 @@ const server = http.createServer(async (req, res) => {
         updatedAt: new Date().toISOString()
       };
       data.students[idx] = updated;
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { student: updated });
     }
 
@@ -666,7 +708,7 @@ const server = http.createServer(async (req, res) => {
       const idx = (data.students || []).findIndex(s => s.id === id);
       if (idx === -1) return sendJson(res, 404, { error: 'Student not found' });
       data.students.splice(idx, 1);
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -703,7 +745,7 @@ const server = http.createServer(async (req, res) => {
       for (const r of (data.buRates || [])) {
         if (r[key] === undefined) r[key] = 0;
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 201, { items: data.buItems, rates: data.buRates });
     }
 
@@ -724,7 +766,7 @@ const server = http.createServer(async (req, res) => {
           }
         }
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { rates: data.buRates });
     }
 
@@ -737,7 +779,7 @@ const server = http.createServer(async (req, res) => {
         gender: body.gender === 'G' ? 'G' : 'B',
         items: body.items || {}
       };
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true, selection: data.buStudentSelections[studentId] });
     }
 
@@ -753,7 +795,7 @@ const server = http.createServer(async (req, res) => {
           };
         }
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true, selections: data.buStudentSelections });
     }
 
@@ -797,7 +839,7 @@ const server = http.createServer(async (req, res) => {
         savedAt: new Date().toISOString()
       };
       data.mirrorNotes[key] = record;
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true, record });
     }
 
@@ -836,7 +878,7 @@ const server = http.createServer(async (req, res) => {
         createdAt: new Date().toISOString()
       };
       data.users.push(newUser);
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 201, { user: sanitizeUser(newUser) });
     }
 
@@ -855,7 +897,7 @@ const server = http.createServer(async (req, res) => {
       if (body.password && String(body.password).length >= 4) {
         user.passwordHash = hashPassword(String(body.password));
       }
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { user: sanitizeUser(user) });
     }
 
@@ -871,7 +913,7 @@ const server = http.createServer(async (req, res) => {
       const idx = data.users.findIndex(u => u.id === id);
       if (idx === -1) return sendJson(res, 404, { error: 'User not found' });
       data.users.splice(idx, 1);
-      await writeData(data);
+      await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true });
     }
 

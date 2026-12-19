@@ -44,7 +44,47 @@ function isAdmin() {
   return state.user && state.user.role === 'admin';
 }
 
+let liveEventSource = null;
+const ADMISSION_TABS = new Set(['enquiries', 'tc', 'strength', 'students']);
+
+function disconnectLiveSync() {
+  if (liveEventSource) {
+    liveEventSource.close();
+    liveEventSource = null;
+  }
+}
+
+function connectLiveSync() {
+  disconnectLiveSync();
+  if (!window.EventSource) return;
+  liveEventSource = new EventSource('/api/events');
+  liveEventSource.onmessage = (ev) => {
+    try {
+      const msg = JSON.parse(ev.data);
+      if (msg.topic === 'connected') return;
+      // Don't interrupt if user has an open modal form
+      const anyModalOpen = document.querySelector('.modal-backdrop.open');
+      if (anyModalOpen) return;
+      refreshActiveTab();
+    } catch {}
+  };
+}
+
+function refreshActiveTab() {
+  const activePanel = document.querySelector('.tab-panel.active');
+  if (!activePanel) return;
+  const tabName = activePanel.id.replace('tab-', '');
+  if (tabName === 'dashboard') loadDashboard();
+  if (tabName === 'enquiries') loadEnquiries();
+  if (tabName === 'tc') loadTcs();
+  if (tabName === 'strength') loadStrength(state.activeCycleId);
+  if (tabName === 'students') loadStudents();
+  if (tabName === 'bufee') loadBuFee();
+  if (tabName === 'mirrornote') loadMirrorNote();
+}
+
 function showLoginScreen() {
+  disconnectLiveSync();
   state.user = null;
   document.getElementById('appShell').style.display = 'none';
   document.getElementById('loginScreen').style.display = 'flex';
@@ -61,13 +101,13 @@ function applyRoleUI() {
   document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
 
-  // Staff only sees Admission Enquiry; Admin sees all tabs
+  // Staff only sees Admission -> Admission Enquiry; Admin sees all tabs
   document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="mirrornote"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
   document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
 }
 
@@ -76,6 +116,7 @@ function showAppShell(user) {
   document.getElementById('loginScreen').style.display = 'none';
   document.getElementById('appShell').style.display = 'flex';
   applyRoleUI();
+  connectLiveSync();
   switchTab(isAdmin() ? 'dashboard' : 'enquiries');
 }
 
@@ -136,9 +177,25 @@ function populateGradeSelects() {
 
 // Navigation Tabs
 function switchTab(tabName) {
+  if (tabName === 'admission') {
+    tabName = state.lastAdmissionTab || 'enquiries';
+  }
+  const inAdmission = ADMISSION_TABS.has(tabName);
+  if (inAdmission) {
+    state.lastAdmissionTab = tabName;
+  }
+
   document.querySelectorAll('.nav-tab').forEach(btn => {
+    const isMatch = btn.dataset.tab === tabName || (inAdmission && btn.dataset.tab === 'admission');
+    btn.classList.toggle('active', isMatch);
+  });
+
+  const subBar = document.getElementById('admissionSubBar');
+  subBar.style.display = inAdmission ? 'block' : 'none';
+  document.querySelectorAll('.sub-nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
+
   document.querySelectorAll('.tab-panel').forEach(panel => {
     panel.classList.toggle('active', panel.id === `tab-${tabName}`);
   });
@@ -1645,7 +1702,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  document.querySelectorAll('.nav-tab').forEach(btn => {
+  document.querySelectorAll('.nav-tab, .sub-nav-tab').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
   document.querySelectorAll('[data-goto]').forEach(btn => {

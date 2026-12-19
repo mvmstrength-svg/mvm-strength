@@ -1728,3 +1728,41 @@ body {
   padding: 10px 12px;
   font-size: 13px;
 }
+
+/* Admission Sub-Navigation Bar */
+.sub-nav-bar {
+  background: #e2e8f0;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 20px;
+}
+
+.sub-nav-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.sub-nav-tab {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  padding: 7px 15px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.sub-nav-tab:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.sub-nav-tab.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
