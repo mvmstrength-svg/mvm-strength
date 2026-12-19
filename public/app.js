@@ -9,6 +9,7 @@ let state = {
   enquiries: [],
   nextSrNo: 201,
   tcs: [],
+  students: [],
   cycles: [],
   activeCycleId: '26-27_27-28',
   strength: null
@@ -57,10 +58,11 @@ function applyRoleUI() {
   document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
 
-  // Staff only sees Admission Enquiry; Admin sees Dashboard, Admission Enquiry, TC, and School Strength
+  // Staff only sees Admission Enquiry; Admin sees Dashboard, Admission Enquiry, TC, School Strength, and Student List
   document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
   document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
 }
 
@@ -96,7 +98,9 @@ function populateGradeSelects() {
     document.getElementById('enqFilterGrade'),
     document.getElementById('fGrade'),
     document.getElementById('tcFilterGrade'),
-    document.getElementById('tcGrade')
+    document.getElementById('tcGrade'),
+    document.getElementById('stuFilterGrade'),
+    document.getElementById('stuGrade')
   ];
   for (const g of GRADES) {
     targets.forEach(sel => {
@@ -135,6 +139,7 @@ function switchTab(tabName) {
   if (tabName === 'enquiries') loadEnquiries();
   if (tabName === 'tc') loadTcs();
   if (tabName === 'strength') loadStrength(state.activeCycleId);
+  if (tabName === 'students') loadStudents();
 }
 
 // DASHBOARD
@@ -932,6 +937,125 @@ function exportStrengthCsv() {
   downloadCsv('school_strength_report.csv', [header, ...rows]);
 }
 
+// STUDENT LIST (EMIS No. Compulsory)
+async function loadStudents() {
+  const data = await api('/api/students');
+  state.students = data.students || [];
+  renderStudentsTable();
+}
+
+function getFilteredStudents() {
+  const q = document.getElementById('stuSearch').value.trim().toLowerCase();
+  const grade = document.getElementById('stuFilterGrade').value;
+  const section = document.getElementById('stuFilterSection').value;
+
+  return state.students.filter(s => {
+    if (grade && s.grade !== grade) return false;
+    if (section && s.section !== section) return false;
+    if (q) {
+      const hay = `${s.name} ${s.emisNo} ${s.grade} ${s.section}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderStudentsTable() {
+  const list = getFilteredStudents();
+  document.getElementById('studentsCountBadge').textContent = `${list.length} Students`;
+  const tbody = document.getElementById('studentsTbody');
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:#64748b;">No students found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = list.map(s => `
+    <tr>
+      <td data-label="S.No"><strong>${escapeHtml(s.sNo)}</strong></td>
+      <td data-label="EMIS No.">
+        ${s.emisNo
+          ? `<code>${escapeHtml(s.emisNo)}</code>`
+          : `<span class="badge badge-followup">EMIS Required</span>`}
+      </td>
+      <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong></td>
+      <td data-label="Class"><strong>${escapeHtml(s.grade)}</strong></td>
+      <td data-label="Section">${escapeHtml(s.section)}</td>
+      <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
+        <button class="btn btn-sm btn-outline" onclick="openEditStudent('${s.id}')">Edit</button>
+        ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteStudent('${s.id}')">Delete</button>` : ''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+function openNewStudentModal() {
+  document.getElementById('studentModalTitle').textContent = 'Add Student';
+  document.getElementById('stuId').value = '';
+  document.getElementById('studentForm').reset();
+  const filterGrade = document.getElementById('stuFilterGrade').value;
+  if (filterGrade) document.getElementById('stuGrade').value = filterGrade;
+  const filterSec = document.getElementById('stuFilterSection').value;
+  if (filterSec) document.getElementById('stuSection').value = filterSec;
+  document.getElementById('studentModal').classList.add('open');
+}
+
+window.openEditStudent = function(id) {
+  const s = state.students.find(item => item.id === id);
+  if (!s) return;
+  document.getElementById('studentModalTitle').textContent = `Edit Student — ${s.name}`;
+  document.getElementById('stuId').value = s.id;
+  document.getElementById('stuName').value = s.name || '';
+  document.getElementById('stuEmis').value = s.emisNo || '';
+  document.getElementById('stuGrade').value = s.grade || 'I';
+  document.getElementById('stuSection').value = s.section || 'A1';
+  document.getElementById('stuSNo').value = s.sNo || '';
+  document.getElementById('studentModal').classList.add('open');
+};
+
+function closeStudentModal() {
+  document.getElementById('studentModal').classList.remove('open');
+}
+
+async function saveStudentForm(ev) {
+  ev.preventDefault();
+  const id = document.getElementById('stuId').value;
+  const payload = {
+    name: document.getElementById('stuName').value.trim(),
+    emisNo: document.getElementById('stuEmis').value.trim(),
+    grade: document.getElementById('stuGrade').value,
+    section: document.getElementById('stuSection').value,
+    sNo: document.getElementById('stuSNo').value
+  };
+  if (!payload.emisNo) {
+    alert('EMIS No. is compulsory!');
+    return;
+  }
+  if (id) {
+    await api(`/api/students/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    showToast('Student updated');
+  } else {
+    await api('/api/students', { method: 'POST', body: JSON.stringify(payload) });
+    showToast('Student added');
+  }
+  closeStudentModal();
+  await loadStudents();
+}
+
+window.deleteStudent = async function(id) {
+  if (!confirm('Delete this student record?')) return;
+  await api(`/api/students/${id}`, { method: 'DELETE' });
+  showToast('Student deleted');
+  await loadStudents();
+};
+
+function exportStudentsCsv() {
+  const list = getFilteredStudents();
+  const header = ['S.No', 'EMIS No.', 'Student Name', 'Class', 'Section'];
+  const rows = list.map(s => [s.sNo, s.emisNo, s.name, s.grade, s.section]);
+  downloadCsv('student_list.csv', [header, ...rows]);
+}
+
 // USER MANAGEMENT (Admin)
 async function openUsersModal() {
   document.getElementById('usersModal').classList.add('open');
@@ -1091,6 +1215,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   ['tcSearch', 'tcFilterGrade', 'tcFilterStatus', 'tcFilterCycle'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderTcsTable);
     document.getElementById(id).addEventListener('change', renderTcsTable);
+  });
+
+  // Student List listeners
+  document.getElementById('btnNewStudent').addEventListener('click', openNewStudentModal);
+  document.getElementById('btnCloseStudentModal').addEventListener('click', closeStudentModal);
+  document.getElementById('btnCancelStudentModal').addEventListener('click', closeStudentModal);
+  document.getElementById('studentForm').addEventListener('submit', saveStudentForm);
+  document.getElementById('btnExportStudents').addEventListener('click', exportStudentsCsv);
+  ['stuSearch', 'stuFilterGrade', 'stuFilterSection'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderStudentsTable);
+    document.getElementById(id).addEventListener('change', renderStudentsTable);
   });
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');

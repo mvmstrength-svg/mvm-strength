@@ -182,6 +182,15 @@ function migrateDataStructure(data) {
     data.tcs = [];
     changed = true;
   }
+  if (!Array.isArray(data.students) || data.students.length === 0) {
+    const seedPath = path.join(DATA_DIR, 'students_seed.json');
+    if (fs.existsSync(seedPath)) {
+      data.students = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
+    } else {
+      data.students = [];
+    }
+    changed = true;
+  }
   if (!Array.isArray(data.strengthCycles) || data.strengthCycles.length === 0) {
     const baseStrength = data.strength || DEFAULT_SEED.strength;
     const cycle1 = {

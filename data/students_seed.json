@@ -1,0 +1,4626 @@
+[
+  {
+    "id": "stu-I-A1-1",
+    "sNo": 1,
+    "emisNo": "2030917447",
+    "name": "AKHIL.S",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-1",
+    "sNo": 1,
+    "emisNo": "1000000003",
+    "name": "DHANAMITHRAN.T.Y",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-2",
+    "sNo": 2,
+    "emisNo": "2028656702",
+    "name": "DEVRANJAN.B.L",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-2",
+    "sNo": 2,
+    "emisNo": "2030925050",
+    "name": "DHANUSH.S",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-3",
+    "sNo": 3,
+    "emisNo": "2030671486",
+    "name": "GUNAVAZHAGAN.M",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-3",
+    "sNo": 3,
+    "emisNo": "2030924911",
+    "name": "JEGATH VRIKKSHAN.P",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-4",
+    "sNo": 4,
+    "emisNo": "2030103449",
+    "name": "HARSHAN.K",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-4",
+    "sNo": 4,
+    "emisNo": "2030924464",
+    "name": "NIIMALAN.S",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-5",
+    "sNo": 5,
+    "emisNo": "2032306415",
+    "name": "HARSH CHAUHAN",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-5",
+    "sNo": 5,
+    "emisNo": "2030981794",
+    "name": "NITHTHIN.K",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-6",
+    "sNo": 6,
+    "emisNo": "2029924122",
+    "name": "JEYASIDDHARTH.J.P",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-6",
+    "sNo": 6,
+    "emisNo": "2030915089",
+    "name": "RITHESH.P.P",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-7",
+    "sNo": 7,
+    "emisNo": "2030915858",
+    "name": "KOUSHIKAN.M",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-7",
+    "sNo": 7,
+    "emisNo": "2030925370",
+    "name": "SHASHTICVEL.G.S",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-8",
+    "sNo": 8,
+    "emisNo": "2030140169",
+    "name": "MAGIN ATHIRAN.P",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-8",
+    "sNo": 8,
+    "emisNo": "2029990047",
+    "name": "THEJESHWARAN.V",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-9",
+    "sNo": 9,
+    "emisNo": "1000000001",
+    "name": "VAISHIKAN.S.R",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-9",
+    "sNo": 9,
+    "emisNo": "2031022598",
+    "name": "VARSHITH.M",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-10",
+    "sNo": 10,
+    "emisNo": "2030927807",
+    "name": "YOGITH.K",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-10",
+    "sNo": 10,
+    "emisNo": "2029923705",
+    "name": "VITHUN KRITHIK.Y",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-11",
+    "sNo": 11,
+    "emisNo": "2030147987",
+    "name": "BERYL AVISHAG.J.D",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-11",
+    "sNo": 11,
+    "emisNo": "2030086540",
+    "name": "YUVADARSHAN.K",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-12",
+    "sNo": 12,
+    "emisNo": "1000000002",
+    "name": "DHANANTHI.K",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-12",
+    "sNo": 12,
+    "emisNo": "2030318503",
+    "name": "ATHIRA.A",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-13",
+    "sNo": 13,
+    "emisNo": "2030918913",
+    "name": "KANISHKA.S.L",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-13",
+    "sNo": 13,
+    "emisNo": "2031691362",
+    "name": "DHANSHIKA SAKTHI.G",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-14",
+    "sNo": 14,
+    "emisNo": "2030745182",
+    "name": "KIRUTHVIKA.B",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-14",
+    "sNo": 14,
+    "emisNo": "1000000004",
+    "name": "DHANVIKA.T.Y",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-15",
+    "sNo": 15,
+    "emisNo": "2030911365",
+    "name": "LEEYAZH.S",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-15",
+    "sNo": 15,
+    "emisNo": "2031056731",
+    "name": "EDHALYA.T",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-16",
+    "sNo": 16,
+    "emisNo": "2031706754",
+    "name": "LOGHAMIDHURA.M",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-16",
+    "sNo": 16,
+    "emisNo": "2030599228",
+    "name": "JEFFINA.R",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-17",
+    "sNo": 17,
+    "emisNo": "2030897014",
+    "name": "NEERA IKIGAI.E.D",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-17",
+    "sNo": 17,
+    "emisNo": "2030114448",
+    "name": "LAKSSHITHA.T",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-18",
+    "sNo": 18,
+    "emisNo": "1030014880",
+    "name": "NIRALYAA.S.A",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-18",
+    "sNo": 18,
+    "emisNo": "2029924164",
+    "name": "LIYASINI SREE.V",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-19",
+    "sNo": 19,
+    "emisNo": "2029923756",
+    "name": "SAMYUKTHAA.V.S",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-19",
+    "sNo": 19,
+    "emisNo": "2030923744",
+    "name": "MAHITHASRI.T",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-20",
+    "sNo": 20,
+    "emisNo": "2030103464",
+    "name": "SHRI THANYA.M",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-20",
+    "sNo": 20,
+    "emisNo": "1000000005",
+    "name": "NAVISNA.K",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-21",
+    "sNo": 21,
+    "emisNo": "2030897144",
+    "name": "SHRISTI.G.K",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-21",
+    "sNo": 21,
+    "emisNo": "2030111194",
+    "name": "NITARAAVAMIKA.S",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-22",
+    "sNo": 22,
+    "emisNo": "2030103133",
+    "name": "THANIRIKA.K",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-22",
+    "sNo": 22,
+    "emisNo": "2031968250",
+    "name": "SHRITHIKA PRASEED",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-23",
+    "sNo": 23,
+    "emisNo": "2030103056",
+    "name": "THANISHA.J",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-23",
+    "sNo": 23,
+    "emisNo": "2031022451",
+    "name": "THANVIKA.S",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-I-A1-24",
+    "sNo": 24,
+    "emisNo": "2030248575",
+    "name": "YAZHINI.J",
+    "grade": "I",
+    "section": "A1"
+  },
+  {
+    "id": "stu-I-A2-24",
+    "sNo": 24,
+    "emisNo": "2030897695",
+    "name": "THEJU.B",
+    "grade": "I",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-1",
+    "sNo": 1,
+    "emisNo": "2029977900",
+    "name": "AADISH .K",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-1",
+    "sNo": 1,
+    "emisNo": "2032137641",
+    "name": "AADHITHYA.N",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-2",
+    "sNo": 2,
+    "emisNo": "2029780639",
+    "name": "AARUDHRACHEZHIAN .S.S",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-2",
+    "sNo": 2,
+    "emisNo": "2029977985",
+    "name": "ABDHUL RAKHMAN.J",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-3",
+    "sNo": 3,
+    "emisNo": "2030043696",
+    "name": "AREVARAPU DEVANSH",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-3",
+    "sNo": 3,
+    "emisNo": "2029961505",
+    "name": "ABIKOUSIK.G.N",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-4",
+    "sNo": 4,
+    "emisNo": "2029781160",
+    "name": "DHASHVANTH .D",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-4",
+    "sNo": 4,
+    "emisNo": "2028923798",
+    "name": "DAKSHITH.S",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-5",
+    "sNo": 5,
+    "emisNo": "2028813821",
+    "name": "DIVINTH .R",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-5",
+    "sNo": 5,
+    "emisNo": "2028900162",
+    "name": "DHARUN SARAVANAN.K",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-6",
+    "sNo": 6,
+    "emisNo": "2031690940",
+    "name": "DIVYANSHU CHAUHAN",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-6",
+    "sNo": 6,
+    "emisNo": "2029967473",
+    "name": "GAJANTHAN.J",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-7",
+    "sNo": 7,
+    "emisNo": "2029961311",
+    "name": "HRITHIK .R",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-7",
+    "sNo": 7,
+    "emisNo": "2030071369",
+    "name": "KAYILAN.M",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-8",
+    "sNo": 8,
+    "emisNo": "2028900094",
+    "name": "KIRTHIV GOBINATH",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-8",
+    "sNo": 8,
+    "emisNo": "2029977638",
+    "name": "MITHUN KARTHICK.G",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-9",
+    "sNo": 9,
+    "emisNo": "2029977598",
+    "name": "MOHAMED SHAMEER .N",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-9",
+    "sNo": 9,
+    "emisNo": "2029977143",
+    "name": "NIKHIL VEL.A",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-10",
+    "sNo": 10,
+    "emisNo": "2029977481",
+    "name": "ROHIT .P",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-10",
+    "sNo": 10,
+    "emisNo": "2028900693",
+    "name": "SASWIN.V.P",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-11",
+    "sNo": 11,
+    "emisNo": "2028900065",
+    "name": "SHAKTHIDHARANN .U",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-11",
+    "sNo": 11,
+    "emisNo": "2028716589",
+    "name": "SIDHU KARTHICK.K",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-12",
+    "sNo": 12,
+    "emisNo": "2028715398",
+    "name": "SHREE SUKUVELAN .R",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-12",
+    "sNo": 12,
+    "emisNo": "2028715453",
+    "name": "SREE AADHAV.M.S",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-13",
+    "sNo": 13,
+    "emisNo": "2028900213",
+    "name": "THIRUPUZHAL .N",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-13",
+    "sNo": 13,
+    "emisNo": "2028704223",
+    "name": "SRI RITHISH KUMAR.K",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-14",
+    "sNo": 14,
+    "emisNo": "2029977530",
+    "name": "VISAKAMITHIRAN .T",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-14",
+    "sNo": 14,
+    "emisNo": "2029969087",
+    "name": "THUGILAN.R",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-15",
+    "sNo": 15,
+    "emisNo": "2029961374",
+    "name": "AARAADHIYA .J.K",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-15",
+    "sNo": 15,
+    "emisNo": "2028967181",
+    "name": "VITHUN.S",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-16",
+    "sNo": 16,
+    "emisNo": "2029977412",
+    "name": "AARATHANA .K",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-16",
+    "sNo": 16,
+    "emisNo": "2029977671",
+    "name": "AKSHARA.K",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-17",
+    "sNo": 17,
+    "emisNo": "2028900994",
+    "name": "ATHARSHANA .S.S",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-17",
+    "sNo": 17,
+    "emisNo": "2030073770",
+    "name": "BAVANIKA.K.G",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-18",
+    "sNo": 18,
+    "emisNo": "2029977389",
+    "name": "DEEKSHIDHAYA .G",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-18",
+    "sNo": 18,
+    "emisNo": "2029977722",
+    "name": "HARTHIKA.T",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-19",
+    "sNo": 19,
+    "emisNo": "2030069648",
+    "name": "DHANVIKAA .S.M",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-19",
+    "sNo": 19,
+    "emisNo": "2028900721",
+    "name": "ISHANA.P",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-20",
+    "sNo": 20,
+    "emisNo": "2029977935",
+    "name": "GYANAMANJARI SWAIN .P",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-20",
+    "sNo": 20,
+    "emisNo": "2029614274",
+    "name": "KAYALVIZHI.S",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-21",
+    "sNo": 21,
+    "emisNo": "2028704121",
+    "name": "KRISHIKAA .K",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-21",
+    "sNo": 21,
+    "emisNo": "2028382576",
+    "name": "MAHAA.L",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-22",
+    "sNo": 22,
+    "emisNo": "2030093566",
+    "name": "MIGALI .S.A",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-22",
+    "sNo": 22,
+    "emisNo": "2030043718",
+    "name": "MIRACLIN JOY.J",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-23",
+    "sNo": 23,
+    "emisNo": "2029977358",
+    "name": "NIKKITHA .S.S",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-23",
+    "sNo": 23,
+    "emisNo": "2029783068",
+    "name": "NARMADHA DEVI.K",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-24",
+    "sNo": 24,
+    "emisNo": "2028774423",
+    "name": "NILA .T",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-24",
+    "sNo": 24,
+    "emisNo": "2029977870",
+    "name": "RAJATHANVIKA.A",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-25",
+    "sNo": 25,
+    "emisNo": "2030982045",
+    "name": "SANDHYA KUMARI",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-25",
+    "sNo": 25,
+    "emisNo": "2028900575",
+    "name": "RUDHVEKA.K",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-26",
+    "sNo": 26,
+    "emisNo": "2029622205",
+    "name": "SASHVIKA.J",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-26",
+    "sNo": 26,
+    "emisNo": "2029977748",
+    "name": "THANVI.Y",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-27",
+    "sNo": 27,
+    "emisNo": "2030200196",
+    "name": "SHADHURTHIKA .G.M",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-27",
+    "sNo": 27,
+    "emisNo": "2029924269",
+    "name": "THIYA SRI.S",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-II-A1-28",
+    "sNo": 28,
+    "emisNo": "2029977327",
+    "name": "SHREE INIYAAL .T.M",
+    "grade": "II",
+    "section": "A1"
+  },
+  {
+    "id": "stu-II-A2-28",
+    "sNo": 28,
+    "emisNo": "2029969093",
+    "name": "THUHIRA.R",
+    "grade": "II",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-1",
+    "sNo": 1,
+    "emisNo": "301",
+    "name": "AADHIK.S.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-1",
+    "sNo": 1,
+    "emisNo": "332",
+    "name": "ANIRVINNA BHAIRAV.E",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-2",
+    "sNo": 2,
+    "emisNo": "302",
+    "name": "INAN.R",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-2",
+    "sNo": 2,
+    "emisNo": "333",
+    "name": "ARUN PRANAV.N",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-3",
+    "sNo": 3,
+    "emisNo": "303",
+    "name": "JABRIL ZIYON.J.D",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-3",
+    "sNo": 3,
+    "emisNo": "334",
+    "name": "DHAKSHESH.M",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-4",
+    "sNo": 4,
+    "emisNo": "304",
+    "name": "KRITHVIK.G",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-4",
+    "sNo": 4,
+    "emisNo": "335",
+    "name": "GAJANESH.S.H",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-5",
+    "sNo": 5,
+    "emisNo": "305",
+    "name": "LAKSHITH.V.S",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-5",
+    "sNo": 5,
+    "emisNo": "363",
+    "name": "GOWARAVA BAHARTHI.M",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-6",
+    "sNo": 6,
+    "emisNo": "306",
+    "name": "MAYANK KUMAR MIRDHA",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-6",
+    "sNo": 6,
+    "emisNo": "336",
+    "name": "KANISK MANIKKAM.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-7",
+    "sNo": 7,
+    "emisNo": "307",
+    "name": "MITHRAN.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-7",
+    "sNo": 7,
+    "emisNo": "337",
+    "name": "KATHIEER.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-8",
+    "sNo": 8,
+    "emisNo": "308",
+    "name": "NAKSH SINGH",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-8",
+    "sNo": 8,
+    "emisNo": "338",
+    "name": "KESHAVA KRISHNA.D",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-9",
+    "sNo": 9,
+    "emisNo": "309",
+    "name": "PAVIZHAN.T.G",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-9",
+    "sNo": 9,
+    "emisNo": "339",
+    "name": "NILAN SURESHKUMAR",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-10",
+    "sNo": 10,
+    "emisNo": "310",
+    "name": "PIRANEETH.V",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-10",
+    "sNo": 10,
+    "emisNo": "340",
+    "name": "PUGAL.N.A",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-11",
+    "sNo": 11,
+    "emisNo": "312",
+    "name": "SASTIK.G.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-11",
+    "sNo": 11,
+    "emisNo": "341",
+    "name": "SANJEEV.A",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-12",
+    "sNo": 12,
+    "emisNo": "313",
+    "name": "SUGHI SIVAM.D",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-12",
+    "sNo": 12,
+    "emisNo": "342",
+    "name": "SHAKITHYAN.T",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-13",
+    "sNo": 13,
+    "emisNo": "314",
+    "name": "TAYAMITHRAN.Y.G",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-13",
+    "sNo": 13,
+    "emisNo": "343",
+    "name": "SHASSHVAT RAM.R.J",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-14",
+    "sNo": 14,
+    "emisNo": "315",
+    "name": "UTKARSH CHAUHAN",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-14",
+    "sNo": 14,
+    "emisNo": "344",
+    "name": "SHIVA VESHNU.B.B",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-15",
+    "sNo": 15,
+    "emisNo": "316",
+    "name": "YAATHITH.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-15",
+    "sNo": 15,
+    "emisNo": "345",
+    "name": "AARADHYA.R",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-16",
+    "sNo": 16,
+    "emisNo": "317",
+    "name": "ADVIKHA.K.N",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-16",
+    "sNo": 16,
+    "emisNo": "346",
+    "name": "DIYASAI.M.R",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-17",
+    "sNo": 17,
+    "emisNo": "318",
+    "name": "ATHIRAI.R.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-17",
+    "sNo": 17,
+    "emisNo": "347",
+    "name": "HAASHINI.B.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-18",
+    "sNo": 18,
+    "emisNo": "319",
+    "name": "AVANDIKA.P.D",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-18",
+    "sNo": 18,
+    "emisNo": "348",
+    "name": "HARSIKA.G",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-19",
+    "sNo": 19,
+    "emisNo": "320",
+    "name": "DARSHANA.V",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-19",
+    "sNo": 19,
+    "emisNo": "349",
+    "name": "KANITHRAA.A",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-20",
+    "sNo": 20,
+    "emisNo": "362",
+    "name": "JEEVIKAA.P",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-20",
+    "sNo": 20,
+    "emisNo": "350",
+    "name": "KARNIKAA.P",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-21",
+    "sNo": 21,
+    "emisNo": "321",
+    "name": "KAVISHRI.T.M",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-21",
+    "sNo": 21,
+    "emisNo": "351",
+    "name": "KAVIKUZHALINI.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-22",
+    "sNo": 22,
+    "emisNo": "322",
+    "name": "OATHARKINEYAAL.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-22",
+    "sNo": 22,
+    "emisNo": "352",
+    "name": "KAVIYAAZHINI.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-23",
+    "sNo": 23,
+    "emisNo": "323",
+    "name": "PAVISHNAA.C.K",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-23",
+    "sNo": 23,
+    "emisNo": "353",
+    "name": "KRISHE AARUTHRAA.G",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-24",
+    "sNo": 24,
+    "emisNo": "324",
+    "name": "SAINDHAVI.S",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-24",
+    "sNo": 24,
+    "emisNo": "354",
+    "name": "MOUNIKA.K",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-25",
+    "sNo": 25,
+    "emisNo": "325",
+    "name": "SANCHANA.S.V",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-25",
+    "sNo": 25,
+    "emisNo": "355",
+    "name": "NATASHA MORE.R",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-26",
+    "sNo": 26,
+    "emisNo": "326",
+    "name": "SANVIKHA.P",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-26",
+    "sNo": 26,
+    "emisNo": "356",
+    "name": "NETRA.S.T",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-27",
+    "sNo": 27,
+    "emisNo": "327",
+    "name": "SARA.R",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-27",
+    "sNo": 27,
+    "emisNo": "357",
+    "name": "NITHISHA.V.P",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-28",
+    "sNo": 28,
+    "emisNo": "328",
+    "name": "SRI VARSHINI.C",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-28",
+    "sNo": 28,
+    "emisNo": "358",
+    "name": "PRAKATHI.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-29",
+    "sNo": 29,
+    "emisNo": "329",
+    "name": "THANVIKA.G",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-29",
+    "sNo": 29,
+    "emisNo": "359",
+    "name": "RIYAANIKA.Ko",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-30",
+    "sNo": 30,
+    "emisNo": "330",
+    "name": "UMAYAL.M",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-30",
+    "sNo": 30,
+    "emisNo": "360",
+    "name": "SANGAMITHRA.P.S",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-III-A1-31",
+    "sNo": 31,
+    "emisNo": "331",
+    "name": "VIKASINI.S",
+    "grade": "III",
+    "section": "A1"
+  },
+  {
+    "id": "stu-III-A2-31",
+    "sNo": 31,
+    "emisNo": "361",
+    "name": "VIHAA.C.A",
+    "grade": "III",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-1",
+    "sNo": 1,
+    "emisNo": "401",
+    "name": "BRAGATHEESWARAN.V",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-1",
+    "sNo": 1,
+    "emisNo": "429",
+    "name": "AADHITHYAN.S.P",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-2",
+    "sNo": 2,
+    "emisNo": "402",
+    "name": "CHEZHIYAN.R",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-2",
+    "sNo": 2,
+    "emisNo": "430",
+    "name": "AARAV.R.K",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-3",
+    "sNo": 3,
+    "emisNo": "403",
+    "name": "DHAKSITH.P",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-3",
+    "sNo": 3,
+    "emisNo": "431",
+    "name": "DHARSAN.G",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-4",
+    "sNo": 4,
+    "emisNo": "404",
+    "name": "EZHIL MUGILAN.V",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-4",
+    "sNo": 4,
+    "emisNo": "432",
+    "name": "DHUVARAKESH.A",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-5",
+    "sNo": 5,
+    "emisNo": "405",
+    "name": "KALKIN MUKUNTH.M.J",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-5",
+    "sNo": 5,
+    "emisNo": "433",
+    "name": "HIRTHVIK.S.G",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-6",
+    "sNo": 6,
+    "emisNo": "406",
+    "name": "KRITHVIK.K",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-6",
+    "sNo": 6,
+    "emisNo": "434",
+    "name": "KATHIREZHIL.V",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-7",
+    "sNo": 7,
+    "emisNo": "407",
+    "name": "MITHRAN.K",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-7",
+    "sNo": 7,
+    "emisNo": "435",
+    "name": "MUHIL ADITHYA.R.G",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-8",
+    "sNo": 8,
+    "emisNo": "408",
+    "name": "NITHEESH.M",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-8",
+    "sNo": 8,
+    "emisNo": "436",
+    "name": "NUVAAN.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-9",
+    "sNo": 9,
+    "emisNo": "409",
+    "name": "PRITHVICK.T",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-9",
+    "sNo": 9,
+    "emisNo": "437",
+    "name": "OM PRANAV.A.P",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-10",
+    "sNo": 10,
+    "emisNo": "410",
+    "name": "RUPESH.M",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-10",
+    "sNo": 10,
+    "emisNo": "438",
+    "name": "SARAVANAKUMAR P",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-11",
+    "sNo": 11,
+    "emisNo": "411",
+    "name": "SANJIEV.B",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-11",
+    "sNo": 11,
+    "emisNo": "439",
+    "name": "SHASANTH.B",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-12",
+    "sNo": 12,
+    "emisNo": "412",
+    "name": "SARAVANAN.L.T",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-12",
+    "sNo": 12,
+    "emisNo": "440",
+    "name": "SIVARUDHRRAN.D",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-13",
+    "sNo": 13,
+    "emisNo": "413",
+    "name": "THARUNADITH.M",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-13",
+    "sNo": 13,
+    "emisNo": "441",
+    "name": "TASVANTH.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-14",
+    "sNo": 14,
+    "emisNo": "458",
+    "name": "THEERAN.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-14",
+    "sNo": 14,
+    "emisNo": "442",
+    "name": "VIDHUN.M.R",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-15",
+    "sNo": 15,
+    "emisNo": "414",
+    "name": "THIRUPUGAL.T.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-15",
+    "sNo": 15,
+    "emisNo": "443",
+    "name": "YUNAY.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-16",
+    "sNo": 16,
+    "emisNo": "415",
+    "name": "ASHVI PATEL",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-16",
+    "sNo": 16,
+    "emisNo": "444",
+    "name": "DANYAA.K",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-17",
+    "sNo": 17,
+    "emisNo": "416",
+    "name": "DHEEKDSHA.P.M",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-17",
+    "sNo": 17,
+    "emisNo": "445",
+    "name": "DHANVIKHA.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-18",
+    "sNo": 18,
+    "emisNo": "417",
+    "name": "EESHANTHIKA.A.V",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-18",
+    "sNo": 18,
+    "emisNo": "446",
+    "name": "DHANYA.A",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-19",
+    "sNo": 19,
+    "emisNo": "418",
+    "name": "JOFINA.R",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-19",
+    "sNo": 19,
+    "emisNo": "447",
+    "name": "JOSNIKA.N",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-20",
+    "sNo": 20,
+    "emisNo": "419",
+    "name": "JYOTHISHA.P.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-20",
+    "sNo": 20,
+    "emisNo": "448",
+    "name": "KANITHRA.T.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-21",
+    "sNo": 21,
+    "emisNo": "420",
+    "name": "KAVINASRI.B",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-21",
+    "sNo": 21,
+    "emisNo": "449",
+    "name": "KAVIYAAZHINI R.G",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-22",
+    "sNo": 22,
+    "emisNo": "421",
+    "name": "KRISHIKA.D.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-22",
+    "sNo": 22,
+    "emisNo": "450",
+    "name": "MAHIZHINI.P",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-23",
+    "sNo": 23,
+    "emisNo": "422",
+    "name": "MAHIZHINI.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-23",
+    "sNo": 23,
+    "emisNo": "451",
+    "name": "MITHRA .K",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-24",
+    "sNo": 24,
+    "emisNo": "423",
+    "name": "MAHIZHINIE.S.P",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-24",
+    "sNo": 24,
+    "emisNo": "452",
+    "name": "NIHATHI.B",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-25",
+    "sNo": 25,
+    "emisNo": "424",
+    "name": "MOKSHITHA.K",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-25",
+    "sNo": 25,
+    "emisNo": "453",
+    "name": "PRANAVI.P",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-26",
+    "sNo": 26,
+    "emisNo": "425",
+    "name": "SAKARNA.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-26",
+    "sNo": 26,
+    "emisNo": "454",
+    "name": "SAMVARTHINI.D.M",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-27",
+    "sNo": 27,
+    "emisNo": "426",
+    "name": "SUBIKSAVARDHINI.S.R",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-27",
+    "sNo": 27,
+    "emisNo": "455",
+    "name": "THANVIKA .P.P",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-28",
+    "sNo": 28,
+    "emisNo": "427",
+    "name": "TANYA.M.S",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-28",
+    "sNo": 28,
+    "emisNo": "456",
+    "name": "VISHMAYA.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IV-A1-29",
+    "sNo": 29,
+    "emisNo": "428",
+    "name": "VENBAA.M",
+    "grade": "IV",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IV-A2-29",
+    "sNo": 29,
+    "emisNo": "457",
+    "name": "VISHWAATHARA.R.S",
+    "grade": "IV",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-1",
+    "sNo": 1,
+    "emisNo": "",
+    "name": "ABINAV.R",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-1",
+    "sNo": 1,
+    "emisNo": "",
+    "name": "JAHAZITH.M.P",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-2",
+    "sNo": 2,
+    "emisNo": "",
+    "name": "ARUL PRIYAN.S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-2",
+    "sNo": 2,
+    "emisNo": "",
+    "name": "JASHWANTH.R",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-3",
+    "sNo": 3,
+    "emisNo": "",
+    "name": "DUSHYANT.S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-3",
+    "sNo": 3,
+    "emisNo": "",
+    "name": "KIRUTHICK.P",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-4",
+    "sNo": 4,
+    "emisNo": "",
+    "name": "HARI DASHWANTH.V.S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-4",
+    "sNo": 4,
+    "emisNo": "",
+    "name": "LITHEASH.L.D",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-5",
+    "sNo": 5,
+    "emisNo": "",
+    "name": "HARISH.T",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-5",
+    "sNo": 5,
+    "emisNo": "",
+    "name": "MAGADHEERAN.S.R",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-6",
+    "sNo": 6,
+    "emisNo": "",
+    "name": "KARTHEKEYAN.P",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-6",
+    "sNo": 6,
+    "emisNo": "",
+    "name": "NIVETHAN.K.S",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-7",
+    "sNo": 7,
+    "emisNo": "",
+    "name": "LINGESHR.S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-7",
+    "sNo": 7,
+    "emisNo": "",
+    "name": "SANJITH.S",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-8",
+    "sNo": 8,
+    "emisNo": "",
+    "name": "PRANAV RAM.M.S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-8",
+    "sNo": 8,
+    "emisNo": "",
+    "name": "SASTHICK.V",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-9",
+    "sNo": 9,
+    "emisNo": "",
+    "name": "RITHISH ABINAVS.K",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-9",
+    "sNo": 9,
+    "emisNo": "",
+    "name": "SHAI PRANAV.G.M",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-10",
+    "sNo": 10,
+    "emisNo": "",
+    "name": "SAKTHI KUMARAN .M",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-10",
+    "sNo": 10,
+    "emisNo": "",
+    "name": "SIDARRTHA.A",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-11",
+    "sNo": 11,
+    "emisNo": "",
+    "name": "SARAVANA PRIYANS.S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-11",
+    "sNo": 11,
+    "emisNo": "",
+    "name": "BHAVANI SHRI.M.V",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-12",
+    "sNo": 12,
+    "emisNo": "",
+    "name": "SHASVANTH .T",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-12",
+    "sNo": 12,
+    "emisNo": "",
+    "name": "DAKSHAKANYA.G",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-13",
+    "sNo": 13,
+    "emisNo": "",
+    "name": "THARUN.R",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-13",
+    "sNo": 13,
+    "emisNo": "",
+    "name": "DHANUSHASTIKA.L",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-14",
+    "sNo": 14,
+    "emisNo": "",
+    "name": "YAAZH MUHIL.G",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-14",
+    "sNo": 14,
+    "emisNo": "",
+    "name": "DHANVI.K",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-15",
+    "sNo": 15,
+    "emisNo": "",
+    "name": "HARSHITHA SRE .K.G",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-15",
+    "sNo": 15,
+    "emisNo": "",
+    "name": "KAVIYAZHINI",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-16",
+    "sNo": 16,
+    "emisNo": "",
+    "name": "JANAKI .S",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-16",
+    "sNo": 16,
+    "emisNo": "",
+    "name": "KIRUTTHIKSHA.S",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-17",
+    "sNo": 17,
+    "emisNo": "",
+    "name": "KANAK PRIYA SINGH",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-17",
+    "sNo": 17,
+    "emisNo": "",
+    "name": "LIASHINI.G",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-18",
+    "sNo": 18,
+    "emisNo": "",
+    "name": "KANSHIKKA.R",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-18",
+    "sNo": 18,
+    "emisNo": "",
+    "name": "NILANI S",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-19",
+    "sNo": 19,
+    "emisNo": "",
+    "name": "MEGHA.J",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-19",
+    "sNo": 19,
+    "emisNo": "",
+    "name": "NISHVI.S",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-20",
+    "sNo": 20,
+    "emisNo": "",
+    "name": "PRANAVI.V",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-20",
+    "sNo": 20,
+    "emisNo": "",
+    "name": "RAJ LAXMI SWAIN.P",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-21",
+    "sNo": 21,
+    "emisNo": "",
+    "name": "RITHIKA S.A",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-21",
+    "sNo": 21,
+    "emisNo": "",
+    "name": "RITHVIKA.R",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-22",
+    "sNo": 22,
+    "emisNo": "",
+    "name": "SAKTHI E.K",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-22",
+    "sNo": 22,
+    "emisNo": "",
+    "name": "SAYEE PPRATHIYANKARA.M",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-V-A1-23",
+    "sNo": 23,
+    "emisNo": "",
+    "name": "THANVANTHI.M",
+    "grade": "V",
+    "section": "A1"
+  },
+  {
+    "id": "stu-V-A2-23",
+    "sNo": 23,
+    "emisNo": "",
+    "name": "SUHITA.M",
+    "grade": "V",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-1",
+    "sNo": 1,
+    "emisNo": "601",
+    "name": "CIRAUTHIK.N",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-1",
+    "sNo": 1,
+    "emisNo": "626",
+    "name": "AADHIVELAN.A",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-2",
+    "sNo": 2,
+    "emisNo": "602",
+    "name": "DOREN JERIAH.G",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-2",
+    "sNo": 2,
+    "emisNo": "627",
+    "name": "DHARUN VIKASH.R",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-3",
+    "sNo": 3,
+    "emisNo": "603",
+    "name": "JAIKRISH .B.A",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-3",
+    "sNo": 3,
+    "emisNo": "628",
+    "name": "HARES.R",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-4",
+    "sNo": 4,
+    "emisNo": "604",
+    "name": "NIDHULAN.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-4",
+    "sNo": 4,
+    "emisNo": "629",
+    "name": "KEERTHIV.R",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-5",
+    "sNo": 5,
+    "emisNo": "605",
+    "name": "PRAJITH.J.S",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-5",
+    "sNo": 5,
+    "emisNo": "630",
+    "name": "PRANAV BALAJI.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-6",
+    "sNo": 6,
+    "emisNo": "606",
+    "name": "SARAN.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-6",
+    "sNo": 6,
+    "emisNo": "631",
+    "name": "PRASATH.P.N",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-7",
+    "sNo": 7,
+    "emisNo": "607",
+    "name": "SHANJAYPRANAV.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-7",
+    "sNo": 7,
+    "emisNo": "632",
+    "name": "RITHUN.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-8",
+    "sNo": 8,
+    "emisNo": "608",
+    "name": "SREE ABHINAV.M.S",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-8",
+    "sNo": 8,
+    "emisNo": "633",
+    "name": "RYITUN.K.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-9",
+    "sNo": 9,
+    "emisNo": "609",
+    "name": "THASARATHAN.M",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-9",
+    "sNo": 9,
+    "emisNo": "634",
+    "name": "UDHAISIRAGIRI.C.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-10",
+    "sNo": 10,
+    "emisNo": "610",
+    "name": "VIDHUR VAIBHAV.R.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-10",
+    "sNo": 10,
+    "emisNo": "635",
+    "name": "VEDAVIYAAS.G",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-11",
+    "sNo": 11,
+    "emisNo": "611",
+    "name": "YUVANKRISHNA.M",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-11",
+    "sNo": 11,
+    "emisNo": "636",
+    "name": "DEEKSHI.P",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-12",
+    "sNo": 12,
+    "emisNo": "612",
+    "name": "ADHIRA.R",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-12",
+    "sNo": 12,
+    "emisNo": "637",
+    "name": "DHIVISHNA.V",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-13",
+    "sNo": 13,
+    "emisNo": "613",
+    "name": "AMAYA GOSAIN.A",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-13",
+    "sNo": 13,
+    "emisNo": "638",
+    "name": "HANANYA.K",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-14",
+    "sNo": 14,
+    "emisNo": "614",
+    "name": "HANVITHA.A.P",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-14",
+    "sNo": 14,
+    "emisNo": "639",
+    "name": "HARINI.P",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-15",
+    "sNo": 15,
+    "emisNo": "615",
+    "name": "KRISHHNYKA.Y.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-15",
+    "sNo": 15,
+    "emisNo": "640",
+    "name": "MAKATHI.P",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-16",
+    "sNo": 16,
+    "emisNo": "616",
+    "name": "LAKSHA SENTHILKUMAR",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-16",
+    "sNo": 16,
+    "emisNo": "641",
+    "name": "MONASRI.J",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-17",
+    "sNo": 17,
+    "emisNo": "617",
+    "name": "MARUDHA YAAZHINI.S.P",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-17",
+    "sNo": 17,
+    "emisNo": "642",
+    "name": "NIRALYA.T.G",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-18",
+    "sNo": 18,
+    "emisNo": "618",
+    "name": "PRAGYA.P",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-18",
+    "sNo": 18,
+    "emisNo": "643",
+    "name": "PHOOJA.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-19",
+    "sNo": 19,
+    "emisNo": "619",
+    "name": "PRATHIKSHA.J",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-19",
+    "sNo": 19,
+    "emisNo": "644",
+    "name": "SAMRUTHASREE.K.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-20",
+    "sNo": 20,
+    "emisNo": "620",
+    "name": "SIDDHIKSHAA.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-20",
+    "sNo": 20,
+    "emisNo": "645",
+    "name": "SAMYUKTTHASRE.K.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-21",
+    "sNo": 21,
+    "emisNo": "621",
+    "name": "TANISHA SENTHILKUMAR",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-21",
+    "sNo": 21,
+    "emisNo": "646",
+    "name": "SASMITHA.K",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-22",
+    "sNo": 22,
+    "emisNo": "622",
+    "name": "VAISHNAVI.S",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-22",
+    "sNo": 22,
+    "emisNo": "647",
+    "name": "SOWBARNIKA.P.D",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-23",
+    "sNo": 23,
+    "emisNo": "651",
+    "name": "VANISHIKAA.P",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-23",
+    "sNo": 23,
+    "emisNo": "648",
+    "name": "THAKSHITHAA SRI.G",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-24",
+    "sNo": 24,
+    "emisNo": "623",
+    "name": "VEDHIKA.T",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-24",
+    "sNo": 24,
+    "emisNo": "649",
+    "name": "THANISHKA.S",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-25",
+    "sNo": 25,
+    "emisNo": "624",
+    "name": "VIKALYA.K.K",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VI-A2-25",
+    "sNo": 25,
+    "emisNo": "650",
+    "name": "YUVASHREE.R",
+    "grade": "VI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VI-A1-26",
+    "sNo": 26,
+    "emisNo": "625",
+    "name": "YESMITHA.S",
+    "grade": "VI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A1-1",
+    "sNo": 1,
+    "emisNo": "701",
+    "name": "ASRITH MAHADEV.N",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-1",
+    "sNo": 1,
+    "emisNo": "724",
+    "name": "DHAKSNESH . S.H",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-2",
+    "sNo": 2,
+    "emisNo": "702",
+    "name": "JAWAHAR KRISHNA.V.A",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-2",
+    "sNo": 2,
+    "emisNo": "725",
+    "name": "HARSHAN. K. P",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-3",
+    "sNo": 3,
+    "emisNo": "703",
+    "name": "KAILASH KUMAR.P",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-3",
+    "sNo": 3,
+    "emisNo": "726",
+    "name": "JEGATH JEEVAN . P",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-4",
+    "sNo": 4,
+    "emisNo": "704",
+    "name": "KAVIPRABHU.S",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-4",
+    "sNo": 4,
+    "emisNo": "727",
+    "name": "KIRTHICK.T.A",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-5",
+    "sNo": 5,
+    "emisNo": "706",
+    "name": "MEGANTH.A.M.J",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-5",
+    "sNo": 5,
+    "emisNo": "705",
+    "name": "KISHORE .B.V",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-6",
+    "sNo": 6,
+    "emisNo": "707",
+    "name": "MOHIT.R",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-6",
+    "sNo": 6,
+    "emisNo": "728",
+    "name": "NITIN .T.G",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-7",
+    "sNo": 7,
+    "emisNo": "708",
+    "name": "RITHUL.S",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-7",
+    "sNo": 7,
+    "emisNo": "729",
+    "name": "ROHAN . M",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-8",
+    "sNo": 8,
+    "emisNo": "709",
+    "name": "SESHANTH VIKRAM.S",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-8",
+    "sNo": 8,
+    "emisNo": "730",
+    "name": "SHRI HAREESH. O.G.S",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-9",
+    "sNo": 9,
+    "emisNo": "710",
+    "name": "SHIDDESHRAM.R.J",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-9",
+    "sNo": 9,
+    "emisNo": "731",
+    "name": "THATSITH . E",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-10",
+    "sNo": 10,
+    "emisNo": "711",
+    "name": "SIVAMKUMAR.A",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-10",
+    "sNo": 10,
+    "emisNo": "732",
+    "name": "VEDHA VYASH. V.R",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-11",
+    "sNo": 11,
+    "emisNo": "712",
+    "name": "VISHWA.A",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-11",
+    "sNo": 11,
+    "emisNo": "733",
+    "name": "ANUJHAA .S",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-12",
+    "sNo": 12,
+    "emisNo": "713",
+    "name": "YUVRAJ SINGH.U",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-12",
+    "sNo": 12,
+    "emisNo": "734",
+    "name": "BHINU. C.A",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-13",
+    "sNo": 13,
+    "emisNo": "714",
+    "name": "AADHIRA.S",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-13",
+    "sNo": 13,
+    "emisNo": "735",
+    "name": "DEEPTHI . A",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-14",
+    "sNo": 14,
+    "emisNo": "715",
+    "name": "KAVISHKA. S.P",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-14",
+    "sNo": 14,
+    "emisNo": "736",
+    "name": "DHEEKSHITHA SRI.P",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-15",
+    "sNo": 15,
+    "emisNo": "716",
+    "name": "KEERTHI C",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-15",
+    "sNo": 15,
+    "emisNo": "737",
+    "name": "HARINISRI. S",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-16",
+    "sNo": 16,
+    "emisNo": "717",
+    "name": "MOUNIKAA.N",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-16",
+    "sNo": 16,
+    "emisNo": "738",
+    "name": "HARSHINI.R",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-17",
+    "sNo": 17,
+    "emisNo": "718",
+    "name": "PRAVITHRA.P",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-17",
+    "sNo": 17,
+    "emisNo": "739",
+    "name": "HARSHITHA SHREE. H",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-18",
+    "sNo": 18,
+    "emisNo": "719",
+    "name": "RITHUSRI.S",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-18",
+    "sNo": 18,
+    "emisNo": "740",
+    "name": "HEMANYA.K",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-19",
+    "sNo": 19,
+    "emisNo": "720",
+    "name": "SATHANA.M.V",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-19",
+    "sNo": 19,
+    "emisNo": "741",
+    "name": "KAUSHITHA. B.S",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-20",
+    "sNo": 20,
+    "emisNo": "721",
+    "name": "SHASMITHA SRI . B",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-20",
+    "sNo": 20,
+    "emisNo": "742",
+    "name": "NITHANVI.A",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-21",
+    "sNo": 21,
+    "emisNo": "722",
+    "name": "SUBHIKSHAA D",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-21",
+    "sNo": 21,
+    "emisNo": "743",
+    "name": "SAMYUKTHAA .A.P",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A1-22",
+    "sNo": 22,
+    "emisNo": "723",
+    "name": "SUDHEKSHA.Y.S",
+    "grade": "VII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VII-A2-22",
+    "sNo": 22,
+    "emisNo": "744",
+    "name": "SRILAKKSHMI .U",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A2-23",
+    "sNo": 23,
+    "emisNo": "745",
+    "name": "THANYAA.S.S",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VII-A2-24",
+    "sNo": 24,
+    "emisNo": "746",
+    "name": "VARSHITHA.N",
+    "grade": "VII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-1",
+    "sNo": 1,
+    "emisNo": "801",
+    "name": "ABHISHEK.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-1",
+    "sNo": 1,
+    "emisNo": "825",
+    "name": "AATHI KESHAVAAN.S.V",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-2",
+    "sNo": 2,
+    "emisNo": "802",
+    "name": "ASWANTH.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-2",
+    "sNo": 2,
+    "emisNo": "826",
+    "name": "DARSHAN KIRUTHIK.V",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-3",
+    "sNo": 3,
+    "emisNo": "803",
+    "name": "HARIPRANAV.D.V",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-3",
+    "sNo": 3,
+    "emisNo": "827",
+    "name": "DEEPAK.G.M",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-4",
+    "sNo": 4,
+    "emisNo": "804",
+    "name": "KANISHK.S.B",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-4",
+    "sNo": 4,
+    "emisNo": "828",
+    "name": "DHANVANTH.P",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-5",
+    "sNo": 5,
+    "emisNo": "805",
+    "name": "KARNESH.K.P",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-5",
+    "sNo": 5,
+    "emisNo": "829",
+    "name": "MEHUL.P.K",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-6",
+    "sNo": 6,
+    "emisNo": "806",
+    "name": "LAKSHAN.G",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-6",
+    "sNo": 6,
+    "emisNo": "830",
+    "name": "PRANAV NITHIN.K.H",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-7",
+    "sNo": 7,
+    "emisNo": "807",
+    "name": "LOKRANJAN.B.L",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-7",
+    "sNo": 7,
+    "emisNo": "831",
+    "name": "REVANTH.D",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-8",
+    "sNo": 8,
+    "emisNo": "808",
+    "name": "NIKHIL.C.M",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-8",
+    "sNo": 8,
+    "emisNo": "832",
+    "name": "SANJITH.S.L",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-9",
+    "sNo": 9,
+    "emisNo": "809",
+    "name": "PRAJITH.V",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-9",
+    "sNo": 9,
+    "emisNo": "833",
+    "name": "SIVAPRAKAASH.R.J",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-10",
+    "sNo": 10,
+    "emisNo": "810",
+    "name": "SAIDANVARSHAN.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-10",
+    "sNo": 10,
+    "emisNo": "834",
+    "name": "THANVANTH.S.G",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-11",
+    "sNo": 11,
+    "emisNo": "811",
+    "name": "SARVESWARAN.S.M",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-11",
+    "sNo": 11,
+    "emisNo": "835",
+    "name": "THANWANTH.J.D",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-12",
+    "sNo": 12,
+    "emisNo": "812",
+    "name": "SASHWIN.V.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-12",
+    "sNo": 12,
+    "emisNo": "836",
+    "name": "VISHNUMITHRAN.P.T",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-13",
+    "sNo": 13,
+    "emisNo": "813",
+    "name": "SHAMITH.V",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-13",
+    "sNo": 13,
+    "emisNo": "837",
+    "name": "AMRUTHA ROY.C",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-14",
+    "sNo": 14,
+    "emisNo": "814",
+    "name": "SIDDARTH.K.J",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-14",
+    "sNo": 14,
+    "emisNo": "838",
+    "name": "DHANISHKA.S",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-15",
+    "sNo": 15,
+    "emisNo": "815",
+    "name": "SRI KUMARAN.B",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-15",
+    "sNo": 15,
+    "emisNo": "839",
+    "name": "DURGA SREE.S",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-16",
+    "sNo": 16,
+    "emisNo": "816",
+    "name": "THEJASWIN.R.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-16",
+    "sNo": 16,
+    "emisNo": "840",
+    "name": "KANISHKA.B",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-17",
+    "sNo": 17,
+    "emisNo": "817",
+    "name": "VARSHAN.J",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-17",
+    "sNo": 17,
+    "emisNo": "841",
+    "name": "KAVIYA.S",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-18",
+    "sNo": 18,
+    "emisNo": "818",
+    "name": "DHIVISREE.R.M",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-18",
+    "sNo": 18,
+    "emisNo": "842",
+    "name": "LAKSHNA.G",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-19",
+    "sNo": 19,
+    "emisNo": "819",
+    "name": "MIRUTHIKA.S.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-19",
+    "sNo": 19,
+    "emisNo": "843",
+    "name": "LATYIKKA.G",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-20",
+    "sNo": 20,
+    "emisNo": "820",
+    "name": "NAVYA.M",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-20",
+    "sNo": 20,
+    "emisNo": "844",
+    "name": "MADHURAYAZHINI.V.J",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-21",
+    "sNo": 21,
+    "emisNo": "821",
+    "name": "RETHANYA.S",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-21",
+    "sNo": 21,
+    "emisNo": "845",
+    "name": "PRANITHA.N.M",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-22",
+    "sNo": 22,
+    "emisNo": "822",
+    "name": "RITHANYA.S.A",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-22",
+    "sNo": 22,
+    "emisNo": "846",
+    "name": "RIDUMIKA.G",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-23",
+    "sNo": 23,
+    "emisNo": "823",
+    "name": "SAIPRAKATHI.V.A",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-23",
+    "sNo": 23,
+    "emisNo": "847",
+    "name": "RITHANYA.S",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A1-24",
+    "sNo": 24,
+    "emisNo": "824",
+    "name": "VARSHIKA.K",
+    "grade": "VIII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-VIII-A2-24",
+    "sNo": 24,
+    "emisNo": "848",
+    "name": "SHAMAVATH FATHIMA.N",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A2-25",
+    "sNo": 25,
+    "emisNo": "849",
+    "name": "SOWMIYA.C.K",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-VIII-A2-26",
+    "sNo": 26,
+    "emisNo": "850",
+    "name": "SRI NITHI.P",
+    "grade": "VIII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-1",
+    "sNo": 1,
+    "emisNo": "901",
+    "name": "CHIDROOP.M",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-1",
+    "sNo": 1,
+    "emisNo": "922",
+    "name": "DARSSHWIN.G.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-2",
+    "sNo": 2,
+    "emisNo": "902",
+    "name": "DARSHAN.P.S",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-2",
+    "sNo": 2,
+    "emisNo": "923",
+    "name": "DHANVANTH.N",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-3",
+    "sNo": 3,
+    "emisNo": "903",
+    "name": "DHANISH.D.M",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-3",
+    "sNo": 3,
+    "emisNo": "924",
+    "name": "JAYA GANESH.C.M",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-4",
+    "sNo": 4,
+    "emisNo": "904",
+    "name": "DHARINEESH.M.V",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-4",
+    "sNo": 4,
+    "emisNo": "925",
+    "name": "KAVISH KEERTHIVASHAN.R",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-5",
+    "sNo": 5,
+    "emisNo": "905",
+    "name": "HANUMITHRAN.M",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-5",
+    "sNo": 5,
+    "emisNo": "927",
+    "name": "LOGESH.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-6",
+    "sNo": 6,
+    "emisNo": "906",
+    "name": "JAI PRITHIK .R",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-6",
+    "sNo": 6,
+    "emisNo": "928",
+    "name": "NEGAN.R.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-7",
+    "sNo": 7,
+    "emisNo": "907",
+    "name": "KISANTH.L.D",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-7",
+    "sNo": 7,
+    "emisNo": "929",
+    "name": "PRANAV.M.G",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-8",
+    "sNo": 8,
+    "emisNo": "908",
+    "name": "MAHADEV JAYAGOPAL.P",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-8",
+    "sNo": 8,
+    "emisNo": "930",
+    "name": "PRANEETH.V",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-9",
+    "sNo": 9,
+    "emisNo": "909",
+    "name": "MOHITHDAYA.P",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-9",
+    "sNo": 9,
+    "emisNo": "931",
+    "name": "PRANESH.M",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-10",
+    "sNo": 10,
+    "emisNo": "910",
+    "name": "NIKILSARAN.KS",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-10",
+    "sNo": 10,
+    "emisNo": "932",
+    "name": "PRITHIVI RAJ.R.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-11",
+    "sNo": 11,
+    "emisNo": "911",
+    "name": "POONJCHEZHIAN.K.K",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-11",
+    "sNo": 11,
+    "emisNo": "933",
+    "name": "RITHIK.M",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-12",
+    "sNo": 12,
+    "emisNo": "912",
+    "name": "PRADOSH.G",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-12",
+    "sNo": 12,
+    "emisNo": "934",
+    "name": "SAAIVARSHAN.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-13",
+    "sNo": 13,
+    "emisNo": "913",
+    "name": "PUGALENDI.D.R",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-13",
+    "sNo": 13,
+    "emisNo": "935",
+    "name": "SHRIJESH.P",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-14",
+    "sNo": 14,
+    "emisNo": "914",
+    "name": "SANJITH.B.K",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-14",
+    "sNo": 14,
+    "emisNo": "936",
+    "name": "SREE KUMARAN.R",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-15",
+    "sNo": 15,
+    "emisNo": "915",
+    "name": "SUKASH.S",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-15",
+    "sNo": 15,
+    "emisNo": "937",
+    "name": "SRI SARVESH.P.R",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-16",
+    "sNo": 16,
+    "emisNo": "916",
+    "name": "AKSHAYA.A",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-16",
+    "sNo": 16,
+    "emisNo": "938",
+    "name": "VAISHAV.T",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-17",
+    "sNo": 17,
+    "emisNo": "917",
+    "name": "DHEEKSITHA.S.P",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-17",
+    "sNo": 17,
+    "emisNo": "939",
+    "name": "ANU HASINI.N",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-18",
+    "sNo": 18,
+    "emisNo": "918",
+    "name": "KAVEPREIYA.V.S",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-18",
+    "sNo": 18,
+    "emisNo": "940",
+    "name": "DHANANI.M",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-19",
+    "sNo": 19,
+    "emisNo": "919",
+    "name": "LAKSAYA.S",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-19",
+    "sNo": 19,
+    "emisNo": "941",
+    "name": "HARINI.Y.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-20",
+    "sNo": 20,
+    "emisNo": "920",
+    "name": "LEHITHA.N",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-20",
+    "sNo": 20,
+    "emisNo": "942",
+    "name": "JWALA.P.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-IX-A1-21",
+    "sNo": 21,
+    "emisNo": "921",
+    "name": "VYSHNAVI.S",
+    "grade": "IX",
+    "section": "A1"
+  },
+  {
+    "id": "stu-IX-A2-21",
+    "sNo": 21,
+    "emisNo": "943",
+    "name": "PRANIKA.S",
+    "grade": "IX",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-1",
+    "sNo": 1,
+    "emisNo": "1001",
+    "name": "ASHWATH.J.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-1",
+    "sNo": 1,
+    "emisNo": "1045",
+    "name": "AGILAN.S",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-2",
+    "sNo": 2,
+    "emisNo": "1002",
+    "name": "ASHWIN.P.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-2",
+    "sNo": 2,
+    "emisNo": "1024",
+    "name": "ASWINKUMAR.A",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-3",
+    "sNo": 3,
+    "emisNo": "1003",
+    "name": "AVINASH.M",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-3",
+    "sNo": 3,
+    "emisNo": "1025",
+    "name": "BAHUL PRANAV.R",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-4",
+    "sNo": 4,
+    "emisNo": "1004",
+    "name": "ENIYEN.S.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-4",
+    "sNo": 4,
+    "emisNo": "1026",
+    "name": "DHARRSHAN.V.M",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-5",
+    "sNo": 5,
+    "emisNo": "1005",
+    "name": "HARSHAN.J",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-5",
+    "sNo": 5,
+    "emisNo": "1027",
+    "name": "GAUTHAM SURYA.T",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-6",
+    "sNo": 6,
+    "emisNo": "1006",
+    "name": "JAIKRISHIV.V.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-6",
+    "sNo": 6,
+    "emisNo": "1028",
+    "name": "KIRITTHIK.R.M",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-7",
+    "sNo": 7,
+    "emisNo": "1007",
+    "name": "KAVITH.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-7",
+    "sNo": 7,
+    "emisNo": "1029",
+    "name": "LITHICK KRISHNA.V.A",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-8",
+    "sNo": 8,
+    "emisNo": "1008",
+    "name": "LOGESH.R",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-8",
+    "sNo": 8,
+    "emisNo": "1030",
+    "name": "NITHIN KARTHI.K.P",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-9",
+    "sNo": 9,
+    "emisNo": "1009",
+    "name": "MOUNIDH C.K",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-9",
+    "sNo": 9,
+    "emisNo": "1031",
+    "name": "PRAJITH.S.P",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-10",
+    "sNo": 10,
+    "emisNo": "1010",
+    "name": "NANDHA KISHORE.A.P",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-10",
+    "sNo": 10,
+    "emisNo": "1032",
+    "name": "SABARI.T",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-11",
+    "sNo": 11,
+    "emisNo": "1011",
+    "name": "PRANAV PRAKASH.K",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-11",
+    "sNo": 11,
+    "emisNo": "1033",
+    "name": "SURENDAR.T",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-12",
+    "sNo": 12,
+    "emisNo": "1012",
+    "name": "RISHINANDHAN.B.T",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-12",
+    "sNo": 12,
+    "emisNo": "1034",
+    "name": "DEEKSHITHA.R",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-13",
+    "sNo": 13,
+    "emisNo": "1013",
+    "name": "SASHVANTH.T.M",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-13",
+    "sNo": 13,
+    "emisNo": "1035",
+    "name": "DIKSHA SAKTHIVEL",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-14",
+    "sNo": 14,
+    "emisNo": "1014",
+    "name": "SHAAI GUGAN.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-14",
+    "sNo": 14,
+    "emisNo": "1036",
+    "name": "HARSHAVARTHINI.K.K",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-15",
+    "sNo": 15,
+    "emisNo": "1015",
+    "name": "SIRAGIRI.S.A",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-15",
+    "sNo": 15,
+    "emisNo": "1037",
+    "name": "ILAKIYA.K.L",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-16",
+    "sNo": 16,
+    "emisNo": "1016",
+    "name": "THIRUKUMARAN.T",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-16",
+    "sNo": 16,
+    "emisNo": "1038",
+    "name": "KALANJIYAA.V",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-17",
+    "sNo": 17,
+    "emisNo": "1017",
+    "name": "VISHVHA.S.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-17",
+    "sNo": 17,
+    "emisNo": "1039",
+    "name": "PRANA VARNAA.P",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-18",
+    "sNo": 18,
+    "emisNo": "1018",
+    "name": "DHIEYA SHREE.A.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-18",
+    "sNo": 18,
+    "emisNo": "1040",
+    "name": "PRANETHA.K",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-19",
+    "sNo": 19,
+    "emisNo": "1019",
+    "name": "ROSHINI.M",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-19",
+    "sNo": 19,
+    "emisNo": "1041",
+    "name": "SAMYUKTHA.P.M",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-20",
+    "sNo": 20,
+    "emisNo": "1020",
+    "name": "SAMYUKTHA.S.B",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-20",
+    "sNo": 20,
+    "emisNo": "1042",
+    "name": "SHIVANI.S",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-21",
+    "sNo": 21,
+    "emisNo": "1021",
+    "name": "SANGAMITRA.P.T",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-21",
+    "sNo": 21,
+    "emisNo": "1043",
+    "name": "SUDEEPA.S",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-22",
+    "sNo": 22,
+    "emisNo": "1022",
+    "name": "SRIMATHI.S",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-X-A2-22",
+    "sNo": 22,
+    "emisNo": "1044",
+    "name": "TANISKA.Y.G",
+    "grade": "X",
+    "section": "A2"
+  },
+  {
+    "id": "stu-X-A1-23",
+    "sNo": 23,
+    "emisNo": "1023",
+    "name": "YHALINI.V",
+    "grade": "X",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-1",
+    "sNo": 1,
+    "emisNo": "11001",
+    "name": "DHANVAND.S.S",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-1",
+    "sNo": 1,
+    "emisNo": "11029",
+    "name": "PRADHEEP.N.S",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-2",
+    "sNo": 2,
+    "emisNo": "11002",
+    "name": "GOWSHIK.V.M",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-2",
+    "sNo": 2,
+    "emisNo": "11030",
+    "name": "SRINATH.P.S",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-3",
+    "sNo": 3,
+    "emisNo": "11003",
+    "name": "HARISHVELAVAN.R",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-3",
+    "sNo": 3,
+    "emisNo": "11031",
+    "name": "VISHANTH.SM",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-4",
+    "sNo": 4,
+    "emisNo": "11004",
+    "name": "LALIKTH.M.D",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-4",
+    "sNo": 4,
+    "emisNo": "11032",
+    "name": "YUVARAJ.M",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-5",
+    "sNo": 5,
+    "emisNo": "11005",
+    "name": "NISHANTH.M",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-5",
+    "sNo": 5,
+    "emisNo": "11033",
+    "name": "MAHI VARSHAA.P.S",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-6",
+    "sNo": 6,
+    "emisNo": "11006",
+    "name": "PRIYADHARSHAN.S",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-6",
+    "sNo": 6,
+    "emisNo": "11034",
+    "name": "SHIVANI SREE.E",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-7",
+    "sNo": 7,
+    "emisNo": "11007",
+    "name": "RITHIKA.P",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-7",
+    "sNo": 7,
+    "emisNo": "11035",
+    "name": "SHUBHASRI.K.S",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-8",
+    "sNo": 8,
+    "emisNo": "11008",
+    "name": "SHRUTHI.S.S",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-8",
+    "sNo": 8,
+    "emisNo": "11036",
+    "name": "DEEPAK.A.V",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-9",
+    "sNo": 9,
+    "emisNo": "11009",
+    "name": "YAZHINI.S",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-9",
+    "sNo": 9,
+    "emisNo": "11037",
+    "name": "KALAIARASU.P.G",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-10",
+    "sNo": 10,
+    "emisNo": "11010",
+    "name": "HARIHARESHWAR.V.J",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-10",
+    "sNo": 10,
+    "emisNo": "11038",
+    "name": "ABISHRI.K.R",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-11",
+    "sNo": 11,
+    "emisNo": "11011",
+    "name": "HARISH.K",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A2-11",
+    "sNo": 11,
+    "emisNo": "11039",
+    "name": "PRAGALYA.R",
+    "grade": "XI",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XI-A1-12",
+    "sNo": 12,
+    "emisNo": "11012",
+    "name": "NISITH MOHAAMMED.H",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-13",
+    "sNo": 13,
+    "emisNo": "11013",
+    "name": "NITHISH.S",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-14",
+    "sNo": 14,
+    "emisNo": "11014",
+    "name": "NITISH.K.R",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-15",
+    "sNo": 15,
+    "emisNo": "11015",
+    "name": "PRANESH.D",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-16",
+    "sNo": 16,
+    "emisNo": "11016",
+    "name": "ROHIT.D",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-17",
+    "sNo": 17,
+    "emisNo": "11017",
+    "name": "VAISHNAV.D",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-18",
+    "sNo": 18,
+    "emisNo": "11018",
+    "name": "VELU MAHENDRA.K",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-19",
+    "sNo": 19,
+    "emisNo": "11019",
+    "name": "MIDUNA.R",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-20",
+    "sNo": 20,
+    "emisNo": "11020",
+    "name": "PAVISHNA.G",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-21",
+    "sNo": 21,
+    "emisNo": "11021",
+    "name": "THIRUVARUL.J",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XI-A1-22",
+    "sNo": 22,
+    "emisNo": "11022",
+    "name": "YOGAMITHRA.M",
+    "grade": "XI",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-1",
+    "sNo": 1,
+    "emisNo": "12001",
+    "name": "DHANIN.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-1",
+    "sNo": 1,
+    "emisNo": "12035",
+    "name": "BALAJI.S.K",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-2",
+    "sNo": 2,
+    "emisNo": "12002",
+    "name": "GANGIPAKA PRINCE",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-2",
+    "sNo": 2,
+    "emisNo": "12036",
+    "name": "KARTHIK.P.P",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-3",
+    "sNo": 3,
+    "emisNo": "12003",
+    "name": "HARISH.P.K",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-3",
+    "sNo": 3,
+    "emisNo": "12037",
+    "name": "KISHORE KUMAR.P.K",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-4",
+    "sNo": 4,
+    "emisNo": "12004",
+    "name": "NAVANEETH.U.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-4",
+    "sNo": 4,
+    "emisNo": "12038",
+    "name": "RITHISH PRABHU.B.T",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-5",
+    "sNo": 5,
+    "emisNo": "12005",
+    "name": "ROHITH.V.G",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-5",
+    "sNo": 5,
+    "emisNo": "12039",
+    "name": "SREI VERSSHUN.S.K",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-6",
+    "sNo": 6,
+    "emisNo": "12006",
+    "name": "TEJAASWIN.A",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-6",
+    "sNo": 6,
+    "emisNo": "12040",
+    "name": "DIVYADARSHINI.S",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-7",
+    "sNo": 7,
+    "emisNo": "12007",
+    "name": "AASINEE.C",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-7",
+    "sNo": 7,
+    "emisNo": "12041",
+    "name": "MRUTHIKA S M",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-8",
+    "sNo": 8,
+    "emisNo": "12008",
+    "name": "DEEKSHA.R.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-8",
+    "sNo": 8,
+    "emisNo": "12042",
+    "name": "POORVA.M",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-9",
+    "sNo": 9,
+    "emisNo": "12009",
+    "name": "DHARANI SHREE.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-9",
+    "sNo": 9,
+    "emisNo": "12043",
+    "name": "SWETHA.C",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-10",
+    "sNo": 10,
+    "emisNo": "12010",
+    "name": "ELAKKIYAA.V.G",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-10",
+    "sNo": 10,
+    "emisNo": "12044",
+    "name": "MITHUNESH.P",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-11",
+    "sNo": 11,
+    "emisNo": "12011",
+    "name": "KANESKA.B.B",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A2-11",
+    "sNo": 11,
+    "emisNo": "12045",
+    "name": "MANU VIDHYA.S",
+    "grade": "XII",
+    "section": "A2"
+  },
+  {
+    "id": "stu-XII-A1-12",
+    "sNo": 12,
+    "emisNo": "12012",
+    "name": "KRISHANDHINI.K",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-13",
+    "sNo": 13,
+    "emisNo": "12013",
+    "name": "RIKASHINII.P.G",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-14",
+    "sNo": 14,
+    "emisNo": "12014",
+    "name": "VEDHA LAKSHMI.B",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-15",
+    "sNo": 15,
+    "emisNo": "12015",
+    "name": "AJAAY.P.K",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-16",
+    "sNo": 16,
+    "emisNo": "12016",
+    "name": "BALAMITHRAN. S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-17",
+    "sNo": 17,
+    "emisNo": "12017",
+    "name": "BENO JOEL.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-18",
+    "sNo": 18,
+    "emisNo": "12018",
+    "name": "DHARANEESH.V.T",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-19",
+    "sNo": 19,
+    "emisNo": "12019",
+    "name": "JAYESH.P",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-20",
+    "sNo": 20,
+    "emisNo": "12020",
+    "name": "KAPILAN.R",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-21",
+    "sNo": 21,
+    "emisNo": "12021",
+    "name": "MITHUN RRAM.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-22",
+    "sNo": 22,
+    "emisNo": "12022",
+    "name": "PRAKKUL SEKAR",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-23",
+    "sNo": 23,
+    "emisNo": "12023",
+    "name": "RAGHIPATTU HARSHAVARDHAN",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-24",
+    "sNo": 24,
+    "emisNo": "12024",
+    "name": "RITHUN.A",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-25",
+    "sNo": 25,
+    "emisNo": "12025",
+    "name": "SELVAKUMAR.S.R",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-26",
+    "sNo": 26,
+    "emisNo": "12026",
+    "name": "SHAGAN.R.S",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-27",
+    "sNo": 27,
+    "emisNo": "12027",
+    "name": "SHARVESH.G",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-28",
+    "sNo": 28,
+    "emisNo": "12028",
+    "name": "THENNAVAN.S.R",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-29",
+    "sNo": 29,
+    "emisNo": "12029",
+    "name": "VEDAKAWIN.R.M",
+    "grade": "XII",
+    "section": "A1"
+  },
+  {
+    "id": "stu-XII-A1-30",
+    "sNo": 30,
+    "emisNo": "12030",
+    "name": "DHANUSHRI.N.M",
+    "grade": "XII",
+    "section": "A1"
+  }
+]

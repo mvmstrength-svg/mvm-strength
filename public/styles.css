@@ -1390,3 +1390,62 @@ body {
   color: #475569 !important;
   cursor: not-allowed;
 }
+
+@media (max-width: 768px) {
+  #studentsTable thead {
+    display: none;
+  }
+
+  #studentsTable,
+  #studentsTable tbody,
+  #studentsTable tr,
+  #studentsTable td {
+    display: block;
+    width: 100%;
+  }
+
+  #studentsTable tbody tr {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  }
+
+  #studentsTable tbody td {
+    border-bottom: 1px dashed #e2e8f0;
+    padding: 7px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    text-align: right;
+    font-size: 13px;
+  }
+
+  #studentsTable tbody td:last-child {
+    border-bottom: none;
+    padding-bottom: 2px;
+  }
+
+  #studentsTable tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    font-size: 11.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  #studentsTable tbody td.actions-cell {
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  #studentsTable tbody td.actions-cell::before {
+    display: none;
+  }
+}

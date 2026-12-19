@@ -487,6 +487,89 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    // Student List CRUD (EMIS No. compulsory)
+    if (pathname === '/api/students' && req.method === 'GET') {
+      const data = readData();
+      return sendJson(res, 200, { students: data.students || [] });
+    }
+
+    if (pathname === '/api/students' && req.method === 'POST') {
+      const body = await parseBody(req);
+      const name = String(body.name || '').trim();
+      const emisNo = String(body.emisNo || '').trim();
+      const grade = String(body.grade || '').trim();
+      const section = String(body.section || 'A1').trim();
+
+      if (!name || !emisNo || !grade) {
+        return sendJson(res, 400, { error: 'Student Name, EMIS No., and Class are compulsory' });
+      }
+
+      const data = readData();
+      data.students = data.students || [];
+      const sameClass = data.students.filter(s => s.grade === grade && s.section === section);
+      const nextSNo = body.sNo ? Number(body.sNo) : (sameClass.reduce((m, s) => Math.max(m, Number(s.sNo || 0)), 0) + 1);
+
+      const newStudent = {
+        id: `stu-${Date.now()}`,
+        sNo: nextSNo,
+        emisNo,
+        name,
+        grade,
+        section,
+        enteredBy: currentUser.name,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      data.students.push(newStudent);
+      await writeData(data);
+      return sendJson(res, 201, { student: newStudent });
+    }
+
+    if (pathname.startsWith('/api/students/') && req.method === 'PUT') {
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const name = String(body.name || '').trim();
+      const emisNo = String(body.emisNo || '').trim();
+      const grade = String(body.grade || '').trim();
+      const section = String(body.section || '').trim();
+
+      if (!name || !emisNo || !grade) {
+        return sendJson(res, 400, { error: 'Student Name, EMIS No., and Class are compulsory' });
+      }
+
+      const data = readData();
+      const idx = (data.students || []).findIndex(s => s.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'Student not found' });
+
+      const existing = data.students[idx];
+      const updated = {
+        ...existing,
+        sNo: body.sNo !== undefined && body.sNo !== '' ? Number(body.sNo) : existing.sNo,
+        emisNo,
+        name,
+        grade,
+        section: section || existing.section,
+        updatedBy: currentUser.name,
+        updatedAt: new Date().toISOString()
+      };
+      data.students[idx] = updated;
+      await writeData(data);
+      return sendJson(res, 200, { student: updated });
+    }
+
+    if (pathname.startsWith('/api/students/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required to delete students' });
+      }
+      const id = pathname.split('/').pop();
+      const data = readData();
+      const idx = (data.students || []).findIndex(s => s.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'Student not found' });
+      data.students.splice(idx, 1);
+      await writeData(data);
+      return sendJson(res, 200, { ok: true });
+    }
+
     // User Management (Admin only)
     if (pathname === '/api/users' && req.method === 'GET') {
       if (currentUser.role !== 'admin') {

@@ -65,6 +65,7 @@
         <button class="nav-tab" data-tab="enquiries" role="tab">Admission Enquiry</button>
         <button class="nav-tab" data-tab="tc" role="tab">TC</button>
         <button class="nav-tab" data-tab="strength" role="tab">School Strength</button>
+        <button class="nav-tab" data-tab="students" role="tab">Student List</button>
       </nav>
 
       <div class="topbar-actions">
@@ -281,6 +282,46 @@
               <thead id="threeYearThead"></thead>
               <tbody id="threeYearTbody"></tbody>
               <tfoot id="threeYearTfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDENT LIST TAB -->
+      <section id="tab-students" class="tab-panel">
+        <div class="card">
+          <div class="toolbar no-print">
+            <div class="toolbar-left">
+              <input type="search" id="stuSearch" class="input search-input" placeholder="Search student name or EMIS No..." />
+              <select id="stuFilterGrade" class="input select-sm">
+                <option value="">All Classes</option>
+              </select>
+              <select id="stuFilterSection" class="input select-sm">
+                <option value="">All Sections</option>
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+              </select>
+              <span class="badge badge-muted" id="studentsCountBadge">0 Students</span>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportStudents">Export CSV</button>
+              <button class="btn btn-primary" id="btnNewStudent">+ Add Student</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="studentsTable">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>EMIS No. *</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>Section</th>
+                  <th class="no-print">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTbody"></tbody>
             </table>
           </div>
         </div>
@@ -516,6 +557,51 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" id="btnCancelTcModal">Cancel</button>
           <button type="submit" class="btn btn-primary">Save TC</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- STUDENT MODAL (EMIS No. Compulsory) -->
+  <div class="modal-backdrop no-print" id="studentModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h2 id="studentModalTitle">Add Student</h2>
+          <p class="modal-sub">EMIS No. is compulsory for every student</p>
+        </div>
+        <button class="btn-icon" id="btnCloseStudentModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="studentForm" class="modal-body">
+        <input type="hidden" id="stuId" />
+        <div class="form-group">
+          <label for="stuName">Student Name *</label>
+          <input type="text" id="stuName" class="input" placeholder="e.g. AKHIL.S" required />
+        </div>
+        <div class="form-group">
+          <label for="stuEmis">EMIS No. * (Compulsory)</label>
+          <input type="text" id="stuEmis" class="input" placeholder="Enter EMIS Number" required />
+        </div>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="stuGrade">Class *</label>
+            <select id="stuGrade" class="input" required></select>
+          </div>
+          <div class="form-group">
+            <label for="stuSection">Section *</label>
+            <select id="stuSection" class="input" required>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stuSNo">S.No.</label>
+            <input type="number" id="stuSNo" class="input" min="1" placeholder="Auto" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelStudentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
         </div>
       </form>
     </div>
