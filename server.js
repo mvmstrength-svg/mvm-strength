@@ -203,12 +203,104 @@ const server = http.createServer(async (req, res) => {
         confirm: tcs.filter(t => t.status === 'Confirm').length
       };
 
+      // Mirror Note Attendance Summary (Morning & Afternoon + 3+ Days Continuous Leave)
+      const attDate = urlObj.searchParams.get('attDate') || new Date().toISOString().slice(0, 10);
+      const mirrorNotes = data.mirrorNotes || {};
+      const studentMap = new Map((data.students || []).map(s => [s.id, s]));
+
+      const morningList = [];
+      const afternoonList = [];
+      let morningTotalAbsent = 0;
+      let afternoonTotalAbsent = 0;
+
+      // Collect per-student absent dates across all saved records
+      const absentDatesByStudent = new Map();
+
+      for (const rec of Object.values(mirrorNotes)) {
+        if (!rec || !rec.date) continue;
+        const absIds = Array.isArray(rec.absentees) ? rec.absentees : [];
+        for (const sid of absIds) {
+          if (!absentDatesByStudent.has(sid)) absentDatesByStudent.set(sid, new Set());
+          absentDatesByStudent.get(sid).add(rec.date);
+        }
+
+        if (rec.date === attDate) {
+          const absDetails = absIds.map(sid => {
+            const st = studentMap.get(sid);
+            return st ? { id: st.id, name: st.name, emisNo: st.emisNo || '' } : { id: sid, name: sid, emisNo: '' };
+          });
+          const item = {
+            grade: rec.grade,
+            section: rec.section,
+            absentCount: absDetails.length,
+            presentCount: rec.presentCount ?? 0,
+            totalCount: rec.totalCount ?? 0,
+            absentees: absDetails
+          };
+          if (rec.session === 'Afternoon') {
+            afternoonList.push(item);
+            afternoonTotalAbsent += absDetails.length;
+          } else {
+            morningList.push(item);
+            morningTotalAbsent += absDetails.length;
+          }
+        }
+      }
+
+      const gradeOrder = new Map(GRADES.map((g, i) => [g, i]));
+      const sortByClass = (a, b) => (gradeOrder.get(a.grade) ?? 99) - (gradeOrder.get(b.grade) ?? 99) || a.section.localeCompare(b.section);
+      morningList.sort(sortByClass);
+      afternoonList.sort(sortByClass);
+
+      // Detect 3+ consecutive calendar days leave
+      const continuousLeave = [];
+      for (const [sid, dateSet] of absentDatesByStudent.entries()) {
+        const sortedDates = Array.from(dateSet).sort();
+        if (sortedDates.length < 3) continue;
+        let streak = [sortedDates[0]];
+        let maxStreak = [];
+        for (let i = 1; i < sortedDates.length; i++) {
+          const prev = new Date(sortedDates[i - 1] + 'T00:00:00Z');
+          const curr = new Date(sortedDates[i] + 'T00:00:00Z');
+          const diffDays = Math.round((curr - prev) / 86400000);
+          if (diffDays === 1) {
+            streak.push(sortedDates[i]);
+          } else {
+            if (streak.length >= 3 && streak.length >= maxStreak.length) maxStreak = [...streak];
+            streak = [sortedDates[i]];
+          }
+        }
+        if (streak.length >= 3 && streak.length >= maxStreak.length) maxStreak = [...streak];
+        if (maxStreak.length >= 3) {
+          const st = studentMap.get(sid);
+          if (st) {
+            continuousLeave.push({
+              id: st.id,
+              name: st.name,
+              emisNo: st.emisNo || '',
+              grade: st.grade,
+              section: st.section,
+              streakDays: maxStreak.length,
+              dates: maxStreak
+            });
+          }
+        }
+      }
+
       return sendJson(res, 200, {
         settings: data.settings,
         strength,
         threeYearSummary,
         cycles: data.strengthCycles.map(c => ({ id: c.id, label: c.label, fromYear: c.fromYear, toYear: c.toYear })),
         tcStats,
+        attendanceSummary: {
+          date: attDate,
+          morningTotalAbsent,
+          afternoonTotalAbsent,
+          morning: morningList,
+          afternoon: afternoonList,
+          continuousLeave
+        },
         enquiryStats: {
           total: enquiries.length,
           byStatus,

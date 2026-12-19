@@ -84,6 +84,43 @@
       <section id="tab-dashboard" class="tab-panel active">
         <div class="kpi-grid" id="dashboardKpis"></div>
 
+        <!-- Attendance Split (Morning vs Evening/Afternoon) + 3+ Days Continuous Leave -->
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <h2>Daily Attendance (Morning vs Afternoon / Evening)</h2>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="date" id="dashAttDate" class="input select-sm" />
+              <button class="btn btn-sm btn-ghost" data-goto="mirrornote">Mirror Note →</button>
+            </div>
+          </div>
+
+          <div class="att-split-grid">
+            <div class="att-split-box">
+              <div class="att-split-head">
+                <strong>Morning Absentees</strong>
+                <span class="badge badge-confirm" id="dashMorningAbsentCount">0 Absent</span>
+              </div>
+              <div id="dashMorningList" class="att-split-list"></div>
+            </div>
+
+            <div class="att-split-box">
+              <div class="att-split-head">
+                <strong>Afternoon / Evening Absentees</strong>
+                <span class="badge badge-confirm" id="dashAfternoonAbsentCount">0 Absent</span>
+              </div>
+              <div id="dashAfternoonList" class="att-split-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card continuous-leave-card" id="continuousLeaveCard" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <h2>3+ Days Continuous Leave Alert</h2>
+            <span class="badge badge-confirm" id="continuousLeaveBadge">0 Students</span>
+          </div>
+          <div id="continuousLeaveList"></div>
+        </div>
+
         <div class="dashboard-grid">
           <div class="card">
             <div class="card-header">

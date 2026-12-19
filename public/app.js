@@ -153,10 +153,15 @@ function switchTab(tabName) {
 
 // DASHBOARD
 async function loadDashboard() {
-  const data = await api('/api/dashboard');
+  const attDateEl = document.getElementById('dashAttDate');
+  if (attDateEl && !attDateEl.value) {
+    attDateEl.value = new Date().toISOString().slice(0, 10);
+  }
+  const attQuery = attDateEl && attDateEl.value ? `?attDate=${encodeURIComponent(attDateEl.value)}` : '';
+  const data = await api(`/api/dashboard${attQuery}`);
   state.dashboard = data;
 
-  const { strength, enquiryStats, tcStats } = data;
+  const { strength, enquiryStats, tcStats, attendanceSummary } = data;
   const fromYr = strength.fromYear || '26-27';
   const toYr = strength.toYear || '27-28';
   document.getElementById('dashLastUpdated').textContent = `Updated: ${strength.lastUpdated}`;
@@ -199,6 +204,48 @@ async function loadDashboard() {
       ${k.sub ? `<div class="kpi-sub">${k.sub}</div>` : ''}
     </div>
   `).join('');
+
+  // Render Attendance Split (Morning vs Afternoon)
+  if (attendanceSummary) {
+    document.getElementById('dashMorningAbsentCount').textContent = `${attendanceSummary.morningTotalAbsent} Absent`;
+    document.getElementById('dashAfternoonAbsentCount').textContent = `${attendanceSummary.afternoonTotalAbsent} Absent`;
+
+    const renderSessionList = (items) => {
+      if (!items.length) {
+        return `<p style="font-size:12.5px;color:#64748b;">No attendance saved for this date/session yet.</p>`;
+      }
+      return items.map(it => `
+        <div class="att-class-row">
+          <div class="att-class-top">
+            <span>Class ${escapeHtml(it.grade)} - ${escapeHtml(it.section)}</span>
+            <span class="badge ${it.absentCount > 0 ? 'badge-confirm' : 'badge-admitted'}">${it.absentCount} Absent / ${it.totalCount}</span>
+          </div>
+          ${it.absentees.length
+            ? `<div class="att-names">${it.absentees.map(a => escapeHtml(a.name)).join(', ')}</div>`
+            : `<div style="font-size:11.5px;color:#15803d;margin-top:2px;">All Present</div>`}
+        </div>
+      `).join('');
+    };
+
+    document.getElementById('dashMorningList').innerHTML = renderSessionList(attendanceSummary.morning);
+    document.getElementById('dashAfternoonList').innerHTML = renderSessionList(attendanceSummary.afternoon);
+
+    // 3+ Days Continuous Leave Alert
+    const cl = attendanceSummary.continuousLeave || [];
+    document.getElementById('continuousLeaveBadge').textContent = `${cl.length} Student${cl.length === 1 ? '' : 's'}`;
+    document.getElementById('continuousLeaveList').innerHTML = cl.length
+      ? `<div class="cl-grid">${cl.map(c => `
+          <div class="cl-item">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${escapeHtml(c.name)}</strong>
+              <span class="badge badge-confirm">${c.streakDays} Days</span>
+            </div>
+            <div style="font-size:12px;color:#475569;margin-top:2px;">Class ${escapeHtml(c.grade)} ${escapeHtml(c.section)}${c.emisNo ? ` • ${escapeHtml(c.emisNo)}` : ''}</div>
+            <div style="font-size:11.5px;color:#991b1b;margin-top:4px;">Dates: ${c.dates.join(', ')}</div>
+          </div>
+        `).join('')}</div>`
+      : `<p style="font-size:13px;color:#64748b;">No students on 3+ consecutive days leave.</p>`;
+  }
 
   // Chart
   const maxVal = Math.max(
@@ -1693,6 +1740,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
   document.getElementById('btnSaveMirror').addEventListener('click', saveMirrorNote);
   document.getElementById('btnExportMirror').addEventListener('click', exportMirrorNoteCsv);
+  document.getElementById('dashAttDate').addEventListener('change', loadDashboard);
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');
     window.print();
