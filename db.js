@@ -19,7 +19,13 @@ function getPool() {
     const isLocal = DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1');
     pool = new Pool({
       connectionString: DATABASE_URL,
-      ssl: isLocal ? false : { rejectUnauthorized: false }
+      ssl: isLocal ? false : { rejectUnauthorized: false },
+      max: 5,
+      idleTimeoutMillis: 20000,
+      connectionTimeoutMillis: 15000
+    });
+    pool.on('error', (err) => {
+      console.error('PostgreSQL pool idle error (handled):', err.message);
     });
   }
   return pool;
@@ -205,34 +211,45 @@ function migrateDataStructure(data) {
 async function initDb() {
   if (isPostgresEnabled()) {
     const pgPool = getPool();
-    await pgPool.query(`
-      CREATE TABLE IF NOT EXISTS app_state (
-        key TEXT PRIMARY KEY,
-        data JSONB NOT NULL,
-        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-      );
-    `);
-    const res = await pgPool.query('SELECT data FROM app_state WHERE key = $1', ['school_data']);
-    if (res.rows.length > 0) {
-      cachedData = res.rows[0].data;
-    } else {
-      // Seed from local file if present, otherwise DEFAULT_SEED
-      if (fs.existsSync(DATA_FILE)) {
-        cachedData = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-      } else {
-        cachedData = JSON.parse(JSON.stringify(DEFAULT_SEED));
+    let lastErr = null;
+    for (let attempt = 1; attempt <= 5; attempt++) {
+      try {
+        await pgPool.query(`
+          CREATE TABLE IF NOT EXISTS app_state (
+            key TEXT PRIMARY KEY,
+            data JSONB NOT NULL,
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+          );
+        `);
+        const res = await pgPool.query('SELECT data FROM app_state WHERE key = $1', ['school_data']);
+        if (res.rows.length > 0) {
+          cachedData = res.rows[0].data;
+        } else {
+          if (fs.existsSync(DATA_FILE)) {
+            cachedData = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
+          } else {
+            cachedData = JSON.parse(JSON.stringify(DEFAULT_SEED));
+          }
+          migrateDataStructure(cachedData);
+          await pgPool.query(
+            'INSERT INTO app_state (key, data, updated_at) VALUES ($1, $2::jsonb, NOW())',
+            ['school_data', JSON.stringify(cachedData)]
+          );
+        }
+        if (migrateDataStructure(cachedData)) {
+          await writeData(cachedData);
+        }
+        console.log('Connected to PostgreSQL database (persistent storage active).');
+        return;
+      } catch (err) {
+        lastErr = err;
+        console.error(`PostgreSQL init attempt ${attempt}/5 failed:`, err.message);
+        if (attempt < 5) {
+          await new Promise(r => setTimeout(r, 2000));
+        }
       }
-      migrateDataStructure(cachedData);
-      await pgPool.query(
-        'INSERT INTO app_state (key, data, updated_at) VALUES ($1, $2::jsonb, NOW())',
-        ['school_data', JSON.stringify(cachedData)]
-      );
     }
-    if (migrateDataStructure(cachedData)) {
-      await writeData(cachedData);
-    }
-    console.log('Connected to PostgreSQL database (persistent storage active).');
-    return;
+    throw lastErr;
   }
 
   ensureDataFile();

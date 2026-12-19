@@ -127,6 +127,10 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    if (pathname.startsWith('/api/')) {
+      await dbReadyPromise;
+    }
+
     // Auth Routes
     if (pathname === '/api/auth/login' && req.method === 'POST') {
       const body = await parseBody(req);
@@ -574,13 +578,10 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-initDb()
-  .then(() => {
-    server.listen(PORT, () => {
-      console.log(`MVM Admission Enquiry & School Strength App running at http://localhost:${PORT}`);
-    });
-  })
-  .catch((err) => {
-    console.error('Failed to initialize database:', err);
-    process.exit(1);
-  });
+const dbReadyPromise = initDb().catch((err) => {
+  console.error('Database initialization warning:', err.message);
+});
+
+server.listen(PORT, () => {
+  console.log(`MVM Admission Enquiry & School Strength App running at http://localhost:${PORT}`);
+});
