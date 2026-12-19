@@ -343,6 +343,7 @@ const server = http.createServer(async (req, res) => {
       const grade = String(body.grade || '').trim();
       const reason = String(body.reason || '').trim();
       const status = body.status === 'Confirm' ? 'Confirm' : 'Doubt';
+      const formFilled = body.formFilled === 'Yes' ? 'Yes' : 'No';
       const cycleId = body.cycleId || (data.strengthCycles[0] && data.strengthCycles[0].id);
 
       if (!studentName || !grade) {
@@ -356,6 +357,7 @@ const server = http.createServer(async (req, res) => {
         grade,
         reason,
         status,
+        formFilled,
         cycleId,
         date: body.date || nowIso.slice(0, 10),
         enteredBy: currentUser.name,
@@ -380,12 +382,8 @@ const server = http.createServer(async (req, res) => {
       const existing = data.tcs[idx];
       const updated = {
         ...existing,
-        studentName: body.studentName !== undefined ? String(body.studentName).trim() : existing.studentName,
-        grade: body.grade !== undefined ? String(body.grade).trim() : existing.grade,
-        reason: body.reason !== undefined ? String(body.reason).trim() : existing.reason,
         status: body.status === 'Confirm' ? 'Confirm' : (body.status === 'Doubt' ? 'Doubt' : existing.status),
-        cycleId: body.cycleId || existing.cycleId,
-        date: body.date || existing.date,
+        formFilled: body.formFilled === 'Yes' ? 'Yes' : (body.formFilled === 'No' ? 'No' : (existing.formFilled || 'No')),
         updatedBy: currentUser.name,
         updatedAt: new Date().toISOString()
       };

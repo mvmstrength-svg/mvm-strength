@@ -1472,3 +1472,46 @@ body {
     display: none;
   }
 }
+
+/* Autocomplete dropdown for TC Student Name */
+.autocomplete-wrap {
+  position: relative;
+}
+
+.autocomplete-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  max-height: 210px;
+  overflow-y: auto;
+  z-index: 300;
+  margin-top: 2px;
+}
+
+.autocomplete-item {
+  padding: 8px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.autocomplete-item:last-child {
+  border-bottom: none;
+}
+
+.autocomplete-item:hover {
+  background: #eff6ff;
+}
+
+.autocomplete-meta {
+  font-size: 11px;
+  color: var(--muted);
+}

@@ -187,6 +187,7 @@
                   <th>Student Name</th>
                   <th>Class</th>
                   <th>TC Reason</th>
+                  <th>Form Filled</th>
                   <th>Status (Doubt / Confirm)</th>
                   <th>Academic Cycle</th>
                   <th class="no-print">Actions</th>
@@ -521,12 +522,13 @@
         <input type="hidden" id="tcId" />
         <div class="form-row form-row-2">
           <div class="form-group">
-            <label for="tcStudentName">Student Name *</label>
-            <input type="text" id="tcStudentName" class="input" placeholder="e.g. R. KAVYA" required />
-          </div>
-          <div class="form-group">
             <label for="tcGrade">Class / Grade *</label>
             <select id="tcGrade" class="input" required></select>
+          </div>
+          <div class="form-group autocomplete-wrap">
+            <label for="tcStudentName">Student Name * (Type 1+ letter)</label>
+            <input type="text" id="tcStudentName" class="input" placeholder="Type first letter to pick student..." autocomplete="off" required />
+            <div id="tcStudentSuggestions" class="autocomplete-list" hidden></div>
           </div>
         </div>
 
@@ -546,11 +548,20 @@
           <input type="text" id="tcReason" class="input" placeholder="e.g. Parent transfer / Relocation / Higher studies" />
         </div>
 
-        <div class="form-group">
-          <label>TC Status *</label>
-          <div class="radio-group">
-            <label class="radio-pill"><input type="radio" name="tcStatus" value="Doubt" checked /> Doubt</label>
-            <label class="radio-pill"><input type="radio" name="tcStatus" value="Confirm" /> Confirm</label>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label>TC Status *</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="tcStatus" value="Doubt" checked /> Doubt</label>
+              <label class="radio-pill"><input type="radio" name="tcStatus" value="Confirm" /> Confirm</label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Form Filled *</label>
+            <div class="radio-group">
+              <label class="radio-pill"><input type="radio" name="tcFormFilled" value="Yes" /> Yes</label>
+              <label class="radio-pill"><input type="radio" name="tcFormFilled" value="No" checked /> No</label>
+            </div>
           </div>
         </div>
 

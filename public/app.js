@@ -562,6 +562,10 @@ async function loadTcs() {
   if (prevFilter) filterCycle.value = prevFilter;
 
   formCycle.innerHTML = state.cycles.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join('');
+  if (!state.students.length) {
+    const stuRes = await api('/api/students');
+    state.students = stuRes.students || [];
+  }
   renderTcsTable();
 }
 
@@ -587,7 +591,7 @@ function renderTcsTable() {
   const list = getFilteredTcs();
   const tbody = document.getElementById('tcsTbody');
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:#64748b;">No TC entries yet. Click "+ Add TC" to record a Doubt or Confirm TC.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#64748b;">No TC entries yet. Click "+ Add TC" to record a Doubt or Confirm TC.</td></tr>`;
     return;
   }
 
@@ -595,12 +599,15 @@ function renderTcsTable() {
     const cycleLabel = (state.cycles.find(c => c.id === t.cycleId) || {}).label || t.cycleId;
     const badgeCls = t.status === 'Confirm' ? 'badge-confirm' : 'badge-doubt';
     const nextStatus = t.status === 'Confirm' ? 'Doubt' : 'Confirm';
+    const formFilledVal = t.formFilled === 'Yes' ? 'Yes' : 'No';
+    const formBadge = formFilledVal === 'Yes' ? 'badge-admitted' : 'badge-closed';
     return `
       <tr>
         <td data-label="Date">${escapeHtml(t.date || '—')}</td>
         <td data-label="Student Name"><strong>${escapeHtml(t.studentName)}</strong></td>
         <td data-label="Class"><strong>${escapeHtml(t.grade)}</strong></td>
         <td data-label="TC Reason">${escapeHtml(t.reason || '—')}</td>
+        <td data-label="Form Filled"><span class="badge ${formBadge}">${formFilledVal}</span></td>
         <td data-label="Status">
           <span class="badge ${badgeCls}">${escapeHtml(t.status)}</span>
           ${t.enteredBy ? `<div style="font-size:11px;color:#64748b;margin-top:2px;">By: ${escapeHtml(t.enteredBy)}</div>` : ''}
@@ -608,7 +615,6 @@ function renderTcsTable() {
         <td data-label="Cycle">${escapeHtml(cycleLabel)}</td>
         <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
           <button class="btn btn-sm btn-outline" onclick="toggleTcStatus('${t.id}', '${nextStatus}')">Mark ${nextStatus}</button>
-          <button class="btn btn-sm btn-outline" onclick="openEditTc('${t.id}')">Edit</button>
           ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteTc('${t.id}')">Delete</button>` : ''}
         </td>
       </tr>
@@ -616,53 +622,74 @@ function renderTcsTable() {
   }).join('');
 }
 
+function renderTcStudentSuggestions() {
+  const box = document.getElementById('tcStudentSuggestions');
+  const grade = document.getElementById('tcGrade').value;
+  const q = document.getElementById('tcStudentName').value.trim().toLowerCase();
+  if (!q) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  const matches = state.students
+    .filter(s => (!grade || s.grade === grade) && s.name.toLowerCase().includes(q))
+    .slice(0, 15);
+
+  if (!matches.length) {
+    box.hidden = true;
+    box.innerHTML = '';
+    return;
+  }
+
+  box.innerHTML = matches.map(s => `
+    <div class="autocomplete-item" data-name="${escapeHtml(s.name)}">
+      <strong>${escapeHtml(s.name)}</strong>
+      <span class="autocomplete-meta">${escapeHtml(s.grade)} ${escapeHtml(s.section)}${s.emisNo ? ` • ${escapeHtml(s.emisNo)}` : ''}</span>
+    </div>
+  `).join('');
+  box.hidden = false;
+
+  box.querySelectorAll('.autocomplete-item').forEach(el => {
+    el.addEventListener('mousedown', (ev) => {
+      ev.preventDefault();
+      document.getElementById('tcStudentName').value = el.dataset.name;
+      box.hidden = true;
+    });
+  });
+}
+
 async function openNewTcModal() {
-  if (!state.cycles.length) await loadTcs();
+  if (!state.cycles.length || !state.students.length) await loadTcs();
   document.getElementById('tcModalTitle').textContent = 'Add TC Entry';
   document.getElementById('tcId').value = '';
   document.getElementById('tcForm').reset();
   document.getElementById('tcDate').value = new Date().toISOString().slice(0, 10);
   if (state.activeCycleId) document.getElementById('tcCycle').value = state.activeCycleId;
+  const filterGrade = document.getElementById('tcFilterGrade').value;
+  if (filterGrade) document.getElementById('tcGrade').value = filterGrade;
+  document.getElementById('tcStudentSuggestions').hidden = true;
   document.getElementById('tcModal').classList.add('open');
 }
 
-window.openEditTc = function(id) {
-  const t = state.tcs.find(item => item.id === id);
-  if (!t) return;
-  document.getElementById('tcModalTitle').textContent = 'Edit TC Entry';
-  document.getElementById('tcId').value = t.id;
-  document.getElementById('tcStudentName').value = t.studentName;
-  document.getElementById('tcGrade').value = t.grade;
-  document.getElementById('tcCycle').value = t.cycleId;
-  document.getElementById('tcDate').value = t.date || '';
-  document.getElementById('tcReason').value = t.reason || '';
-  const r = document.querySelector(`input[name="tcStatus"][value="${t.status}"]`);
-  if (r) r.checked = true;
-  document.getElementById('tcModal').classList.add('open');
-};
-
 function closeTcModal() {
+  document.getElementById('tcStudentSuggestions').hidden = true;
   document.getElementById('tcModal').classList.remove('open');
 }
 
 async function saveTcForm(ev) {
   ev.preventDefault();
-  const id = document.getElementById('tcId').value;
   const payload = {
     studentName: document.getElementById('tcStudentName').value.trim(),
     grade: document.getElementById('tcGrade').value,
     cycleId: document.getElementById('tcCycle').value,
     date: document.getElementById('tcDate').value,
     reason: document.getElementById('tcReason').value.trim(),
-    status: document.querySelector('input[name="tcStatus"]:checked')?.value || 'Doubt'
+    status: document.querySelector('input[name="tcStatus"]:checked')?.value || 'Doubt',
+    formFilled: document.querySelector('input[name="tcFormFilled"]:checked')?.value || 'No'
   };
-  if (id) {
-    await api(`/api/tcs/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
-    showToast('TC updated & strength recalculated');
-  } else {
-    await api('/api/tcs', { method: 'POST', body: JSON.stringify(payload) });
-    showToast('TC added & deducted from Overall Strength');
-  }
+  await api('/api/tcs', { method: 'POST', body: JSON.stringify(payload) });
+  showToast('TC added & deducted from Overall Strength');
   closeTcModal();
   await loadTcs();
 }
@@ -682,9 +709,9 @@ window.deleteTc = async function(id) {
 
 function exportTcsCsv() {
   const list = getFilteredTcs();
-  const header = ['Date', 'Student Name', 'Class', 'TC Reason', 'Status', 'Academic Cycle', 'Entered By'];
+  const header = ['Date', 'Student Name', 'Class', 'TC Reason', 'Form Filled', 'Status', 'Academic Cycle', 'Entered By'];
   const rows = list.map(t => [
-    t.date, t.studentName, t.grade, t.reason, t.status, t.cycleId, t.enteredBy || ''
+    t.date, t.studentName, t.grade, t.reason, t.formFilled || 'No', t.status, t.cycleId, t.enteredBy || ''
   ]);
   downloadCsv('tc_records.csv', [header, ...rows]);
 }
@@ -1213,6 +1240,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnCloseTcModal').addEventListener('click', closeTcModal);
   document.getElementById('btnCancelTcModal').addEventListener('click', closeTcModal);
   document.getElementById('tcForm').addEventListener('submit', saveTcForm);
+  document.getElementById('tcStudentName').addEventListener('input', renderTcStudentSuggestions);
+  document.getElementById('tcStudentName').addEventListener('blur', () => {
+    setTimeout(() => { document.getElementById('tcStudentSuggestions').hidden = true; }, 150);
+  });
+  document.getElementById('tcGrade').addEventListener('change', renderTcStudentSuggestions);
   document.getElementById('btnExportTcs').addEventListener('click', exportTcsCsv);
   ['tcSearch', 'tcFilterGrade', 'tcFilterStatus', 'tcFilterCycle'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderTcsTable);

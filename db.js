@@ -81,19 +81,19 @@ const DEFAULT_SEED = {
   },
   strength: {
     grades: [
-      { grade: 'Pre-KG', prev25_26: 28, tcConfirm: 1, manualNewAdmn: 0 },
+      { grade: 'Pre-KG', prev25_26: 28, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'LKG', prev25_26: 46, tcConfirm: 0, manualNewAdmn: 0 },
-      { grade: 'UKG', prev25_26: 40, tcConfirm: 1, manualNewAdmn: 0 },
+      { grade: 'UKG', prev25_26: 40, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'I', prev25_26: 48, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'II', prev25_26: 56, tcConfirm: 0, manualNewAdmn: 0 },
-      { grade: 'III', prev25_26: 62, tcConfirm: 1, manualNewAdmn: 0 },
+      { grade: 'III', prev25_26: 62, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'IV', prev25_26: 58, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'V', prev25_26: 46, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'VI', prev25_26: 51, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'VII', prev25_26: 46, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'VIII', prev25_26: 50, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'IX', prev25_26: 42, tcConfirm: 0, manualNewAdmn: 0 },
-      { grade: 'X', prev25_26: 45, tcConfirm: 45, manualNewAdmn: 0 },
+      { grade: 'X', prev25_26: 45, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'XI', prev25_26: 39, tcConfirm: 0, manualNewAdmn: 0 },
       { grade: 'XII', prev25_26: 45, tcConfirm: 0, manualNewAdmn: 0 }
     ],
@@ -240,6 +240,23 @@ function migrateDataStructure(data) {
     }
     data.settings = data.settings || {};
     data.settings.cycleBaseVersion = 2;
+    changed = true;
+  }
+  if (!data.settings || (data.settings.cycleBaseVersion || 0) < 3) {
+    // Clear old 25-26 manual tcConfirm values (e.g. X=45, Pre-KG=1, UKG=1, III=1) so 27-28 = 702 - XII(45) - TC Doubt/Confirm + Admitted
+    const firstCycle = data.strengthCycles && data.strengthCycles.find(c => c.id === '26-27_27-28');
+    if (firstCycle && Array.isArray(firstCycle.grades)) {
+      for (const g of firstCycle.grades) {
+        g.tcConfirm = 0;
+      }
+      firstCycle.tcApplied = 0;
+      const c1Report = computeStrengthReport(data, '26-27_27-28');
+      if (data.strengthCycles.length >= 2 && data.strengthCycles[1].id === '27-28_28-29') {
+        data.strengthCycles[1] = buildCycleFromPrevious(c1Report, '27-28', '28-29', '2027-2028', '2028-2029');
+      }
+    }
+    data.settings = data.settings || {};
+    data.settings.cycleBaseVersion = 3;
     changed = true;
   }
   return changed;
