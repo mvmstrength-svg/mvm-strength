@@ -174,7 +174,9 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/dashboard' && req.method === 'GET') {
       const data = readData();
-      const preferredCycle = data.strengthCycles.find(c => c.id === '26-27_27-28')
+      const activeId = (data.settings && data.settings.activeDashboardCycleId) || '26-27_27-28';
+      const preferredCycle = data.strengthCycles.find(c => c.id === activeId)
+        || data.strengthCycles.find(c => c.id === '26-27_27-28')
         || data.strengthCycles[0];
       const cycleId = urlObj.searchParams.get('cycleId') || (preferredCycle && preferredCycle.id);
       const strength = computeStrengthReport(data, cycleId);
@@ -432,6 +434,8 @@ const server = http.createServer(async (req, res) => {
       const data = readData();
       const newCycle = createNextStrengthCycle(data);
       newCycle.lastUpdated = formatNowStamp();
+      data.settings = data.settings || {};
+      data.settings.activeDashboardCycleId = newCycle.id;
       await writeData(data);
       return sendJson(res, 201, {
         ...computeStrengthReport(data, newCycle.id),

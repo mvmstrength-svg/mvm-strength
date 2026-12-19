@@ -153,6 +153,8 @@ async function loadDashboard() {
   document.getElementById('dashLastUpdated').textContent = `Updated: ${strength.lastUpdated}`;
   document.getElementById('dashChartTitle').textContent = `Grade-wise Strength (${fromYr} vs ${toYr})`;
 
+  const totalOutgoing = (strength.totals.prev25_26 || 0) - ((strength.totals.overall26_27 || 0) - (strength.totals.newAdmn26_27 || 0));
+
   const kpis = [
     {
       label: `${fromYr} Strength`,
@@ -160,9 +162,9 @@ async function loadDashboard() {
       sub: ''
     },
     {
-      label: `${toYr} Overall Strength`,
+      label: `${toYr} Strength`,
       value: strength.totals.overall26_27,
-      sub: ''
+      sub: `${fromYr} (${strength.totals.prev25_26}) − TC (${totalOutgoing}) + Admn (${strength.totals.newAdmn26_27})`
     },
     {
       label: 'Total Enquiries',
