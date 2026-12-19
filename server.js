@@ -341,6 +341,7 @@ const server = http.createServer(async (req, res) => {
       const data = readData();
       const studentName = String(body.studentName || '').trim();
       const grade = String(body.grade || '').trim();
+      const section = String(body.section || 'A1').trim();
       const reason = String(body.reason || '').trim();
       const status = body.status === 'Confirm' ? 'Confirm' : 'Doubt';
       const formFilled = body.formFilled === 'Yes' ? 'Yes' : 'No';
@@ -355,6 +356,7 @@ const server = http.createServer(async (req, res) => {
         id: `tc-${Date.now()}`,
         studentName,
         grade,
+        section,
         reason,
         status,
         formFilled,
@@ -382,6 +384,10 @@ const server = http.createServer(async (req, res) => {
       const existing = data.tcs[idx];
       const updated = {
         ...existing,
+        studentName: body.studentName !== undefined ? String(body.studentName).trim() : existing.studentName,
+        grade: body.grade !== undefined ? String(body.grade).trim() : existing.grade,
+        section: body.section !== undefined ? String(body.section).trim() : (existing.section || 'A1'),
+        reason: body.reason !== undefined ? String(body.reason).trim() : existing.reason,
         status: body.status === 'Confirm' ? 'Confirm' : (body.status === 'Doubt' ? 'Doubt' : existing.status),
         formFilled: body.formFilled === 'Yes' ? 'Yes' : (body.formFilled === 'No' ? 'No' : (existing.formFilled || 'No')),
         updatedBy: currentUser.name,

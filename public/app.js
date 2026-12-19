@@ -589,7 +589,7 @@ function renderTcsTable() {
   const list = getFilteredTcs();
   const tbody = document.getElementById('tcsTbody');
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#64748b;">No TC entries yet. Click "+ Add TC" to record a Doubt or Confirm TC.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:#64748b;">No TC entries yet. Click "+ Add TC" to record a Doubt or Confirm TC.</td></tr>`;
     return;
   }
 
@@ -604,6 +604,7 @@ function renderTcsTable() {
         <td data-label="Date">${escapeHtml(t.date || '—')}</td>
         <td data-label="Student Name"><strong>${escapeHtml(t.studentName)}</strong></td>
         <td data-label="Class"><strong>${escapeHtml(t.grade)}</strong></td>
+        <td data-label="Section">${escapeHtml(t.section || '—')}</td>
         <td data-label="TC Reason">${escapeHtml(t.reason || '—')}</td>
         <td data-label="Form Filled"><span class="badge ${formBadge}">${formFilledVal}</span></td>
         <td data-label="Status">
@@ -613,6 +614,7 @@ function renderTcsTable() {
         <td data-label="Cycle">${escapeHtml(cycleLabel)}</td>
         <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
           <button class="btn btn-sm btn-outline" onclick="toggleTcStatus('${t.id}', '${nextStatus}')">Mark ${nextStatus}</button>
+          <button class="btn btn-sm btn-outline" onclick="openEditTc('${t.id}')">Edit</button>
           ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteTc('${t.id}')">Delete</button>` : ''}
         </td>
       </tr>
@@ -641,7 +643,7 @@ function renderTcStudentSuggestions() {
   }
 
   box.innerHTML = matches.map(s => `
-    <div class="autocomplete-item" data-name="${escapeHtml(s.name)}">
+    <div class="autocomplete-item" data-name="${escapeHtml(s.name)}" data-section="${escapeHtml(s.section)}">
       <strong>${escapeHtml(s.name)}</strong>
       <span class="autocomplete-meta">${escapeHtml(s.grade)} ${escapeHtml(s.section)}${s.emisNo ? ` • ${escapeHtml(s.emisNo)}` : ''}</span>
     </div>
@@ -652,6 +654,7 @@ function renderTcStudentSuggestions() {
     el.addEventListener('mousedown', (ev) => {
       ev.preventDefault();
       document.getElementById('tcStudentName').value = el.dataset.name;
+      if (el.dataset.section) document.getElementById('tcSection').value = el.dataset.section;
       box.hidden = true;
     });
   });
@@ -668,6 +671,24 @@ async function openNewTcModal() {
   document.getElementById('tcModal').classList.add('open');
 }
 
+window.openEditTc = async function(id) {
+  if (!state.cycles.length || !state.students.length) await loadTcs();
+  const t = state.tcs.find(item => item.id === id);
+  if (!t) return;
+  document.getElementById('tcModalTitle').textContent = 'Edit TC Entry';
+  document.getElementById('tcId').value = t.id;
+  document.getElementById('tcGrade').value = t.grade;
+  document.getElementById('tcSection').value = t.section || 'A1';
+  document.getElementById('tcStudentName').value = t.studentName;
+  document.getElementById('tcReason').value = t.reason || '';
+  const rStatus = document.querySelector(`input[name="tcStatus"][value="${t.status}"]`);
+  if (rStatus) rStatus.checked = true;
+  const rForm = document.querySelector(`input[name="tcFormFilled"][value="${t.formFilled || 'No'}"]`);
+  if (rForm) rForm.checked = true;
+  document.getElementById('tcStudentSuggestions').hidden = true;
+  document.getElementById('tcModal').classList.add('open');
+};
+
 function closeTcModal() {
   document.getElementById('tcStudentSuggestions').hidden = true;
   document.getElementById('tcModal').classList.remove('open');
@@ -675,9 +696,11 @@ function closeTcModal() {
 
 async function saveTcForm(ev) {
   ev.preventDefault();
+  const id = document.getElementById('tcId').value;
   const payload = {
     studentName: document.getElementById('tcStudentName').value.trim(),
     grade: document.getElementById('tcGrade').value,
+    section: document.getElementById('tcSection').value,
     cycleId: state.activeCycleId || '26-27_27-28',
     date: new Date().toISOString().slice(0, 10),
     reason: document.getElementById('tcReason').value.trim(),
@@ -688,8 +711,13 @@ async function saveTcForm(ev) {
     alert('Please fill all mandatory TC details (Class, Student Name, and TC Reason).');
     return;
   }
-  await api('/api/tcs', { method: 'POST', body: JSON.stringify(payload) });
-  showToast('TC added & deducted from Overall Strength');
+  if (id) {
+    await api(`/api/tcs/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    showToast('TC updated & strength recalculated');
+  } else {
+    await api('/api/tcs', { method: 'POST', body: JSON.stringify(payload) });
+    showToast('TC added & deducted from Overall Strength');
+  }
   closeTcModal();
   await loadTcs();
 }

@@ -186,6 +186,7 @@
                   <th>Date</th>
                   <th>Student Name</th>
                   <th>Class</th>
+                  <th>Section</th>
                   <th>TC Reason</th>
                   <th>Form Filled</th>
                   <th>Status (Doubt / Confirm)</th>
@@ -520,14 +521,22 @@
       </div>
       <form id="tcForm" class="modal-body">
         <input type="hidden" id="tcId" />
-        <div class="form-row form-row-2">
+        <div class="form-row form-row-3">
           <div class="form-group">
             <label for="tcGrade">Class / Grade *</label>
             <select id="tcGrade" class="input" required></select>
           </div>
+          <div class="form-group">
+            <label for="tcSection">Section *</label>
+            <select id="tcSection" class="input" required>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+              <option value="General">General</option>
+            </select>
+          </div>
           <div class="form-group autocomplete-wrap">
             <label for="tcStudentName">Student Name * (Type 1+ letter)</label>
-            <input type="text" id="tcStudentName" class="input" placeholder="Type first letter to pick student..." autocomplete="off" required />
+            <input type="text" id="tcStudentName" class="input" placeholder="Type first letter to pick..." autocomplete="off" required />
             <div id="tcStudentSuggestions" class="autocomplete-list" hidden></div>
           </div>
         </div>
