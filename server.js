@@ -936,6 +936,14 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection (kept alive):', reason);
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception (kept alive):', err);
+});
+
 const dbReadyPromise = initDb().catch((err) => {
   console.error('Database initialization warning:', err.message);
 });

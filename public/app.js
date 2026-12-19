@@ -62,13 +62,22 @@ function connectLiveSync() {
     try {
       const msg = JSON.parse(ev.data);
       if (msg.topic === 'connected') return;
-      // Don't interrupt if user has an open modal form
       const anyModalOpen = document.querySelector('.modal-backdrop.open');
       if (anyModalOpen) return;
       refreshActiveTab();
     } catch {}
   };
+  liveEventSource.onerror = () => {
+    // Browser EventSource auto-reconnects; keepalive ping ensures session stays warm
+  };
 }
+
+// Keep Render & session active while app is open
+setInterval(() => {
+  if (state.user) {
+    fetch('/api/health').catch(() => {});
+  }
+}, 4 * 60 * 1000);
 
 function refreshActiveTab() {
   const activePanel = document.querySelector('.tab-panel.active');
