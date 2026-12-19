@@ -301,6 +301,10 @@ function migrateDataStructure(data) {
     data.buStudentSelections = {};
     changed = true;
   }
+  if (!data.mirrorNotes || typeof data.mirrorNotes !== 'object') {
+    data.mirrorNotes = {};
+    changed = true;
+  }
   return changed;
 }
 

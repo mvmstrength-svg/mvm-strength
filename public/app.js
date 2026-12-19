@@ -12,6 +12,7 @@ let state = {
   students: [],
   buRates: [],
   buSelections: {},
+  mirror: { students: [], absentees: new Set(), record: null },
   cycles: [],
   activeCycleId: '26-27_27-28',
   strength: null
@@ -66,6 +67,7 @@ function applyRoleUI() {
   document.querySelector('.nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="mirrornote"]').style.display = admin ? 'inline-block' : 'none';
   document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
 }
 
@@ -104,7 +106,8 @@ function populateGradeSelects() {
     document.getElementById('tcGrade'),
     document.getElementById('stuFilterGrade'),
     document.getElementById('stuGrade'),
-    document.getElementById('buStuFilterGrade')
+    document.getElementById('buStuFilterGrade'),
+    document.getElementById('mnGrade')
   ];
   for (const g of GRADES) {
     targets.forEach(sel => {
@@ -145,6 +148,7 @@ function switchTab(tabName) {
   if (tabName === 'strength') loadStrength(state.activeCycleId);
   if (tabName === 'students') loadStudents();
   if (tabName === 'bufee') loadBuFee();
+  if (tabName === 'mirrornote') loadMirrorNote();
 }
 
 // DASHBOARD
@@ -1383,6 +1387,116 @@ function exportBuCalcCsv() {
   downloadCsv('student_bu_fees.csv', [header, ...rows]);
 }
 
+// MIRROR NOTE (Attendance: Date + Morning/Afternoon + Class + Section)
+async function loadMirrorNote() {
+  const dateEl = document.getElementById('mnDate');
+  const gradeEl = document.getElementById('mnGrade');
+  if (!dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+  if (!gradeEl.value) gradeEl.value = 'I';
+
+  const date = dateEl.value;
+  const session = document.getElementById('mnSession').value;
+  const grade = gradeEl.value;
+  const section = document.getElementById('mnSection').value;
+
+  const data = await api(`/api/mirror-note?date=${encodeURIComponent(date)}&session=${encodeURIComponent(session)}&grade=${encodeURIComponent(grade)}&section=${encodeURIComponent(section)}`);
+  state.mirror.students = data.students || [];
+  state.mirror.record = data.record || null;
+  state.mirror.absentees = new Set((data.record && data.record.absentees) || []);
+  renderMirrorNoteTable();
+}
+
+function updateMirrorSummary() {
+  const total = state.mirror.students.length;
+  const absent = state.mirror.absentees.size;
+  const present = Math.max(0, total - absent);
+  document.getElementById('mnPresentBadge').textContent = `Present: ${present}`;
+  document.getElementById('mnAbsentBadge').textContent = `Absent: ${absent}`;
+  document.getElementById('mnTotalBadge').textContent = `Total: ${total}`;
+}
+
+function renderMirrorNoteTable() {
+  const list = state.mirror.students;
+  const rec = state.mirror.record;
+  document.getElementById('mnSavedInfo').textContent = rec
+    ? `Saved by ${rec.savedBy} (${rec.session})`
+    : 'Not saved yet — all defaulted to Present';
+
+  const tbody = document.getElementById('mirrorTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;padding:24px;color:#64748b;">No students found for this Class &amp; Section.</td></tr>`;
+    updateMirrorSummary();
+    return;
+  }
+
+  tbody.innerHTML = list.map(s => {
+    const isAbsent = state.mirror.absentees.has(s.id);
+    const radioName = `mn_att_${s.id}`;
+    return `
+      <tr>
+        <td data-label="S.No"><strong>${escapeHtml(s.sNo)}</strong></td>
+        <td data-label="EMIS No."><code>${escapeHtml(s.emisNo || '—')}</code></td>
+        <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong></td>
+        <td data-label="Attendance">
+          <div class="att-group">
+            <label class="att-pill att-pill-p">
+              <input type="radio" name="${escapeHtml(radioName)}" value="P" class="mn-att-radio" data-sid="${escapeHtml(s.id)}" ${!isAbsent ? 'checked' : ''} />
+              Present
+            </label>
+            <label class="att-pill att-pill-a">
+              <input type="radio" name="${escapeHtml(radioName)}" value="A" class="mn-att-radio" data-sid="${escapeHtml(s.id)}" ${isAbsent ? 'checked' : ''} />
+              Absent
+            </label>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  updateMirrorSummary();
+
+  tbody.querySelectorAll('.mn-att-radio').forEach(r => {
+    r.addEventListener('change', () => {
+      if (r.value === 'A') {
+        state.mirror.absentees.add(r.dataset.sid);
+      } else {
+        state.mirror.absentees.delete(r.dataset.sid);
+      }
+      updateMirrorSummary();
+    });
+  });
+}
+
+async function saveMirrorNote() {
+  const payload = {
+    date: document.getElementById('mnDate').value,
+    session: document.getElementById('mnSession').value,
+    grade: document.getElementById('mnGrade').value,
+    section: document.getElementById('mnSection').value,
+    absentees: Array.from(state.mirror.absentees)
+  };
+  const res = await api('/api/mirror-note', {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  });
+  state.mirror.record = res.record;
+  renderMirrorNoteTable();
+  showToast(`Attendance saved (${payload.session}: ${res.record.presentCount} P, ${res.record.absentCount} A)`);
+}
+
+function exportMirrorNoteCsv() {
+  const date = document.getElementById('mnDate').value;
+  const session = document.getElementById('mnSession').value;
+  const grade = document.getElementById('mnGrade').value;
+  const section = document.getElementById('mnSection').value;
+  const header = ['Date', 'Session', 'Class', 'Section', 'S.No', 'EMIS No', 'Student Name', 'Status'];
+  const rows = state.mirror.students.map(s => [
+    date, session, grade, section, s.sNo, s.emisNo || '', s.name,
+    state.mirror.absentees.has(s.id) ? 'Absent' : 'Present'
+  ]);
+  downloadCsv(`mirror_note_${date}_${session}_${grade}_${section}.csv`, [header, ...rows]);
+}
+
 // USER MANAGEMENT (Admin)
 async function openUsersModal() {
   document.getElementById('usersModal').classList.add('open');
@@ -1572,6 +1686,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById(id).addEventListener('input', renderBuCalcTable);
     document.getElementById(id).addEventListener('change', renderBuCalcTable);
   });
+
+  // Mirror Note listeners
+  ['mnDate', 'mnSession', 'mnGrade', 'mnSection'].forEach(id => {
+    document.getElementById(id).addEventListener('change', loadMirrorNote);
+  });
+  document.getElementById('btnSaveMirror').addEventListener('click', saveMirrorNote);
+  document.getElementById('btnExportMirror').addEventListener('click', exportMirrorNoteCsv);
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');
     window.print();

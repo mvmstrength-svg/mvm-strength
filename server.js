@@ -665,6 +665,50 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, selections: data.buStudentSelections });
     }
 
+    // Mirror Note (Attendance: Date + Morning/Afternoon + Class + Section)
+    if (pathname === '/api/mirror-note' && req.method === 'GET') {
+      const date = urlObj.searchParams.get('date') || new Date().toISOString().slice(0, 10);
+      const session = urlObj.searchParams.get('session') === 'Afternoon' ? 'Afternoon' : 'Morning';
+      const grade = urlObj.searchParams.get('grade') || 'I';
+      const section = urlObj.searchParams.get('section') || 'A1';
+      const key = `${date}|${session}|${grade}|${section}`;
+      const data = readData();
+      const students = (data.students || []).filter(s => s.grade === grade && s.section === section);
+      const record = (data.mirrorNotes && data.mirrorNotes[key]) || null;
+      return sendJson(res, 200, { key, date, session, grade, section, students, record });
+    }
+
+    if (pathname === '/api/mirror-note' && req.method === 'PUT') {
+      const body = await parseBody(req);
+      const date = String(body.date || new Date().toISOString().slice(0, 10));
+      const session = body.session === 'Afternoon' ? 'Afternoon' : 'Morning';
+      const grade = String(body.grade || '').trim();
+      const section = String(body.section || '').trim();
+      if (!grade || !section) {
+        return sendJson(res, 400, { error: 'Class and Section are required' });
+      }
+      const key = `${date}|${session}|${grade}|${section}`;
+      const data = readData();
+      data.mirrorNotes = data.mirrorNotes || {};
+      const absentees = Array.isArray(body.absentees) ? body.absentees : [];
+      const totalCount = (data.students || []).filter(s => s.grade === grade && s.section === section).length;
+      const record = {
+        date,
+        session,
+        grade,
+        section,
+        absentees,
+        absentCount: absentees.length,
+        presentCount: Math.max(0, totalCount - absentees.length),
+        totalCount,
+        savedBy: currentUser.name,
+        savedAt: new Date().toISOString()
+      };
+      data.mirrorNotes[key] = record;
+      await writeData(data);
+      return sendJson(res, 200, { ok: true, record });
+    }
+
     // User Management (Admin only)
     if (pathname === '/api/users' && req.method === 'GET') {
       if (currentUser.role !== 'admin') {

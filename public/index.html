@@ -67,6 +67,7 @@
         <button class="nav-tab" data-tab="strength" role="tab">School Strength</button>
         <button class="nav-tab" data-tab="students" role="tab">Student List</button>
         <button class="nav-tab" data-tab="bufee" role="tab">B&amp;U Fee</button>
+        <button class="nav-tab" data-tab="mirrornote" role="tab">Mirror Note</button>
       </nav>
 
       <div class="topbar-actions">
@@ -380,6 +381,51 @@
                 <tbody id="buCalcTbody"></tbody>
               </table>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MIRROR NOTE (ATTENDANCE) TAB -->
+      <section id="tab-mirrornote" class="tab-panel">
+        <div class="card">
+          <div class="toolbar no-print">
+            <div class="toolbar-left">
+              <input type="date" id="mnDate" class="input select-sm" />
+              <select id="mnSession" class="input select-sm">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+              </select>
+              <select id="mnGrade" class="input select-sm"></select>
+              <select id="mnSection" class="input select-sm">
+                <option value="A1">A1</option>
+                <option value="A2">A2</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportMirror">Export CSV</button>
+              <button class="btn btn-primary" id="btnSaveMirror">Save Attendance</button>
+            </div>
+          </div>
+
+          <div class="mirror-summary-bar">
+            <span class="badge badge-admitted" id="mnPresentBadge">Present: 0</span>
+            <span class="badge badge-confirm" id="mnAbsentBadge">Absent: 0</span>
+            <span class="badge badge-muted" id="mnTotalBadge">Total: 0</span>
+            <span class="badge badge-muted" id="mnSavedInfo" style="margin-left:auto;">Not saved yet for this session</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="mirrorTable">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>EMIS No.</th>
+                  <th>Student Name</th>
+                  <th>Attendance (Default: Present)</th>
+                </tr>
+              </thead>
+              <tbody id="mirrorTbody"></tbody>
+            </table>
           </div>
         </div>
       </section>
