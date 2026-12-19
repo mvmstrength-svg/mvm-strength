@@ -340,6 +340,7 @@
             </div>
             <div class="toolbar-right" id="buRatesActions">
               <button class="btn btn-outline" id="btnExportBuRates">Export Rates CSV</button>
+              <button class="btn btn-outline" id="btnAddBuItem">+ Add New</button>
               <button class="btn btn-primary" id="btnSaveBuRates">Save Rates</button>
             </div>
             <div class="toolbar-right" id="buCalcActions" style="display:none;">
@@ -352,21 +353,7 @@
           <div id="buRatesPanel">
             <div class="table-wrap">
               <table class="strength-table bu-table" id="buRatesTable">
-                <thead>
-                  <tr>
-                    <th>S.No</th>
-                    <th>Grade</th>
-                    <th>Gender</th>
-                    <th>Shoe</th>
-                    <th>Socks</th>
-                    <th>Sports Uniform</th>
-                    <th>Brown Uniform</th>
-                    <th>Belt</th>
-                    <th>Bag</th>
-                    <th>ID Card</th>
-                    <th>Total (Rs.)</th>
-                  </tr>
-                </thead>
+                <thead id="buRatesThead"></thead>
                 <tbody id="buRatesTbody"></tbody>
               </table>
             </div>
@@ -389,22 +376,7 @@
 
             <div class="table-wrap">
               <table class="data-table bu-calc-table" id="buCalcTable">
-                <thead>
-                  <tr>
-                    <th>S.No</th>
-                    <th>Student Name</th>
-                    <th>Class</th>
-                    <th>Gender (B/G)</th>
-                    <th>Shoe</th>
-                    <th>Socks</th>
-                    <th>Sports</th>
-                    <th>Brown</th>
-                    <th>Belt</th>
-                    <th>Bag</th>
-                    <th>ID Card</th>
-                    <th>Total (Rs.)</th>
-                  </tr>
-                </thead>
+                <thead id="buCalcThead"></thead>
                 <tbody id="buCalcTbody"></tbody>
               </table>
             </div>

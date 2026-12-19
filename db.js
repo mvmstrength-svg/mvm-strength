@@ -71,6 +71,16 @@ const GRADES = [
   'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'
 ];
 
+const DEFAULT_BU_ITEMS = [
+  { key: 'shoe', label: 'Shoe' },
+  { key: 'socks', label: 'Socks' },
+  { key: 'sportsUniform', label: 'Sports Uniform' },
+  { key: 'brownUniform', label: 'Brown Uniform' },
+  { key: 'belt', label: 'Belt' },
+  { key: 'bag', label: 'Bag' },
+  { key: 'idCard', label: 'ID Card' }
+];
+
 function getDefaultBuRates() {
   const rows = [];
   for (const grade of GRADES) {
@@ -277,6 +287,10 @@ function migrateDataStructure(data) {
     }
     data.settings = data.settings || {};
     data.settings.cycleBaseVersion = 3;
+    changed = true;
+  }
+  if (!Array.isArray(data.buItems) || data.buItems.length === 0) {
+    data.buItems = JSON.parse(JSON.stringify(DEFAULT_BU_ITEMS));
     changed = true;
   }
   if (!Array.isArray(data.buRates) || data.buRates.length === 0) {

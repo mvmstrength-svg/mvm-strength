@@ -1119,7 +1119,7 @@ function exportStudentsCsv() {
 }
 
 // B&U FEE (Rate Master B/G + Student Calculator)
-const BU_ITEMS = [
+let BU_ITEMS = [
   { key: 'shoe', label: 'Shoe' },
   { key: 'socks', label: 'Socks' },
   { key: 'sportsUniform', label: 'Sports Uniform' },
@@ -1131,6 +1131,9 @@ const BU_ITEMS = [
 
 async function loadBuFee() {
   const data = await api('/api/bu-fee');
+  if (Array.isArray(data.items) && data.items.length) {
+    BU_ITEMS = data.items;
+  }
   state.buRates = data.rates || [];
   state.buSelections = data.selections || {};
   state.students = data.students || state.students;
@@ -1138,6 +1141,24 @@ async function loadBuFee() {
   if (!gradeSel.value) gradeSel.value = 'I';
   renderBuRatesTable();
   renderBuCalcTable();
+}
+
+async function addNewBuItem() {
+  const label = prompt('Enter new fee item name (e.g. Book Fee, Tie, Diary):');
+  if (!label || !label.trim()) return;
+  try {
+    const res = await api('/api/bu-fee/items', {
+      method: 'POST',
+      body: JSON.stringify({ label: label.trim() })
+    });
+    BU_ITEMS = res.items;
+    state.buRates = res.rates;
+    renderBuRatesTable();
+    renderBuCalcTable();
+    showToast(`Added "${label.trim()}" column`);
+  } catch (err) {
+    alert(err.message);
+  }
 }
 
 function switchBuSubTab(which) {
@@ -1156,6 +1177,15 @@ function computeRateRowTotal(r) {
 }
 
 function renderBuRatesTable() {
+  document.getElementById('buRatesThead').innerHTML = `
+    <tr>
+      <th>S.No</th>
+      <th>Grade</th>
+      <th>Gender</th>
+      ${BU_ITEMS.map(it => `<th>${escapeHtml(it.label)}</th>`).join('')}
+      <th>Total (Rs.)</th>
+    </tr>
+  `;
   const tbody = document.getElementById('buRatesTbody');
   tbody.innerHTML = state.buRates.map((r, idx) => {
     const sno = Math.floor(idx / 2) + 1;
@@ -1227,6 +1257,16 @@ function computeStudentBuTotal(student, sel) {
 }
 
 function renderBuCalcTable() {
+  document.getElementById('buCalcThead').innerHTML = `
+    <tr>
+      <th>S.No</th>
+      <th>Student Name</th>
+      <th>Class</th>
+      <th>Gender (B/G)</th>
+      ${BU_ITEMS.map(it => `<th>${escapeHtml(it.label)}</th>`).join('')}
+      <th>Total (Rs.)</th>
+    </tr>
+  `;
   const q = document.getElementById('buStuSearch').value.trim().toLowerCase();
   const grade = document.getElementById('buStuFilterGrade').value;
   const section = document.getElementById('buStuFilterSection').value;
@@ -1240,7 +1280,7 @@ function renderBuCalcTable() {
 
   const tbody = document.getElementById('buCalcTbody');
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:24px;color:#64748b;">No students found for the selected class/filter.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${5 + BU_ITEMS.length}" style="text-align:center;padding:24px;color:#64748b;">No students found for the selected class/filter.</td></tr>`;
     document.getElementById('buGrandTotalBadge').textContent = 'Total: Rs. 0';
     return;
   }
@@ -1524,6 +1564,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnBuSubRates').addEventListener('click', () => switchBuSubTab('rates'));
   document.getElementById('btnBuSubCalc').addEventListener('click', () => switchBuSubTab('calc'));
   document.getElementById('btnSaveBuRates').addEventListener('click', saveBuRates);
+  document.getElementById('btnAddBuItem').addEventListener('click', addNewBuItem);
   document.getElementById('btnSaveBuStudents').addEventListener('click', saveBuStudents);
   document.getElementById('btnExportBuRates').addEventListener('click', exportBuRatesCsv);
   document.getElementById('btnExportBuCalc').addEventListener('click', exportBuCalcCsv);

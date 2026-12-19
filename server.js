@@ -582,10 +582,37 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/bu-fee' && req.method === 'GET') {
       const data = readData();
       return sendJson(res, 200, {
+        items: data.buItems || [],
         rates: data.buRates || [],
         selections: data.buStudentSelections || {},
         students: data.students || []
       });
+    }
+
+    if (pathname === '/api/bu-fee/items' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required' });
+      }
+      const body = await parseBody(req);
+      const label = String(body.label || '').trim();
+      if (!label) return sendJson(res, 400, { error: 'Fee item name is required' });
+      const key = label
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_|_$/g, '') || `item_${Date.now()}`;
+
+      const data = readData();
+      data.buItems = data.buItems || [];
+      if (data.buItems.some(i => i.key === key || i.label.toLowerCase() === label.toLowerCase())) {
+        return sendJson(res, 400, { error: 'This fee item already exists' });
+      }
+      const newItem = { key, label };
+      data.buItems.push(newItem);
+      for (const r of (data.buRates || [])) {
+        if (r[key] === undefined) r[key] = 0;
+      }
+      await writeData(data);
+      return sendJson(res, 201, { items: data.buItems, rates: data.buRates });
     }
 
     if (pathname === '/api/bu-fee/rates' && req.method === 'PUT') {
@@ -594,17 +621,14 @@ const server = http.createServer(async (req, res) => {
       }
       const body = await parseBody(req);
       const data = readData();
+      const itemKeys = (data.buItems || []).map(i => i.key);
       if (Array.isArray(body.rates)) {
         for (const inc of body.rates) {
           const target = (data.buRates || []).find(r => r.grade === inc.grade && r.gender === inc.gender);
           if (target) {
-            target.shoe = Math.max(0, Number(inc.shoe) || 0);
-            target.socks = Math.max(0, Number(inc.socks) || 0);
-            target.sportsUniform = Math.max(0, Number(inc.sportsUniform) || 0);
-            target.brownUniform = Math.max(0, Number(inc.brownUniform) || 0);
-            target.belt = Math.max(0, Number(inc.belt) || 0);
-            target.bag = Math.max(0, Number(inc.bag) || 0);
-            target.idCard = Math.max(0, Number(inc.idCard) || 0);
+            for (const k of itemKeys) {
+              target[k] = Math.max(0, Number(inc[k]) || 0);
+            }
           }
         }
       }
