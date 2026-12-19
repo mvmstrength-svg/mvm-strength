@@ -185,24 +185,52 @@ function migrateDataStructure(data) {
   if (!Array.isArray(data.strengthCycles) || data.strengthCycles.length === 0) {
     const baseStrength = data.strength || DEFAULT_SEED.strength;
     const cycle1 = {
-      id: '25-26_26-27',
-      label: '25-26 to 26-27',
-      fromYear: '25-26',
-      toYear: '26-27',
-      fromAcademicYear: '2025-2026',
-      toAcademicYear: '2026-2027',
+      id: '26-27_27-28',
+      label: '26-27 to 27-28',
+      fromYear: '26-27',
+      toYear: '27-28',
+      fromAcademicYear: '2026-2027',
+      toAcademicYear: '2027-2028',
       grades: baseStrength.grades,
       tcApplied: baseStrength.tcApplied ?? 3,
-      xiiTc: baseStrength.xiiTc ?? 90,
+      xiiTc: 45,
       syncAdmittedFromEnquiries: baseStrength.syncAdmittedFromEnquiries !== false,
       syncTcRecords: true,
       lastUpdated: (data.settings && data.settings.lastStrengthUpdated) || '17.12.2026 (05.10pm)'
     };
     data.strengthCycles = [cycle1];
-    // Pre-create 26-27 to 27-28 so 3 years (25-26, 26-27, 27-28) are always present
-    const c1Report = computeStrengthReport(data, '25-26_26-27');
-    const cycle2 = buildCycleFromPrevious(c1Report, '26-27', '27-28', '2026-2027', '2027-2028');
+    const c1Report = computeStrengthReport(data, '26-27_27-28');
+    const cycle2 = buildCycleFromPrevious(c1Report, '27-28', '28-29', '2027-2028', '2028-2029');
     data.strengthCycles.push(cycle2);
+    data.settings = data.settings || {};
+    data.settings.cycleBaseVersion = 2;
+    changed = true;
+  } else if (!data.settings || (data.settings.cycleBaseVersion || 0) < 2) {
+    // Shift existing 25-26->26-27 (702 base) to 26-27->27-28 so 26-27 is 702 and 27-28 is calculated from TC & Admitted
+    const oldFirst = data.strengthCycles[0];
+    if (oldFirst && oldFirst.id === '25-26_26-27') {
+      oldFirst.id = '26-27_27-28';
+      oldFirst.label = '26-27 to 27-28';
+      oldFirst.fromYear = '26-27';
+      oldFirst.toYear = '27-28';
+      oldFirst.fromAcademicYear = '2026-2027';
+      oldFirst.toAcademicYear = '2027-2028';
+      for (const tc of data.tcs) {
+        if (tc.cycleId === '25-26_26-27') tc.cycleId = '26-27_27-28';
+      }
+      for (const enq of (data.enquiries || [])) {
+        if (enq.status === 'Admitted' && enq.academicYear === '2026-2027') {
+          enq.academicYear = '2027-2028';
+        }
+      }
+      const c1Report = computeStrengthReport(data, '26-27_27-28');
+      data.strengthCycles = [
+        oldFirst,
+        buildCycleFromPrevious(c1Report, '27-28', '28-29', '2027-2028', '2028-2029')
+      ];
+    }
+    data.settings = data.settings || {};
+    data.settings.cycleBaseVersion = 2;
     changed = true;
   }
   return changed;
@@ -396,8 +424,10 @@ function computeStrengthReport(data, cycleId) {
     });
   }
 
+  const xiiRow = rows.find(r => r.grade === 'XII');
   const tcAppliedNum = Number(tcApplied || 0);
-  const xiiTcNum = Number(xiiTc || 0);
+  // Bring Grade 12 (XII) into XII - TC in Total Summary
+  const xiiTcNum = xiiRow ? xiiRow.prev25_26 : Number(xiiTc || 0);
 
   return {
     cycleId: cycle.id,

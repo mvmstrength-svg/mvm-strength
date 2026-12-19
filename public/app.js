@@ -10,7 +10,7 @@ let state = {
   nextSrNo: 201,
   tcs: [],
   cycles: [],
-  activeCycleId: '25-26_26-27',
+  activeCycleId: '26-27_27-28',
   strength: null
 };
 
@@ -170,7 +170,7 @@ async function loadDashboard() {
       sub: `Pending Follow-ups: ${(enquiryStats.byStatus.New || 0) + (enquiryStats.byStatus['Follow-up'] || 0)}`
     },
     {
-      label: 'Total Summary',
+      label: 'TC',
       value: tcStats ? tcStats.total : 0,
       sub: `Doubt: ${tcStats ? tcStats.doubt : 0} • Confirm: ${tcStats ? tcStats.confirm : 0}`
     }

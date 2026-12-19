@@ -175,7 +175,7 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/dashboard' && req.method === 'GET') {
       const data = readData();
       const preferredCycle = data.strengthCycles.find(c => c.id === '26-27_27-28')
-        || data.strengthCycles[data.strengthCycles.length - 1];
+        || data.strengthCycles[0];
       const cycleId = urlObj.searchParams.get('cycleId') || (preferredCycle && preferredCycle.id);
       const strength = computeStrengthReport(data, cycleId);
       const threeYearSummary = getThreeYearComparison(data);
