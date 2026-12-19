@@ -1171,7 +1171,7 @@ function renderBuRatesTable() {
         ${BU_ITEMS.map(it => `
           <td><input type="number" min="0" class="strength-input bu-input bu-rate-inp" data-key="${it.key}" value="${Number(r[it.key] || 0)}" /></td>
         `).join('')}
-        <td class="col-overall bu-row-total">₹${total}</td>
+        <td class="col-overall bu-row-total">Rs. ${total}</td>
       </tr>
     `;
   }).join('');
@@ -1185,7 +1185,7 @@ function renderBuRatesTable() {
       const rateObj = state.buRates.find(x => x.grade === grade && x.gender === gender);
       if (rateObj) {
         rateObj[inp.dataset.key] = Math.max(0, Number(inp.value) || 0);
-        tr.querySelector('.bu-row-total').textContent = `₹${computeRateRowTotal(rateObj)}`;
+        tr.querySelector('.bu-row-total').textContent = `Rs. ${computeRateRowTotal(rateObj)}`;
       }
     });
   });
@@ -1202,11 +1202,17 @@ async function saveBuRates() {
   showToast('B&U Fee rates saved');
 }
 
+function getQtyValue(rawVal) {
+  if (rawVal === true || rawVal === undefined || rawVal === null) return 1;
+  if (rawVal === false) return 0;
+  return Math.max(0, Number(rawVal) || 0);
+}
+
 function getStudentSelection(studentId) {
   if (!state.buSelections[studentId]) {
-    const allTrue = {};
-    BU_ITEMS.forEach(it => { allTrue[it.key] = true; });
-    state.buSelections[studentId] = { gender: 'B', items: allTrue };
+    const defaultQty = {};
+    BU_ITEMS.forEach(it => { defaultQty[it.key] = 1; });
+    state.buSelections[studentId] = { gender: 'B', items: defaultQty };
   }
   return state.buSelections[studentId];
 }
@@ -1215,8 +1221,8 @@ function computeStudentBuTotal(student, sel) {
   const rateRow = state.buRates.find(r => r.grade === student.grade && r.gender === sel.gender);
   if (!rateRow) return 0;
   return BU_ITEMS.reduce((sum, it) => {
-    const checked = sel.items[it.key] !== false;
-    return sum + (checked ? (Number(rateRow[it.key]) || 0) : 0);
+    const qty = getQtyValue(sel.items[it.key]);
+    return sum + (qty * (Number(rateRow[it.key]) || 0));
   }, 0);
 }
 
@@ -1235,7 +1241,7 @@ function renderBuCalcTable() {
   const tbody = document.getElementById('buCalcTbody');
   if (!list.length) {
     tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:24px;color:#64748b;">No students found for the selected class/filter.</td></tr>`;
-    document.getElementById('buGrandTotalBadge').textContent = 'Total: ₹0';
+    document.getElementById('buGrandTotalBadge').textContent = 'Total: Rs. 0';
     return;
   }
 
@@ -1257,23 +1263,23 @@ function renderBuCalcTable() {
           </select>
         </td>
         ${BU_ITEMS.map(it => {
-          const checked = sel.items[it.key] !== false;
-          const amt = Number(rateRow[it.key] || 0);
+          const qty = getQtyValue(sel.items[it.key]);
+          const rate = Number(rateRow[it.key] || 0);
           return `
             <td class="bu-item-cell">
-              <label>
-                <input type="checkbox" class="bu-stu-item" data-key="${it.key}" ${checked ? 'checked' : ''} />
-                <span>₹${amt}</span>
-              </label>
+              <div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;">
+                <input type="number" min="0" class="strength-input bu-stu-qty" style="width:46px;padding:3px 4px;font-size:13px;font-style:normal;" data-key="${it.key}" value="${qty}" />
+                <span class="bu-item-amt" style="font-size:11px;color:#64748b;">Rs. ${qty * rate}</span>
+              </div>
             </td>
           `;
         }).join('')}
-        <td><strong class="bu-stu-total">₹${total}</strong></td>
+        <td><strong class="bu-stu-total">Rs. ${total}</strong></td>
       </tr>
     `;
   }).join('');
 
-  document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): ₹${grandTotal}`;
+  document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): Rs. ${grandTotal}`;
 
   tbody.querySelectorAll('tr').forEach(tr => {
     const sid = tr.dataset.sid;
@@ -1284,18 +1290,21 @@ function renderBuCalcTable() {
       sel.gender = genderSel.value;
       renderBuCalcTable();
     });
-    tr.querySelectorAll('.bu-stu-item').forEach(chk => {
-      chk.addEventListener('change', () => {
+    tr.querySelectorAll('.bu-stu-qty').forEach(inp => {
+      inp.addEventListener('input', () => {
         const sel = getStudentSelection(sid);
-        sel.items[chk.dataset.key] = chk.checked;
-        tr.querySelector('.bu-stu-total').textContent = `₹${computeStudentBuTotal(stu, sel)}`;
-        // Update grand total badge
+        const qty = Math.max(0, Number(inp.value) || 0);
+        sel.items[inp.dataset.key] = qty;
+        const rateRow = state.buRates.find(r => r.grade === stu.grade && r.gender === sel.gender) || {};
+        const rate = Number(rateRow[inp.dataset.key] || 0);
+        inp.parentElement.querySelector('.bu-item-amt').textContent = `Rs. ${qty * rate}`;
+        tr.querySelector('.bu-stu-total').textContent = `Rs. ${computeStudentBuTotal(stu, sel)}`;
         let gt = 0;
         tbody.querySelectorAll('tr').forEach(r => {
           const st = state.students.find(x => x.id === r.dataset.sid);
           gt += computeStudentBuTotal(st, getStudentSelection(r.dataset.sid));
         });
-        document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): ₹${gt}`;
+        document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): Rs. ${gt}`;
       });
     });
   });
@@ -1327,7 +1336,7 @@ function exportBuCalcCsv() {
     const rateRow = state.buRates.find(r => r.grade === s.grade && r.gender === sel.gender) || {};
     return [
       s.sNo, s.emisNo, s.name, s.grade, s.section, sel.gender,
-      ...BU_ITEMS.map(i => (sel.items[i.key] !== false ? Number(rateRow[i.key] || 0) : 0)),
+      ...BU_ITEMS.map(i => getQtyValue(sel.items[i.key]) * Number(rateRow[i.key] || 0)),
       computeStudentBuTotal(s, sel)
     ];
   });
