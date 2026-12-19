@@ -10,6 +10,8 @@ let state = {
   nextSrNo: 201,
   tcs: [],
   students: [],
+  buRates: [],
+  buSelections: {},
   cycles: [],
   activeCycleId: '26-27_27-28',
   strength: null
@@ -58,11 +60,12 @@ function applyRoleUI() {
   document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
 
-  // Staff only sees Admission Enquiry; Admin sees Dashboard, Admission Enquiry, TC, School Strength, and Student List
+  // Staff only sees Admission Enquiry; Admin sees all tabs
   document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="bufee"]').style.display = admin ? 'inline-block' : 'none';
   document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
 }
 
@@ -100,7 +103,8 @@ function populateGradeSelects() {
     document.getElementById('tcFilterGrade'),
     document.getElementById('tcGrade'),
     document.getElementById('stuFilterGrade'),
-    document.getElementById('stuGrade')
+    document.getElementById('stuGrade'),
+    document.getElementById('buStuFilterGrade')
   ];
   for (const g of GRADES) {
     targets.forEach(sel => {
@@ -140,6 +144,7 @@ function switchTab(tabName) {
   if (tabName === 'tc') loadTcs();
   if (tabName === 'strength') loadStrength(state.activeCycleId);
   if (tabName === 'students') loadStudents();
+  if (tabName === 'bufee') loadBuFee();
 }
 
 // DASHBOARD
@@ -1113,6 +1118,222 @@ function exportStudentsCsv() {
   downloadCsv('student_list.csv', [header, ...rows]);
 }
 
+// B&U FEE (Rate Master B/G + Student Calculator)
+const BU_ITEMS = [
+  { key: 'shoe', label: 'Shoe' },
+  { key: 'socks', label: 'Socks' },
+  { key: 'sportsUniform', label: 'Sports Uniform' },
+  { key: 'brownUniform', label: 'Brown Uniform' },
+  { key: 'belt', label: 'Belt' },
+  { key: 'bag', label: 'Bag' },
+  { key: 'idCard', label: 'ID Card' }
+];
+
+async function loadBuFee() {
+  const data = await api('/api/bu-fee');
+  state.buRates = data.rates || [];
+  state.buSelections = data.selections || {};
+  state.students = data.students || state.students;
+  const gradeSel = document.getElementById('buStuFilterGrade');
+  if (!gradeSel.value) gradeSel.value = 'I';
+  renderBuRatesTable();
+  renderBuCalcTable();
+}
+
+function switchBuSubTab(which) {
+  const isRates = which === 'rates';
+  document.getElementById('btnBuSubRates').classList.toggle('active', isRates);
+  document.getElementById('btnBuSubCalc').classList.toggle('active', !isRates);
+  document.getElementById('buRatesPanel').style.display = isRates ? 'block' : 'none';
+  document.getElementById('buCalcPanel').style.display = isRates ? 'none' : 'block';
+  document.getElementById('buRatesActions').style.display = isRates ? 'flex' : 'none';
+  document.getElementById('buCalcActions').style.display = isRates ? 'none' : 'flex';
+  if (!isRates) renderBuCalcTable();
+}
+
+function computeRateRowTotal(r) {
+  return BU_ITEMS.reduce((sum, it) => sum + (Number(r[it.key]) || 0), 0);
+}
+
+function renderBuRatesTable() {
+  const tbody = document.getElementById('buRatesTbody');
+  tbody.innerHTML = state.buRates.map((r, idx) => {
+    const sno = Math.floor(idx / 2) + 1;
+    const total = computeRateRowTotal(r);
+    const genderBadge = r.gender === 'B'
+      ? '<span class="gender-badge-b">B</span>'
+      : '<span class="gender-badge-g">G</span>';
+    return `
+      <tr data-grade="${escapeHtml(r.grade)}" data-gender="${escapeHtml(r.gender)}">
+        <td>${r.gender === 'B' ? sno : ''}</td>
+        <td class="col-grade">${escapeHtml(r.grade)}</td>
+        <td>${genderBadge}</td>
+        ${BU_ITEMS.map(it => `
+          <td><input type="number" min="0" class="strength-input bu-input bu-rate-inp" data-key="${it.key}" value="${Number(r[it.key] || 0)}" /></td>
+        `).join('')}
+        <td class="col-overall bu-row-total">₹${total}</td>
+      </tr>
+    `;
+  }).join('');
+
+  tbody.querySelectorAll('.bu-rate-inp').forEach(inp => {
+    inp.disabled = !isAdmin();
+    inp.addEventListener('input', () => {
+      const tr = inp.closest('tr');
+      const grade = tr.dataset.grade;
+      const gender = tr.dataset.gender;
+      const rateObj = state.buRates.find(x => x.grade === grade && x.gender === gender);
+      if (rateObj) {
+        rateObj[inp.dataset.key] = Math.max(0, Number(inp.value) || 0);
+        tr.querySelector('.bu-row-total').textContent = `₹${computeRateRowTotal(rateObj)}`;
+      }
+    });
+  });
+}
+
+async function saveBuRates() {
+  const res = await api('/api/bu-fee/rates', {
+    method: 'PUT',
+    body: JSON.stringify({ rates: state.buRates })
+  });
+  state.buRates = res.rates;
+  renderBuRatesTable();
+  renderBuCalcTable();
+  showToast('B&U Fee rates saved');
+}
+
+function getStudentSelection(studentId) {
+  if (!state.buSelections[studentId]) {
+    const allTrue = {};
+    BU_ITEMS.forEach(it => { allTrue[it.key] = true; });
+    state.buSelections[studentId] = { gender: 'B', items: allTrue };
+  }
+  return state.buSelections[studentId];
+}
+
+function computeStudentBuTotal(student, sel) {
+  const rateRow = state.buRates.find(r => r.grade === student.grade && r.gender === sel.gender);
+  if (!rateRow) return 0;
+  return BU_ITEMS.reduce((sum, it) => {
+    const checked = sel.items[it.key] !== false;
+    return sum + (checked ? (Number(rateRow[it.key]) || 0) : 0);
+  }, 0);
+}
+
+function renderBuCalcTable() {
+  const q = document.getElementById('buStuSearch').value.trim().toLowerCase();
+  const grade = document.getElementById('buStuFilterGrade').value;
+  const section = document.getElementById('buStuFilterSection').value;
+
+  const list = state.students.filter(s => {
+    if (grade && s.grade !== grade) return false;
+    if (section && s.section !== section) return false;
+    if (q && !`${s.name} ${s.emisNo}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const tbody = document.getElementById('buCalcTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;padding:24px;color:#64748b;">No students found for the selected class/filter.</td></tr>`;
+    document.getElementById('buGrandTotalBadge').textContent = 'Total: ₹0';
+    return;
+  }
+
+  let grandTotal = 0;
+  tbody.innerHTML = list.map(s => {
+    const sel = getStudentSelection(s.id);
+    const rateRow = state.buRates.find(r => r.grade === s.grade && r.gender === sel.gender) || {};
+    const total = computeStudentBuTotal(s, sel);
+    grandTotal += total;
+    return `
+      <tr data-sid="${escapeHtml(s.id)}">
+        <td>${escapeHtml(s.sNo)}</td>
+        <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:#64748b">${escapeHtml(s.emisNo || 'No EMIS')}</div></td>
+        <td>${escapeHtml(s.grade)} ${escapeHtml(s.section)}</td>
+        <td>
+          <select class="input select-sm bu-stu-gender" style="min-width:64px;padding:4px 6px;">
+            <option value="B" ${sel.gender === 'B' ? 'selected' : ''}>B</option>
+            <option value="G" ${sel.gender === 'G' ? 'selected' : ''}>G</option>
+          </select>
+        </td>
+        ${BU_ITEMS.map(it => {
+          const checked = sel.items[it.key] !== false;
+          const amt = Number(rateRow[it.key] || 0);
+          return `
+            <td class="bu-item-cell">
+              <label>
+                <input type="checkbox" class="bu-stu-item" data-key="${it.key}" ${checked ? 'checked' : ''} />
+                <span>₹${amt}</span>
+              </label>
+            </td>
+          `;
+        }).join('')}
+        <td><strong class="bu-stu-total">₹${total}</strong></td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): ₹${grandTotal}`;
+
+  tbody.querySelectorAll('tr').forEach(tr => {
+    const sid = tr.dataset.sid;
+    const stu = state.students.find(x => x.id === sid);
+    const genderSel = tr.querySelector('.bu-stu-gender');
+    genderSel.addEventListener('change', () => {
+      const sel = getStudentSelection(sid);
+      sel.gender = genderSel.value;
+      renderBuCalcTable();
+    });
+    tr.querySelectorAll('.bu-stu-item').forEach(chk => {
+      chk.addEventListener('change', () => {
+        const sel = getStudentSelection(sid);
+        sel.items[chk.dataset.key] = chk.checked;
+        tr.querySelector('.bu-stu-total').textContent = `₹${computeStudentBuTotal(stu, sel)}`;
+        // Update grand total badge
+        let gt = 0;
+        tbody.querySelectorAll('tr').forEach(r => {
+          const st = state.students.find(x => x.id === r.dataset.sid);
+          gt += computeStudentBuTotal(st, getStudentSelection(r.dataset.sid));
+        });
+        document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): ₹${gt}`;
+      });
+    });
+  });
+}
+
+async function saveBuStudents() {
+  await api('/api/bu-fee/students', {
+    method: 'PUT',
+    body: JSON.stringify({ selections: state.buSelections })
+  });
+  showToast('Student B&U fee selections saved');
+}
+
+function exportBuRatesCsv() {
+  const header = ['Grade', 'Gender', ...BU_ITEMS.map(i => i.label), 'Total'];
+  const rows = state.buRates.map(r => [
+    r.grade, r.gender, ...BU_ITEMS.map(i => Number(r[i.key] || 0)), computeRateRowTotal(r)
+  ]);
+  downloadCsv('bu_fee_rates.csv', [header, ...rows]);
+}
+
+function exportBuCalcCsv() {
+  const grade = document.getElementById('buStuFilterGrade').value;
+  const section = document.getElementById('buStuFilterSection').value;
+  const list = state.students.filter(s => (!grade || s.grade === grade) && (!section || s.section === section));
+  const header = ['S.No', 'EMIS No', 'Student Name', 'Class', 'Section', 'Gender', ...BU_ITEMS.map(i => i.label), 'Total'];
+  const rows = list.map(s => {
+    const sel = getStudentSelection(s.id);
+    const rateRow = state.buRates.find(r => r.grade === s.grade && r.gender === sel.gender) || {};
+    return [
+      s.sNo, s.emisNo, s.name, s.grade, s.section, sel.gender,
+      ...BU_ITEMS.map(i => (sel.items[i.key] !== false ? Number(rateRow[i.key] || 0) : 0)),
+      computeStudentBuTotal(s, sel)
+    ];
+  });
+  downloadCsv('student_bu_fees.csv', [header, ...rows]);
+}
+
 // USER MANAGEMENT (Admin)
 async function openUsersModal() {
   document.getElementById('usersModal').classList.add('open');
@@ -1288,6 +1509,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   ['stuSearch', 'stuFilterGrade', 'stuFilterSection'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderStudentsTable);
     document.getElementById(id).addEventListener('change', renderStudentsTable);
+  });
+
+  // B&U Fee listeners
+  document.getElementById('btnBuSubRates').addEventListener('click', () => switchBuSubTab('rates'));
+  document.getElementById('btnBuSubCalc').addEventListener('click', () => switchBuSubTab('calc'));
+  document.getElementById('btnSaveBuRates').addEventListener('click', saveBuRates);
+  document.getElementById('btnSaveBuStudents').addEventListener('click', saveBuStudents);
+  document.getElementById('btnExportBuRates').addEventListener('click', exportBuRatesCsv);
+  document.getElementById('btnExportBuCalc').addEventListener('click', exportBuCalcCsv);
+  ['buStuSearch', 'buStuFilterGrade', 'buStuFilterSection'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderBuCalcTable);
+    document.getElementById(id).addEventListener('change', renderBuCalcTable);
   });
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');

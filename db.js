@@ -71,6 +71,26 @@ const GRADES = [
   'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'
 ];
 
+function getDefaultBuRates() {
+  const rows = [];
+  for (const grade of GRADES) {
+    for (const gender of ['B', 'G']) {
+      rows.push({
+        grade,
+        gender,
+        shoe: 0,
+        socks: 0,
+        sportsUniform: 0,
+        brownUniform: 0,
+        belt: 0,
+        bag: 0,
+        idCard: 0
+      });
+    }
+  }
+  return rows;
+}
+
 const DEFAULT_SEED = {
   settings: {
     schoolName: 'Maharishi Vidya Mandir',
@@ -257,6 +277,14 @@ function migrateDataStructure(data) {
     }
     data.settings = data.settings || {};
     data.settings.cycleBaseVersion = 3;
+    changed = true;
+  }
+  if (!Array.isArray(data.buRates) || data.buRates.length === 0) {
+    data.buRates = getDefaultBuRates();
+    changed = true;
+  }
+  if (!data.buStudentSelections || typeof data.buStudentSelections !== 'object') {
+    data.buStudentSelections = {};
     changed = true;
   }
   return changed;

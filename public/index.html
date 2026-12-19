@@ -66,6 +66,7 @@
         <button class="nav-tab" data-tab="tc" role="tab">TC</button>
         <button class="nav-tab" data-tab="strength" role="tab">School Strength</button>
         <button class="nav-tab" data-tab="students" role="tab">Student List</button>
+        <button class="nav-tab" data-tab="bufee" role="tab">B&amp;U Fee</button>
       </nav>
 
       <div class="topbar-actions">
@@ -325,6 +326,88 @@
               </thead>
               <tbody id="studentsTbody"></tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- B&U FEE TAB -->
+      <section id="tab-bufee" class="tab-panel">
+        <div class="card">
+          <div class="cycle-bar no-print">
+            <div class="cycle-tabs">
+              <button type="button" class="cycle-tab active" id="btnBuSubRates">1. Fee Rate Card (B &amp; G)</button>
+              <button type="button" class="cycle-tab" id="btnBuSubCalc">2. Student Fee Calculator</button>
+            </div>
+            <div class="toolbar-right" id="buRatesActions">
+              <button class="btn btn-outline" id="btnExportBuRates">Export Rates CSV</button>
+              <button class="btn btn-primary" id="btnSaveBuRates">Save Rates</button>
+            </div>
+            <div class="toolbar-right" id="buCalcActions" style="display:none;">
+              <button class="btn btn-outline" id="btnExportBuCalc">Export Student Fees CSV</button>
+              <button class="btn btn-primary" id="btnSaveBuStudents">Save Student Fees</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel 1: Rate Card -->
+          <div id="buRatesPanel">
+            <div class="table-wrap">
+              <table class="strength-table bu-table" id="buRatesTable">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Grade</th>
+                    <th>Gender</th>
+                    <th>Shoe</th>
+                    <th>Socks</th>
+                    <th>Sports Uniform</th>
+                    <th>Brown Uniform</th>
+                    <th>Belt</th>
+                    <th>Bag</th>
+                    <th>ID Card</th>
+                    <th>Total (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="buRatesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 2: Student Fee Calculator -->
+          <div id="buCalcPanel" style="display:none;">
+            <div class="toolbar no-print">
+              <div class="toolbar-left">
+                <input type="search" id="buStuSearch" class="input search-input" placeholder="Search student name or EMIS No..." />
+                <select id="buStuFilterGrade" class="input select-sm"></select>
+                <select id="buStuFilterSection" class="input select-sm">
+                  <option value="">All Sections</option>
+                  <option value="A1">A1</option>
+                  <option value="A2">A2</option>
+                </select>
+                <span class="badge badge-muted" id="buGrandTotalBadge">Total: ₹0</span>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table bu-calc-table" id="buCalcTable">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Student Name</th>
+                    <th>Class</th>
+                    <th>Gender (B/G)</th>
+                    <th>Shoe</th>
+                    <th>Socks</th>
+                    <th>Sports</th>
+                    <th>Brown</th>
+                    <th>Belt</th>
+                    <th>Bag</th>
+                    <th>ID Card</th>
+                    <th>Total (₹)</th>
+                  </tr>
+                </thead>
+                <tbody id="buCalcTbody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>

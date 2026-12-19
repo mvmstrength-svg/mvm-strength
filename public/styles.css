@@ -1515,3 +1515,54 @@ body {
   font-size: 11px;
   color: var(--muted);
 }
+
+/* B&U Fee Module */
+.bu-table th {
+  font-size: 12px;
+  padding: 8px 6px;
+}
+
+.bu-input {
+  width: 68px;
+  padding: 4px 5px;
+  font-size: 13px;
+}
+
+.gender-badge-b {
+  background: #dbeafe;
+  color: #1e40af;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.gender-badge-g {
+  background: #fce7f3;
+  color: #9d174d;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.bu-calc-table th,
+.bu-calc-table td {
+  padding: 8px 8px;
+  font-size: 13px;
+}
+
+.bu-item-cell {
+  text-align: center !important;
+  white-space: nowrap;
+}
+
+.bu-item-cell label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+}

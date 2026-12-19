@@ -578,6 +578,69 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true });
     }
 
+    // B&U Fee (Books & Uniform Rates + Student Fee Calculator)
+    if (pathname === '/api/bu-fee' && req.method === 'GET') {
+      const data = readData();
+      return sendJson(res, 200, {
+        rates: data.buRates || [],
+        selections: data.buStudentSelections || {},
+        students: data.students || []
+      });
+    }
+
+    if (pathname === '/api/bu-fee/rates' && req.method === 'PUT') {
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required to update B&U rates' });
+      }
+      const body = await parseBody(req);
+      const data = readData();
+      if (Array.isArray(body.rates)) {
+        for (const inc of body.rates) {
+          const target = (data.buRates || []).find(r => r.grade === inc.grade && r.gender === inc.gender);
+          if (target) {
+            target.shoe = Math.max(0, Number(inc.shoe) || 0);
+            target.socks = Math.max(0, Number(inc.socks) || 0);
+            target.sportsUniform = Math.max(0, Number(inc.sportsUniform) || 0);
+            target.brownUniform = Math.max(0, Number(inc.brownUniform) || 0);
+            target.belt = Math.max(0, Number(inc.belt) || 0);
+            target.bag = Math.max(0, Number(inc.bag) || 0);
+            target.idCard = Math.max(0, Number(inc.idCard) || 0);
+          }
+        }
+      }
+      await writeData(data);
+      return sendJson(res, 200, { rates: data.buRates });
+    }
+
+    if (pathname.startsWith('/api/bu-fee/student/') && req.method === 'PUT') {
+      const studentId = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const data = readData();
+      data.buStudentSelections = data.buStudentSelections || {};
+      data.buStudentSelections[studentId] = {
+        gender: body.gender === 'G' ? 'G' : 'B',
+        items: body.items || {}
+      };
+      await writeData(data);
+      return sendJson(res, 200, { ok: true, selection: data.buStudentSelections[studentId] });
+    }
+
+    if (pathname === '/api/bu-fee/students' && req.method === 'PUT') {
+      const body = await parseBody(req);
+      const data = readData();
+      data.buStudentSelections = data.buStudentSelections || {};
+      if (body.selections && typeof body.selections === 'object') {
+        for (const [sid, sel] of Object.entries(body.selections)) {
+          data.buStudentSelections[sid] = {
+            gender: sel.gender === 'G' ? 'G' : 'B',
+            items: sel.items || {}
+          };
+        }
+      }
+      await writeData(data);
+      return sendJson(res, 200, { ok: true, selections: data.buStudentSelections });
+    }
+
     // User Management (Admin only)
     if (pathname === '/api/users' && req.method === 'GET') {
       if (currentUser.role !== 'admin') {
