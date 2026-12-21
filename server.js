@@ -371,12 +371,33 @@ const server = http.createServer(async (req, res) => {
       }
       const hostelContinuousLeave = detectContinuousLeave(hostelAbsentDates, true);
 
+      const students = data.students || [];
+      let boysCount = 0;
+      let girlsCount = 0;
+      let dayScholarCount = 0;
+      let hostelCount = 0;
+      students.forEach(s => {
+        const g = String(s.gender || '').trim().toUpperCase();
+        if (g === 'G' || g === 'F' || g === 'FEMALE' || g === 'GIRL') girlsCount += 1;
+        else boysCount += 1;
+        const m = String(s.stayType || s.mode || '').trim().toLowerCase();
+        if (m.includes('hostel')) hostelCount += 1;
+        else dayScholarCount += 1;
+      });
+
       return sendJson(res, 200, {
         settings: data.settings,
         strength,
         threeYearSummary,
         cycles: data.strengthCycles.map(c => ({ id: c.id, label: c.label, fromYear: c.fromYear, toYear: c.toYear })),
         tcStats,
+        studentDemographics: {
+          total: students.length,
+          boys: boysCount,
+          girls: girlsCount,
+          dayScholar: dayScholarCount,
+          hostel: hostelCount
+        },
         attendanceSummary: {
           date: attDate,
           morningTotalAbsent,
@@ -773,8 +794,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/bu-fee/items' && req.method === 'POST') {
-      if (currentUser.role !== 'admin' && currentUser.role !== 'bufee') {
-        return sendJson(res, 403, { error: 'Admin or B&U Fee access required' });
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required' });
       }
       const body = await parseBody(req);
       const label = String(body.label || '').trim();
@@ -799,8 +820,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/bu-fee/rates' && req.method === 'PUT') {
-      if (currentUser.role !== 'admin' && currentUser.role !== 'bufee') {
-        return sendJson(res, 403, { error: 'Admin or B&U Fee access required to update B&U rates' });
+      if (currentUser.role !== 'admin') {
+        return sendJson(res, 403, { error: 'Admin access required to update B&U rates' });
       }
       const body = await parseBody(req);
       const data = readData();

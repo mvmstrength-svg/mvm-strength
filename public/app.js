@@ -131,6 +131,13 @@ function applyRoleUI() {
   // Attendance sub-tabs
   document.querySelector('.sub-nav-tab[data-tab="mirrornote"]').style.display = (admin || role === 'mirror') ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="hostel"]').style.display = (admin || role === 'hostel') ? 'inline-block' : 'none';
+
+  // B&U Fee: only admin sees Fee Rate Card; bufee staff only sees Student Fee Calculator
+  const btnBuRates = document.getElementById('btnBuSubRates');
+  if (btnBuRates) btnBuRates.style.display = admin ? 'inline-block' : 'none';
+  if (!admin && role === 'bufee') {
+    switchBuSubTab('calc');
+  }
 }
 
 function showAppShell(user) {
@@ -254,7 +261,7 @@ async function loadDashboard() {
   const data = await api(`/api/dashboard${attQuery}`);
   state.dashboard = data;
 
-  const { strength, enquiryStats, tcStats, attendanceSummary } = data;
+  const { strength, enquiryStats, tcStats, attendanceSummary, studentDemographics } = data;
   const fromYr = strength.fromYear || '26-27';
   const toYr = strength.toYear || '27-28';
   document.getElementById('dashLastUpdated').textContent = `Updated: ${strength.lastUpdated}`;
@@ -264,26 +271,36 @@ async function loadDashboard() {
 
   const kpis = [
     {
+      accent: 'kpi-accent-navy',
+      tag: 'BASELINE',
       label: `${fromYr} Strength`,
       value: strength.totals.prev25_26,
-      sub: ''
+      sub: 'Previous Academic Year'
     },
     {
+      accent: 'kpi-accent-blue',
+      tag: 'PROJECTED',
       label: `${toYr} Strength`,
       value: strength.totals.overall26_27,
       sub: `${fromYr} (${strength.totals.prev25_26}) − TC (${totalOutgoing}) + Admn (${strength.totals.newAdmn26_27})`
     },
     {
+      accent: 'kpi-accent-amber',
+      tag: 'PIPELINE',
       label: 'Total Enquiries',
       value: enquiryStats.total,
       sub: `Walk-in: ${enquiryStats.byType['Walk-in'] || 0} • Phone: ${enquiryStats.byType['Telephonic'] || 0}`
     },
     {
+      accent: 'kpi-accent-green',
+      tag: 'CONVERTED',
       label: `Admitted (${toYr})`,
       value: enquiryStats.byStatus.Admitted || 0,
       sub: `Pending Follow-ups: ${(enquiryStats.byStatus.New || 0) + (enquiryStats.byStatus['Follow-up'] || 0)}`
     },
     {
+      accent: 'kpi-accent-rose',
+      tag: 'OUTGOING',
       label: 'TC',
       value: (tcStats ? tcStats.total : 0) + (strength.tcSummary ? strength.tcSummary.xiiTc : 0),
       sub: `Doubt: ${tcStats ? tcStats.doubt : 0} • Confirm: ${tcStats ? tcStats.confirm : 0} • XII - ${strength.tcSummary ? strength.tcSummary.xiiTc : 0}`
@@ -291,12 +308,109 @@ async function loadDashboard() {
   ];
 
   document.getElementById('dashboardKpis').innerHTML = kpis.map(k => `
-    <div class="kpi-card">
-      <div class="kpi-label">${k.label}</div>
+    <div class="kpi-card ${k.accent}">
+      <div class="kpi-top-row">
+        <div class="kpi-label">${k.label}</div>
+        <span class="kpi-tag">${k.tag}</span>
+      </div>
       <div class="kpi-value">${k.value}</div>
       ${k.sub ? `<div class="kpi-sub">${k.sub}</div>` : ''}
     </div>
   `).join('');
+
+  // Render Executive Business Analytics SVG Donut Cards
+  const bizEl = document.getElementById('dashBusinessCharts');
+  if (bizEl) {
+    const baseStr = Math.max(1, Number(strength.totals.prev25_26 || 0));
+    const projStr = Number(strength.totals.overall26_27 || 0);
+    const retentionPct = Math.min(100, Math.max(0, Math.round(((baseStr - totalOutgoing) / baseStr) * 100)));
+
+    const enqTotal = Number(enquiryStats.total || 0);
+    const enqAdmitted = Number(enquiryStats.byStatus.Admitted || 0);
+    const convPct = enqTotal > 0 ? Math.min(100, Math.round((enqAdmitted / enqTotal) * 100)) : 0;
+
+    const demo = studentDemographics || { total: 0, boys: 0, girls: 0, dayScholar: 0, hostel: 0 };
+    const demoTotal = Math.max(1, Number(demo.total || 0));
+    const boysPct = demo.total > 0 ? Math.round((demo.boys / demoTotal) * 100) : 0;
+    const dayPct = demo.total > 0 ? Math.round((demo.dayScholar / demoTotal) * 100) : 0;
+
+    const svgDonut = (pct, color, trackColor = '#e2e8f0', centerLabel = `${pct}%`) => {
+      const r = 34;
+      const c = 2 * Math.PI * r;
+      const dash = (pct / 100) * c;
+      return `
+        <svg class="biz-donut" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
+          <circle cx="44" cy="44" r="${r}" fill="none" stroke="${trackColor}" stroke-width="10" />
+          <circle cx="44" cy="44" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+            stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}"
+            transform="rotate(-90 44 44)" />
+          <text x="44" y="48" text-anchor="middle" class="biz-donut-txt">${centerLabel}</text>
+        </svg>
+      `;
+    };
+
+    bizEl.innerHTML = `
+      <div class="biz-card">
+        <div class="biz-card-head">
+          <span class="biz-title">Strength Retention (${toYr})</span>
+          <span class="biz-pill biz-pill-blue">${projStr} Projected</span>
+        </div>
+        <div class="biz-card-body">
+          ${svgDonut(retentionPct, '#1d4ed8', '#dbeafe')}
+          <div class="biz-stats">
+            <div class="biz-stat-row"><span>${fromYr} Base</span><strong>${strength.totals.prev25_26 || 0}</strong></div>
+            <div class="biz-stat-row"><span>Outgoing (TC + XII)</span><strong class="txt-rose">-${totalOutgoing}</strong></div>
+            <div class="biz-stat-row"><span>New Admitted</span><strong class="txt-green">+${strength.totals.newAdmn26_27 || 0}</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="biz-card">
+        <div class="biz-card-head">
+          <span class="biz-title">Admission Conversion</span>
+          <span class="biz-pill biz-pill-green">${enqAdmitted} / ${enqTotal}</span>
+        </div>
+        <div class="biz-card-body">
+          ${svgDonut(convPct, '#15803d', '#dcfce7')}
+          <div class="biz-stats">
+            <div class="biz-stat-row"><span>Walk-in</span><strong>${enquiryStats.byType['Walk-in'] || 0}</strong></div>
+            <div class="biz-stat-row"><span>Telephonic</span><strong>${enquiryStats.byType['Telephonic'] || 0}</strong></div>
+            <div class="biz-stat-row"><span>Pending Follow-up</span><strong class="txt-amber">${(enquiryStats.byStatus.New || 0) + (enquiryStats.byStatus['Follow-up'] || 0)}</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="biz-card">
+        <div class="biz-card-head">
+          <span class="biz-title">Boys vs Girls (${demo.total})</span>
+          <span class="biz-pill biz-pill-indigo">${boysPct}% Boys</span>
+        </div>
+        <div class="biz-card-body">
+          ${svgDonut(boysPct, '#2563eb', '#f472b6')}
+          <div class="biz-stats">
+            <div class="biz-stat-row"><span><i class="biz-dot" style="background:#2563eb"></i>Boys</span><strong>${demo.boys}</strong></div>
+            <div class="biz-stat-row"><span><i class="biz-dot" style="background:#f472b6"></i>Girls</span><strong>${demo.girls}</strong></div>
+            <div class="biz-stat-row"><span>Ratio (B:G)</span><strong>${demo.girls ? (demo.boys / demo.girls).toFixed(2) : demo.boys}:1</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="biz-card">
+        <div class="biz-card-head">
+          <span class="biz-title">Day Scholar vs Hostel</span>
+          <span class="biz-pill biz-pill-amber">${demo.hostel} Hostel</span>
+        </div>
+        <div class="biz-card-body">
+          ${svgDonut(dayPct, '#0d9488', '#f59e0b')}
+          <div class="biz-stats">
+            <div class="biz-stat-row"><span><i class="biz-dot" style="background:#0d9488"></i>Day Scholar</span><strong>${demo.dayScholar}</strong></div>
+            <div class="biz-stat-row"><span><i class="biz-dot" style="background:#f59e0b"></i>Hostel</span><strong>${demo.hostel}</strong></div>
+            <div class="biz-stat-row"><span>Hostel Share</span><strong>${demo.total > 0 ? Math.round((demo.hostel / demoTotal) * 100) : 0}%</strong></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
 
   // Render Attendance Split (Morning vs Afternoon)
   if (attendanceSummary) {
@@ -1309,6 +1423,9 @@ async function loadBuFee() {
   if (!gradeSel.value) gradeSel.value = 'I';
   renderBuRatesTable();
   renderBuCalcTable();
+  if (!isAdmin()) {
+    switchBuSubTab('calc');
+  }
 }
 
 async function addNewBuItem() {
@@ -1330,14 +1447,14 @@ async function addNewBuItem() {
 }
 
 function switchBuSubTab(which) {
-  const isRates = which === 'rates';
+  const isRates = isAdmin() && which === 'rates';
   document.getElementById('btnBuSubRates').classList.toggle('active', isRates);
   document.getElementById('btnBuSubCalc').classList.toggle('active', !isRates);
   document.getElementById('buRatesPanel').style.display = isRates ? 'block' : 'none';
   document.getElementById('buCalcPanel').style.display = isRates ? 'none' : 'block';
   document.getElementById('buRatesActions').style.display = isRates ? 'flex' : 'none';
   document.getElementById('buCalcActions').style.display = isRates ? 'none' : 'flex';
-  if (!isRates) renderBuCalcTable();
+  if (!isRates && state.students && state.students.length) renderBuCalcTable();
 }
 
 function computeRateRowTotal(r) {
@@ -1374,7 +1491,7 @@ function renderBuRatesTable() {
     `;
   }).join('');
 
-  const canEditRates = isAdmin() || (state.user && state.user.role === 'bufee');
+  const canEditRates = isAdmin();
   tbody.querySelectorAll('.bu-rate-inp').forEach(inp => {
     inp.disabled = !canEditRates;
     inp.addEventListener('input', () => {
@@ -1464,10 +1581,10 @@ function renderBuCalcTable() {
     grandTotal += total;
     return `
       <tr data-sid="${escapeHtml(s.id)}">
-        <td>${escapeHtml(s.sNo)}</td>
-        <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:#64748b">${escapeHtml(s.emisNo || 'No EMIS')}</div></td>
-        <td>${escapeHtml(s.grade)} ${escapeHtml(s.section)}</td>
-        <td>
+        <td data-label="S.No">${escapeHtml(s.sNo)}</td>
+        <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:#64748b">${escapeHtml(s.emisNo || 'No EMIS')}</div></td>
+        <td data-label="Class">${escapeHtml(s.grade)} ${escapeHtml(s.section)}</td>
+        <td data-label="Gender (B/G)">
           <select class="input select-sm bu-stu-gender" style="min-width:64px;padding:4px 6px;">
             <option value="B" ${sel.gender === 'B' ? 'selected' : ''}>B</option>
             <option value="G" ${sel.gender === 'G' ? 'selected' : ''}>G</option>
@@ -1477,15 +1594,16 @@ function renderBuCalcTable() {
           const qty = getQtyValue(sel.items[it.key]);
           const rate = Number(rateRow[it.key] || 0);
           return `
-            <td class="bu-item-cell">
-              <div style="display:inline-flex;flex-direction:column;align-items:center;gap:2px;">
-                <input type="number" min="0" class="strength-input bu-stu-qty" style="width:46px;padding:3px 4px;font-size:13px;font-style:normal;" data-key="${it.key}" value="${qty}" />
+            <td class="bu-item-cell" data-label="${escapeHtml(it.label)}">
+              <div class="bu-item-box">
+                <span class="bu-mobile-item-title">${escapeHtml(it.label)}</span>
+                <input type="number" min="0" class="strength-input bu-stu-qty" style="width:48px;padding:4px;font-size:13px;font-style:normal;" data-key="${it.key}" value="${qty}" />
                 <span class="bu-item-amt" style="font-size:11px;color:#64748b;">Rs. ${qty * rate}</span>
               </div>
             </td>
           `;
         }).join('')}
-        <td><strong class="bu-stu-total">Rs. ${total}</strong></td>
+        <td data-label="Total"><strong class="bu-stu-total">Rs. ${total}</strong></td>
       </tr>
     `;
   }).join('');
