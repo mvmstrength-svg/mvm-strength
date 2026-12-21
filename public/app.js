@@ -2039,7 +2039,7 @@ async function loadMess() {
   const data = await api('/api/mess');
   state.mess = data;
   const dateEl = document.getElementById('messPurDate');
-  if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+  if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
   renderMessKpis();
   renderMessDropdowns();
   renderMessPurchasesTable();
@@ -2138,6 +2138,7 @@ async function saveMessPurchaseForm(ev) {
   if (!payload.itemId) return alert('Please select or add an Item first.');
   const res = await api('/api/mess/purchases', { method: 'POST', body: JSON.stringify(payload) });
   state.mess = res;
+  document.getElementById('messPurDate').value = new Date().toISOString().slice(0, 10);
   document.getElementById('messPurQty').value = '';
   document.getElementById('messPurBillNo').value = '';
   updateMessPurPreview();

@@ -868,7 +868,7 @@ body {
   text-align: left;
 }
 
-/* Login Screen & Auth UI (Ultra-Crisp HD Carbon-Slate & Sky Cobalt Theme) */
+/* Login Screen & Auth UI (HD Campus Photo + Carbon-Slate & Sky Cobalt) */
 .login-screen {
   min-height: 100vh;
   display: flex;
@@ -879,10 +879,11 @@ body {
   overflow: hidden;
   background-color: #0b1120;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
-    linear-gradient(145deg, #090e1a 0%, #0f172a 55%, #172554 100%);
-  background-size: 36px 36px, 36px 36px, 100% 100%;
+    linear-gradient(135deg, rgba(15, 23, 42, 0.52) 0%, rgba(15, 23, 42, 0.40) 100%),
+    url('/images/mvm-campus-aerial.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .login-shell {
@@ -893,34 +894,30 @@ body {
   background: #ffffff;
   border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 24px 64px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 72px rgba(2, 6, 23, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.25);
 }
 
 .login-hero {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(160deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
-  background-size: 28px 28px, 28px 28px, 100% 100%;
+  background-color: #0f172a;
+  background-image:
+    linear-gradient(180deg, rgba(15, 23, 42, 0.35) 0%, rgba(15, 23, 42, 0.68) 55%, rgba(15, 23, 42, 0.92) 100%),
+    url('/images/mvm-campus-front.jpg');
+  background-size: cover;
+  background-position: center;
   color: #fff;
-  padding: 48px 36px;
+  padding: 44px 34px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   text-align: center;
   position: relative;
   overflow: hidden;
+  min-height: 460px;
 }
 
 .login-hero-glow {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 0 0 48px rgba(255, 255, 255, 0.03);
-  pointer-events: none;
+  display: none;
 }
 
 .login-hero-center {
@@ -1076,7 +1073,8 @@ body {
   }
 
   .login-hero {
-    padding: 24px 18px;
+    padding: 28px 18px;
+    min-height: 240px;
   }
 
   .login-logo-emblem svg {
