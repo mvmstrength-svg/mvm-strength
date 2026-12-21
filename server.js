@@ -1020,6 +1020,236 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, record });
     }
 
+    // MESS MANAGEMENT (Suppliers, Items, Purchases, Payments & Receipts)
+    const ensureMess = (data) => {
+      if (!data.mess || typeof data.mess !== 'object') {
+        data.mess = { suppliers: [], items: [], purchases: [], payments: [] };
+      }
+      data.mess.suppliers = Array.isArray(data.mess.suppliers) ? data.mess.suppliers : [];
+      data.mess.items = Array.isArray(data.mess.items) ? data.mess.items : [];
+      data.mess.purchases = Array.isArray(data.mess.purchases) ? data.mess.purchases : [];
+      data.mess.payments = Array.isArray(data.mess.payments) ? data.mess.payments : [];
+      return data.mess;
+    };
+
+    const buildMessSummary = (mess) => {
+      const purchasedBySup = {};
+      const paidBySup = {};
+      let grandPurchased = 0;
+      let grandPaid = 0;
+      mess.purchases.forEach(p => {
+        const amt = Number(p.total || 0);
+        purchasedBySup[p.supplierId] = (purchasedBySup[p.supplierId] || 0) + amt;
+        grandPurchased += amt;
+      });
+      mess.payments.forEach(p => {
+        const amt = Number(p.amount || 0);
+        paidBySup[p.supplierId] = (paidBySup[p.supplierId] || 0) + amt;
+        grandPaid += amt;
+      });
+      const suppliers = mess.suppliers.map(s => {
+        const totalPurchased = Math.round((purchasedBySup[s.id] || 0) * 100) / 100;
+        const totalPaid = Math.round((paidBySup[s.id] || 0) * 100) / 100;
+        const balanceDue = Math.round((totalPurchased - totalPaid) * 100) / 100;
+        return { ...s, totalPurchased, totalPaid, balanceDue };
+      });
+      return {
+        suppliers,
+        items: mess.items,
+        purchases: [...mess.purchases].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || ''))),
+        payments: [...mess.payments].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || ''))),
+        totals: {
+          grandPurchased: Math.round(grandPurchased * 100) / 100,
+          grandPaid: Math.round(grandPaid * 100) / 100,
+          grandBalance: Math.round((grandPurchased - grandPaid) * 100) / 100
+        }
+      };
+    };
+
+    if (pathname === '/api/mess' && req.method === 'GET') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const data = readData();
+      const mess = ensureMess(data);
+      return sendJson(res, 200, buildMessSummary(mess));
+    }
+
+    if (pathname === '/api/mess/suppliers' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const name = String(body.name || '').trim();
+      if (!name) return sendJson(res, 400, { error: 'Supplier name is required' });
+      const data = readData();
+      const mess = ensureMess(data);
+      const supplier = {
+        id: `sup-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        phone: String(body.phone || '').trim(),
+        notes: String(body.notes || '').trim(),
+        createdAt: new Date().toISOString()
+      };
+      mess.suppliers.push(supplier);
+      await persistAndBroadcast(data);
+      return sendJson(res, 201, { supplier, ...buildMessSummary(mess) });
+    }
+
+    if (pathname.startsWith('/api/mess/suppliers/') && req.method === 'PUT') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const data = readData();
+      const mess = ensureMess(data);
+      const sup = mess.suppliers.find(s => s.id === id);
+      if (!sup) return sendJson(res, 404, { error: 'Supplier not found' });
+      if (body.name !== undefined) sup.name = String(body.name).trim() || sup.name;
+      if (body.phone !== undefined) sup.phone = String(body.phone).trim();
+      if (body.notes !== undefined) sup.notes = String(body.notes).trim();
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { supplier: sup, ...buildMessSummary(mess) });
+    }
+
+    if (pathname.startsWith('/api/mess/suppliers/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      const mess = ensureMess(data);
+      mess.suppliers = mess.suppliers.filter(s => s.id !== id);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, buildMessSummary(mess));
+    }
+
+    if (pathname === '/api/mess/items' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const name = String(body.name || '').trim();
+      if (!name) return sendJson(res, 400, { error: 'Item name is required' });
+      const data = readData();
+      const mess = ensureMess(data);
+      const item = {
+        id: `itm-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        unit: String(body.unit || 'kg').trim() || 'kg',
+        defaultRate: Math.max(0, Number(body.defaultRate) || 0),
+        createdAt: new Date().toISOString()
+      };
+      mess.items.push(item);
+      await persistAndBroadcast(data);
+      return sendJson(res, 201, { item, ...buildMessSummary(mess) });
+    }
+
+    if (pathname.startsWith('/api/mess/items/') && req.method === 'PUT') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const data = readData();
+      const mess = ensureMess(data);
+      const item = mess.items.find(i => i.id === id);
+      if (!item) return sendJson(res, 404, { error: 'Item not found' });
+      if (body.name !== undefined) item.name = String(body.name).trim() || item.name;
+      if (body.unit !== undefined) item.unit = String(body.unit).trim() || item.unit;
+      if (body.defaultRate !== undefined) item.defaultRate = Math.max(0, Number(body.defaultRate) || 0);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { item, ...buildMessSummary(mess) });
+    }
+
+    if (pathname.startsWith('/api/mess/items/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      const mess = ensureMess(data);
+      mess.items = mess.items.filter(i => i.id !== id);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, buildMessSummary(mess));
+    }
+
+    if (pathname === '/api/mess/purchases' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const supplierId = String(body.supplierId || '').trim();
+      const itemId = String(body.itemId || '').trim();
+      const rate = Math.max(0, Number(body.rate) || 0);
+      const quantity = Math.max(0, Number(body.quantity) || 0);
+      if (!supplierId || !itemId || quantity <= 0) {
+        return sendJson(res, 400, { error: 'Supplier, Item, and Quantity > 0 are required' });
+      }
+      const data = readData();
+      const mess = ensureMess(data);
+      const sup = mess.suppliers.find(s => s.id === supplierId);
+      const itm = mess.items.find(i => i.id === itemId);
+      if (!sup || !itm) return sendJson(res, 400, { error: 'Invalid supplier or item' });
+      const total = Math.round(rate * quantity * 100) / 100;
+      const purchase = {
+        id: `pur-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: String(body.date || new Date().toISOString().slice(0, 10)),
+        supplierId: sup.id,
+        supplierName: sup.name,
+        itemId: itm.id,
+        itemName: itm.name,
+        unit: itm.unit || 'kg',
+        rate,
+        quantity,
+        total,
+        billNo: String(body.billNo || '').trim(),
+        notes: String(body.notes || '').trim(),
+        createdBy: currentUser.name,
+        createdAt: new Date().toISOString()
+      };
+      mess.purchases.push(purchase);
+      await persistAndBroadcast(data);
+      return sendJson(res, 201, { purchase, ...buildMessSummary(mess) });
+    }
+
+    if (pathname.startsWith('/api/mess/purchases/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      const mess = ensureMess(data);
+      mess.purchases = mess.purchases.filter(p => p.id !== id);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, buildMessSummary(mess));
+    }
+
+    if (pathname === '/api/mess/payments' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const supplierId = String(body.supplierId || '').trim();
+      const amount = Math.max(0, Number(body.amount) || 0);
+      if (!supplierId || amount <= 0) {
+        return sendJson(res, 400, { error: 'Supplier and Payment Amount > 0 are required' });
+      }
+      const data = readData();
+      const mess = ensureMess(data);
+      const sup = mess.suppliers.find(s => s.id === supplierId);
+      if (!sup) return sendJson(res, 400, { error: 'Invalid supplier' });
+      const nextNum = mess.payments.length + 1;
+      const receiptNo = `MVM-MESS-${String(nextNum).padStart(3, '0')}`;
+      const payment = {
+        id: `pay-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        receiptNo,
+        date: String(body.date || new Date().toISOString().slice(0, 10)),
+        supplierId: sup.id,
+        supplierName: sup.name,
+        amount: Math.round(amount * 100) / 100,
+        mode: String(body.mode || 'Cash').trim(),
+        reference: String(body.reference || '').trim(),
+        notes: String(body.notes || '').trim(),
+        createdBy: currentUser.name,
+        createdAt: new Date().toISOString()
+      };
+      mess.payments.push(payment);
+      await persistAndBroadcast(data);
+      return sendJson(res, 201, { payment, ...buildMessSummary(mess) });
+    }
+
+    if (pathname.startsWith('/api/mess/payments/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      const mess = ensureMess(data);
+      mess.payments = mess.payments.filter(p => p.id !== id);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, buildMessSummary(mess));
+    }
+
     // User Management (Admin only)
     if (pathname === '/api/users' && req.method === 'GET') {
       if (currentUser.role !== 'admin') {

@@ -14,6 +14,7 @@ let state = {
   buSelections: {},
   mirror: { students: [], absentees: new Set(), record: null },
   hostel: { rooms: ['Room 1'], room: 'Room 1', students: [], absentees: new Set(), record: null },
+  mess: { suppliers: [], items: [], purchases: [], payments: [], totals: { grandPurchased: 0, grandPaid: 0, grandBalance: 0 } },
   cycles: [],
   activeCycleId: '26-27_27-28',
   strength: null
@@ -93,6 +94,7 @@ function refreshActiveTab() {
   if (tabName === 'bufee') loadBuFee();
   if (tabName === 'mirrornote') loadMirrorNote();
   if (tabName === 'hostel') loadHostel();
+  if (tabName === 'mess') loadMess();
 }
 
 function showLoginScreen() {
@@ -120,6 +122,7 @@ function applyRoleUI() {
   document.querySelector('.nav-tab[data-tab="admission"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="attendance"]').style.display = (admin || role === 'mirror' || role === 'hostel') ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="mess"]').style.display = admin ? 'inline-block' : 'none';
 
   // Admission sub-tabs
   document.querySelector('.sub-nav-tab[data-tab="enquiries"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
@@ -249,6 +252,7 @@ function switchTab(tabName) {
   if (tabName === 'bufee') loadBuFee();
   if (tabName === 'mirrornote') loadMirrorNote();
   if (tabName === 'hostel') loadHostel();
+  if (tabName === 'mess') loadMess();
 }
 
 // DASHBOARD
@@ -2006,6 +2010,465 @@ window.deleteUserAccount = async function(id) {
   await loadUsers();
 };
 
+// MESS MANAGEMENT (Suppliers, Items, Purchases, Payments & Receipts)
+let activeMessReceiptHtml = '';
+
+async function loadMess() {
+  const data = await api('/api/mess');
+  state.mess = data;
+  const dateEl = document.getElementById('messPurDate');
+  if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessPurchasesTable();
+  renderMessSuppliersTable();
+  renderMessItemsTable();
+  renderMessPaymentsTable();
+}
+
+function switchMessSubTab(which) {
+  document.querySelectorAll('[data-mess-sub]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.messSub === which);
+  });
+  document.getElementById('messPurchasePanel').style.display = which === 'purchases' ? 'block' : 'none';
+  document.getElementById('messSupplierPanel').style.display = which === 'suppliers' ? 'block' : 'none';
+  document.getElementById('messItemPanel').style.display = which === 'items' ? 'block' : 'none';
+  document.getElementById('messPaymentPanel').style.display = which === 'payments' ? 'block' : 'none';
+}
+
+function renderMessKpis() {
+  const t = state.mess.totals || { grandPurchased: 0, grandPaid: 0, grandBalance: 0 };
+  const sups = state.mess.suppliers || [];
+  const items = state.mess.items || [];
+  const cards = [
+    { accent: 'kpi-accent-navy', tag: 'PURCHASED', label: 'Total Purchased', value: `Rs. ${t.grandPurchased}`, sub: `${(state.mess.purchases || []).length} purchase entries` },
+    { accent: 'kpi-accent-green', tag: 'PAID', label: 'Total Paid', value: `Rs. ${t.grandPaid}`, sub: `${(state.mess.payments || []).length} payment receipts` },
+    { accent: 'kpi-accent-rose', tag: 'PAYABLE', label: 'Balance Due', value: `Rs. ${t.grandBalance}`, sub: 'Total pending to suppliers' },
+    { accent: 'kpi-accent-blue', tag: 'MASTER', label: 'Suppliers / Items', value: `${sups.length} / ${items.length}`, sub: 'Active mess vendors & items' }
+  ];
+  document.getElementById('messKpis').innerHTML = cards.map(c => `
+    <div class="kpi-card ${c.accent}">
+      <div class="kpi-top-row">
+        <div class="kpi-label">${c.label}</div>
+        <span class="kpi-tag">${c.tag}</span>
+      </div>
+      <div class="kpi-value">${c.value}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>
+  `).join('');
+}
+
+function renderMessDropdowns() {
+  const sups = state.mess.suppliers || [];
+  const items = state.mess.items || [];
+
+  const purSup = document.getElementById('messPurSupplier');
+  const prevSup = purSup.value;
+  purSup.innerHTML = sups.length
+    ? `<option value="">-- Select Supplier --</option>` + sups.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('')
+    : `<option value="">-- Add Supplier First --</option>`;
+  if (prevSup && sups.some(s => s.id === prevSup)) purSup.value = prevSup;
+
+  const purItem = document.getElementById('messPurItem');
+  const prevItem = purItem.value;
+  purItem.innerHTML = items.length
+    ? `<option value="">-- Select Item --</option>` + items.map(i => `<option value="${escapeHtml(i.id)}">${escapeHtml(i.name)} (${escapeHtml(i.unit || 'kg')})</option>`).join('')
+    : `<option value="">-- Add Item First --</option>`;
+  if (prevItem && items.some(i => i.id === prevItem)) purItem.value = prevItem;
+
+  const filterOpts = `<option value="">All Suppliers</option>` + sups.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join('');
+  const fPur = document.getElementById('messPurFilterSup');
+  const prevFPur = fPur.value;
+  fPur.innerHTML = filterOpts;
+  fPur.value = prevFPur;
+
+  const fPay = document.getElementById('messPayFilterSup');
+  const prevFPay = fPay.value;
+  fPay.innerHTML = filterOpts;
+  fPay.value = prevFPay;
+
+  const paySup = document.getElementById('messPaySupplier');
+  const prevPaySup = paySup.value;
+  paySup.innerHTML = sups.length
+    ? `<option value="">-- Select Supplier --</option>` + sups.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (Due: Rs. ${s.balanceDue})</option>`).join('')
+    : `<option value="">-- Add Supplier First --</option>`;
+  if (prevPaySup && sups.some(s => s.id === prevPaySup)) paySup.value = prevPaySup;
+}
+
+function updateMessPurPreview() {
+  const rate = Math.max(0, Number(document.getElementById('messPurRate').value) || 0);
+  const qty = Math.max(0, Number(document.getElementById('messPurQty').value) || 0);
+  const total = Math.round(rate * qty * 100) / 100;
+  document.getElementById('messPurTotalPreview').textContent = `Rs. ${total}`;
+}
+
+async function saveMessPurchaseForm(ev) {
+  ev.preventDefault();
+  const payload = {
+    date: document.getElementById('messPurDate').value,
+    supplierId: document.getElementById('messPurSupplier').value,
+    itemId: document.getElementById('messPurItem').value,
+    rate: Number(document.getElementById('messPurRate').value) || 0,
+    quantity: Number(document.getElementById('messPurQty').value) || 0,
+    billNo: document.getElementById('messPurBillNo').value.trim()
+  };
+  if (!payload.supplierId) return alert('Please select or add a Supplier first.');
+  if (!payload.itemId) return alert('Please select or add an Item first.');
+  const res = await api('/api/mess/purchases', { method: 'POST', body: JSON.stringify(payload) });
+  state.mess = res;
+  document.getElementById('messPurQty').value = '';
+  document.getElementById('messPurBillNo').value = '';
+  updateMessPurPreview();
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessPurchasesTable();
+  renderMessSuppliersTable();
+  showToast('Mess purchase added');
+}
+
+window.deleteMessPurchase = async function(id) {
+  if (!confirm('Delete this purchase entry?')) return;
+  state.mess = await api(`/api/mess/purchases/${id}`, { method: 'DELETE' });
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessPurchasesTable();
+  renderMessSuppliersTable();
+  showToast('Purchase deleted');
+};
+
+function renderMessPurchasesTable() {
+  const filterSup = document.getElementById('messPurFilterSup').value;
+  let list = state.mess.purchases || [];
+  if (filterSup) list = list.filter(p => p.supplierId === filterSup);
+  document.getElementById('messPurCountBadge').textContent = `${list.length} entries`;
+
+  const tbody = document.getElementById('messPurchasesTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">No mess purchases recorded yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td data-label="Date">${escapeHtml(p.date)}</td>
+      <td data-label="Supplier"><strong>${escapeHtml(p.supplierName)}</strong></td>
+      <td data-label="Item">${escapeHtml(p.itemName)}</td>
+      <td data-label="Rate (Rs.)">Rs. ${p.rate}</td>
+      <td data-label="Qty">${p.quantity} ${escapeHtml(p.unit || '')}</td>
+      <td data-label="Total (Rs.)"><strong>Rs. ${p.total}</strong></td>
+      <td data-label="Bill No.">${escapeHtml(p.billNo || '—')}</td>
+      <td data-label="Actions" class="no-print">
+        <button class="btn-link danger" onclick="deleteMessPurchase('${escapeHtml(p.id)}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderMessSuppliersTable() {
+  const sups = state.mess.suppliers || [];
+  const tbody = document.getElementById('messSuppliersTbody');
+  if (!sups.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">No suppliers yet. Click "+ Add Supplier" to create one.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = sups.map((s, idx) => `
+    <tr>
+      <td data-label="S.No"><strong>${idx + 1}</strong></td>
+      <td data-label="Supplier Name"><strong>${escapeHtml(s.name)}</strong></td>
+      <td data-label="Phone">${escapeHtml(s.phone || '—')}</td>
+      <td data-label="Notes">${escapeHtml(s.notes || '—')}</td>
+      <td data-label="Total Purchased">Rs. ${s.totalPurchased}</td>
+      <td data-label="Total Paid" style="color:#15803d;font-weight:700;">Rs. ${s.totalPaid}</td>
+      <td data-label="Balance Due"><strong style="color:${s.balanceDue > 0 ? '#dc2626' : '#15803d'};">Rs. ${s.balanceDue}</strong></td>
+      <td data-label="Actions" class="no-print">
+        <div class="table-actions">
+          <button class="btn btn-sm btn-primary" onclick="openMessPaymentModal('${escapeHtml(s.id)}')">Pay</button>
+          <button class="btn btn-sm btn-outline" onclick="editMessSupplier('${escapeHtml(s.id)}')">Edit</button>
+          <button class="btn-link danger" onclick="deleteMessSupplier('${escapeHtml(s.id)}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderMessItemsTable() {
+  const items = state.mess.items || [];
+  const tbody = document.getElementById('messItemsTbody');
+  if (!items.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:24px;color:#64748b;">No mess items yet. Click "+ Add Item" to create one.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = items.map((it, idx) => `
+    <tr>
+      <td data-label="S.No"><strong>${idx + 1}</strong></td>
+      <td data-label="Item Name"><strong>${escapeHtml(it.name)}</strong></td>
+      <td data-label="Unit">${escapeHtml(it.unit || 'kg')}</td>
+      <td data-label="Default Rate">Rs. ${Number(it.defaultRate || 0)}</td>
+      <td data-label="Actions" class="no-print">
+        <div class="table-actions">
+          <button class="btn btn-sm btn-outline" onclick="editMessItem('${escapeHtml(it.id)}')">Edit</button>
+          <button class="btn-link danger" onclick="deleteMessItem('${escapeHtml(it.id)}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function renderMessPaymentsTable() {
+  const filterSup = document.getElementById('messPayFilterSup').value;
+  let list = state.mess.payments || [];
+  if (filterSup) list = list.filter(p => p.supplierId === filterSup);
+  document.getElementById('messPayCountBadge').textContent = `${list.length} receipts`;
+
+  const tbody = document.getElementById('messPaymentsTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748b;">No payments recorded yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td data-label="Receipt No."><strong>${escapeHtml(p.receiptNo)}</strong></td>
+      <td data-label="Date">${escapeHtml(p.date)}</td>
+      <td data-label="Supplier"><strong>${escapeHtml(p.supplierName)}</strong></td>
+      <td data-label="Mode"><span class="badge badge-muted">${escapeHtml(p.mode)}</span></td>
+      <td data-label="Reference">${escapeHtml(p.reference || p.notes || '—')}</td>
+      <td data-label="Amount Paid"><strong style="color:#15803d;">Rs. ${p.amount}</strong></td>
+      <td data-label="Actions" class="no-print">
+        <div class="table-actions">
+          <button class="btn btn-sm btn-primary" onclick="openMessReceiptModal('${escapeHtml(p.id)}')">Receipt</button>
+          <button class="btn-link danger" onclick="deleteMessPayment('${escapeHtml(p.id)}')">Delete</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// Supplier Modal
+function openMessSupplierModal(sup) {
+  document.getElementById('messSupplierForm').reset();
+  document.getElementById('messSupId').value = sup ? sup.id : '';
+  document.getElementById('messSupModalTitle').textContent = sup ? 'Edit Mess Supplier' : 'Add Mess Supplier';
+  if (sup) {
+    document.getElementById('messSupName').value = sup.name || '';
+    document.getElementById('messSupPhone').value = sup.phone || '';
+    document.getElementById('messSupNotes').value = sup.notes || '';
+  }
+  document.getElementById('messSupplierModal').classList.add('open');
+}
+
+function closeMessSupplierModal() {
+  document.getElementById('messSupplierModal').classList.remove('open');
+}
+
+window.editMessSupplier = function(id) {
+  const sup = (state.mess.suppliers || []).find(s => s.id === id);
+  if (sup) openMessSupplierModal(sup);
+};
+
+async function saveMessSupplierForm(ev) {
+  ev.preventDefault();
+  const id = document.getElementById('messSupId').value;
+  const payload = {
+    name: document.getElementById('messSupName').value.trim(),
+    phone: document.getElementById('messSupPhone').value.trim(),
+    notes: document.getElementById('messSupNotes').value.trim()
+  };
+  if (id) {
+    state.mess = await api(`/api/mess/suppliers/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    showToast('Supplier updated');
+  } else {
+    state.mess = await api('/api/mess/suppliers', { method: 'POST', body: JSON.stringify(payload) });
+    showToast('Supplier created');
+  }
+  closeMessSupplierModal();
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessSuppliersTable();
+}
+
+window.deleteMessSupplier = async function(id) {
+  if (!confirm('Delete this supplier?')) return;
+  state.mess = await api(`/api/mess/suppliers/${id}`, { method: 'DELETE' });
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessSuppliersTable();
+  showToast('Supplier deleted');
+};
+
+// Item Modal
+function openMessItemModal(item) {
+  document.getElementById('messItemForm').reset();
+  document.getElementById('messItemId').value = item ? item.id : '';
+  document.getElementById('messItemModalTitle').textContent = item ? 'Edit Mess Item' : 'Add Mess Item';
+  document.getElementById('messItemUnit').value = item ? (item.unit || 'kg') : 'kg';
+  document.getElementById('messItemRate').value = item ? Number(item.defaultRate || 0) : 0;
+  if (item) {
+    document.getElementById('messItemName').value = item.name || '';
+  }
+  document.getElementById('messItemModal').classList.add('open');
+}
+
+function closeMessItemModal() {
+  document.getElementById('messItemModal').classList.remove('open');
+}
+
+window.editMessItem = function(id) {
+  const item = (state.mess.items || []).find(i => i.id === id);
+  if (item) openMessItemModal(item);
+};
+
+async function saveMessItemForm(ev) {
+  ev.preventDefault();
+  const id = document.getElementById('messItemId').value;
+  const payload = {
+    name: document.getElementById('messItemName').value.trim(),
+    unit: document.getElementById('messItemUnit').value.trim() || 'kg',
+    defaultRate: Number(document.getElementById('messItemRate').value) || 0
+  };
+  if (id) {
+    state.mess = await api(`/api/mess/items/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+    showToast('Item updated');
+  } else {
+    state.mess = await api('/api/mess/items', { method: 'POST', body: JSON.stringify(payload) });
+    showToast('Item created');
+  }
+  closeMessItemModal();
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessItemsTable();
+}
+
+window.deleteMessItem = async function(id) {
+  if (!confirm('Delete this item?')) return;
+  state.mess = await api(`/api/mess/items/${id}`, { method: 'DELETE' });
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessItemsTable();
+  showToast('Item deleted');
+};
+
+// Payment Modal & Receipt
+window.openMessPaymentModal = function(supplierId) {
+  document.getElementById('messPaymentForm').reset();
+  renderMessDropdowns();
+  document.getElementById('messPayDate').value = new Date().toISOString().slice(0, 10);
+  if (supplierId) {
+    document.getElementById('messPaySupplier').value = supplierId;
+  }
+  updateMessPayDueBanner();
+  document.getElementById('messPaymentModal').classList.add('open');
+};
+
+function closeMessPaymentModal() {
+  document.getElementById('messPaymentModal').classList.remove('open');
+}
+
+function updateMessPayDueBanner() {
+  const sid = document.getElementById('messPaySupplier').value;
+  const sup = (state.mess.suppliers || []).find(s => s.id === sid);
+  const banner = document.getElementById('messPayDueBanner');
+  if (!sup) {
+    banner.textContent = 'Select a supplier to see Balance Due';
+    return;
+  }
+  banner.innerHTML = `<strong>${escapeHtml(sup.name)}</strong> — Purchased: Rs. ${sup.totalPurchased} | Paid: Rs. ${sup.totalPaid} | <strong>Balance Due: Rs. ${sup.balanceDue}</strong>`;
+  if (sup.balanceDue > 0) {
+    document.getElementById('messPayAmount').value = sup.balanceDue;
+  }
+}
+
+async function saveMessPaymentForm(ev) {
+  ev.preventDefault();
+  const payload = {
+    supplierId: document.getElementById('messPaySupplier').value,
+    date: document.getElementById('messPayDate').value,
+    amount: Number(document.getElementById('messPayAmount').value) || 0,
+    mode: document.getElementById('messPayMode').value,
+    reference: document.getElementById('messPayRef').value.trim()
+  };
+  if (!payload.supplierId) return alert('Please select a supplier.');
+  const res = await api('/api/mess/payments', { method: 'POST', body: JSON.stringify(payload) });
+  const createdPay = res.payment;
+  state.mess = res;
+  closeMessPaymentModal();
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessSuppliersTable();
+  renderMessPaymentsTable();
+  showToast(`Payment recorded (${createdPay.receiptNo})`);
+  openMessReceiptModal(createdPay.id);
+}
+
+window.deleteMessPayment = async function(id) {
+  if (!confirm('Delete this payment receipt?')) return;
+  state.mess = await api(`/api/mess/payments/${id}`, { method: 'DELETE' });
+  renderMessKpis();
+  renderMessDropdowns();
+  renderMessSuppliersTable();
+  renderMessPaymentsTable();
+  showToast('Payment deleted');
+};
+
+window.openMessReceiptModal = function(paymentId) {
+  const pay = (state.mess.payments || []).find(p => p.id === paymentId);
+  if (!pay) return;
+  const sup = (state.mess.suppliers || []).find(s => s.id === pay.supplierId) || { totalPurchased: 0, totalPaid: 0, balanceDue: 0 };
+  const html = `
+    <div class="mess-receipt-sheet">
+      <div class="mr-head">
+        <div class="mr-school">MAHARISHI VIDYA MANDIR</div>
+        <div class="mr-sub">MESS SUPPLIER PAYMENT RECEIPT</div>
+      </div>
+      <div class="mr-meta">
+        <div><strong>Receipt No:</strong> ${escapeHtml(pay.receiptNo)}</div>
+        <div><strong>Date:</strong> ${escapeHtml(pay.date)}</div>
+      </div>
+      <div class="mr-rows">
+        <div class="mr-row"><span>Supplier Name</span><strong>${escapeHtml(pay.supplierName)}</strong></div>
+        <div class="mr-row"><span>Payment Mode</span><strong>${escapeHtml(pay.mode)}</strong></div>
+        <div class="mr-row"><span>Reference / Notes</span><strong>${escapeHtml(pay.reference || '—')}</strong></div>
+        <div class="mr-row mr-amount"><span>Amount Paid</span><strong>Rs. ${pay.amount}</strong></div>
+        <div class="mr-row"><span>Total Purchased (Till Date)</span><strong>Rs. ${sup.totalPurchased}</strong></div>
+        <div class="mr-row"><span>Total Paid (Till Date)</span><strong>Rs. ${sup.totalPaid}</strong></div>
+        <div class="mr-row"><span>Remaining Balance Due</span><strong style="color:${sup.balanceDue > 0 ? '#dc2626' : '#15803d'};">Rs. ${sup.balanceDue}</strong></div>
+      </div>
+      <div class="mr-foot">
+        <div>Recorded by: ${escapeHtml(pay.createdBy || 'Admin')}</div>
+        <div class="mr-sign">Authorized Signature</div>
+      </div>
+    </div>
+  `;
+  activeMessReceiptHtml = html;
+  document.getElementById('messReceiptPreview').innerHTML = html;
+  document.getElementById('messReceiptModal').classList.add('open');
+};
+
+function closeMessReceiptModal() {
+  document.getElementById('messReceiptModal').classList.remove('open');
+}
+
+function printActiveMessReceipt() {
+  const sheet = document.getElementById('enquiryPrintSheet');
+  sheet.innerHTML = activeMessReceiptHtml;
+  document.body.classList.add('printing-enquiry');
+  window.print();
+  setTimeout(() => {
+    document.body.classList.remove('printing-enquiry');
+    sheet.innerHTML = '';
+  }, 400);
+}
+
+function exportMessPurchasesCsv() {
+  const header = ['Date', 'Supplier', 'Item', 'Rate (Rs.)', 'Qty', 'Unit', 'Total (Rs.)', 'Bill No'];
+  const rows = (state.mess.purchases || []).map(p => [p.date, p.supplierName, p.itemName, p.rate, p.quantity, p.unit, p.total, p.billNo]);
+  downloadCsv('mess_purchases.csv', [header, ...rows]);
+}
+
+function exportMessPaymentsCsv() {
+  const header = ['Receipt No', 'Date', 'Supplier', 'Mode', 'Reference', 'Amount Paid (Rs.)'];
+  const rows = (state.mess.payments || []).map(p => [p.receiptNo, p.date, p.supplierName, p.mode, p.reference, p.amount]);
+  downloadCsv('mess_payments.csv', [header, ...rows]);
+}
+
 // Event Wiring
 document.addEventListener('DOMContentLoaded', async () => {
   populateGradeSelects();
@@ -2199,6 +2662,46 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('inputTcApplied').addEventListener('input', recalculateStrengthDraft);
   document.getElementById('inputXiiTc').addEventListener('input', recalculateStrengthDraft);
   document.getElementById('toggleSyncAdmitted').addEventListener('change', recalculateStrengthDraft);
+
+  // Mess Management listeners
+  document.querySelectorAll('[data-mess-sub]').forEach(btn => {
+    btn.addEventListener('click', () => switchMessSubTab(btn.dataset.messSub));
+  });
+  document.getElementById('btnMessNewSupplier').addEventListener('click', () => openMessSupplierModal(null));
+  document.getElementById('btnCloseMessSupModal').addEventListener('click', closeMessSupplierModal);
+  document.getElementById('btnCancelMessSup').addEventListener('click', closeMessSupplierModal);
+  document.getElementById('messSupplierForm').addEventListener('submit', saveMessSupplierForm);
+
+  document.getElementById('btnMessNewItem').addEventListener('click', () => openMessItemModal(null));
+  document.getElementById('btnCloseMessItemModal').addEventListener('click', closeMessItemModal);
+  document.getElementById('btnCancelMessItem').addEventListener('click', closeMessItemModal);
+  document.getElementById('messItemForm').addEventListener('submit', saveMessItemForm);
+
+  document.getElementById('btnMessNewPayment').addEventListener('click', () => openMessPaymentModal(''));
+  document.getElementById('btnCloseMessPayModal').addEventListener('click', closeMessPaymentModal);
+  document.getElementById('btnCancelMessPay').addEventListener('click', closeMessPaymentModal);
+  document.getElementById('messPaySupplier').addEventListener('change', updateMessPayDueBanner);
+  document.getElementById('messPaymentForm').addEventListener('submit', saveMessPaymentForm);
+
+  document.getElementById('btnCloseMessReceiptModal').addEventListener('click', closeMessReceiptModal);
+  document.getElementById('btnCloseMessReceipt').addEventListener('click', closeMessReceiptModal);
+  document.getElementById('btnPrintMessReceipt').addEventListener('click', printActiveMessReceipt);
+
+  document.getElementById('messPurItem').addEventListener('change', () => {
+    const itm = (state.mess.items || []).find(i => i.id === document.getElementById('messPurItem').value);
+    if (itm) {
+      document.getElementById('messPurRate').value = Number(itm.defaultRate || 0);
+      updateMessPurPreview();
+    }
+  });
+  ['messPurRate', 'messPurQty'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateMessPurPreview);
+  });
+  document.getElementById('messPurchaseForm').addEventListener('submit', saveMessPurchaseForm);
+  document.getElementById('messPurFilterSup').addEventListener('change', renderMessPurchasesTable);
+  document.getElementById('messPayFilterSup').addEventListener('change', renderMessPaymentsTable);
+  document.getElementById('btnExportMessPurchases').addEventListener('click', exportMessPurchasesCsv);
+  document.getElementById('btnExportMessPayments').addEventListener('click', exportMessPaymentsCsv);
 
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {

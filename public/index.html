@@ -108,6 +108,7 @@
         <button class="nav-tab" data-tab="admission" id="navAdmissionGroup" role="tab">Admission</button>
         <button class="nav-tab" data-tab="bufee" role="tab">B&amp;U Fee</button>
         <button class="nav-tab" data-tab="attendance" id="navAttendanceGroup" role="tab">Attendance</button>
+        <button class="nav-tab" data-tab="mess" role="tab">Mess</button>
       </nav>
 
       <div class="topbar-actions">
@@ -583,6 +584,161 @@
           </div>
         </div>
       </section>
+
+      <!-- MESS MANAGEMENT TAB -->
+      <section id="tab-mess" class="tab-panel">
+        <div class="kpi-grid" id="messKpis"></div>
+
+        <div class="card">
+          <div class="cycle-bar no-print">
+            <div class="cycle-tabs">
+              <button type="button" class="cycle-tab active" data-mess-sub="purchases">1. Purchases &amp; Stock</button>
+              <button type="button" class="cycle-tab" data-mess-sub="suppliers">2. Suppliers &amp; Balance Due</button>
+              <button type="button" class="cycle-tab" data-mess-sub="items">3. Item Master</button>
+              <button type="button" class="cycle-tab" data-mess-sub="payments">4. Payments &amp; Receipts</button>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnMessNewItem">+ Add Item</button>
+              <button class="btn btn-outline" id="btnMessNewSupplier">+ Add Supplier</button>
+              <button class="btn btn-primary" id="btnMessNewPayment">+ Record Payment</button>
+            </div>
+          </div>
+
+          <!-- Sub-panel 1: Purchases -->
+          <div id="messPurchasePanel">
+            <form id="messPurchaseForm" class="mess-entry-bar no-print">
+              <div class="form-group">
+                <label for="messPurDate">Date *</label>
+                <input type="date" id="messPurDate" class="input" required />
+              </div>
+              <div class="form-group">
+                <label for="messPurSupplier">Supplier *</label>
+                <select id="messPurSupplier" class="input" required></select>
+              </div>
+              <div class="form-group">
+                <label for="messPurItem">Item *</label>
+                <select id="messPurItem" class="input" required></select>
+              </div>
+              <div class="form-group">
+                <label for="messPurRate">Rate (Rs.) *</label>
+                <input type="number" id="messPurRate" class="input" min="0" step="0.01" placeholder="0" required />
+              </div>
+              <div class="form-group">
+                <label for="messPurQty">Qty *</label>
+                <input type="number" id="messPurQty" class="input" min="0.01" step="0.01" placeholder="1" required />
+              </div>
+              <div class="form-group">
+                <label for="messPurBillNo">Bill No.</label>
+                <input type="text" id="messPurBillNo" class="input" placeholder="Optional" />
+              </div>
+              <div class="form-group mess-total-box">
+                <label>Amount</label>
+                <div id="messPurTotalPreview" class="mess-total-preview">Rs. 0</div>
+              </div>
+              <div class="form-group" style="align-self:end;">
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">+ Add Purchase</button>
+              </div>
+            </form>
+
+            <div class="toolbar no-print">
+              <div class="toolbar-left">
+                <select id="messPurFilterSup" class="input select-sm"></select>
+                <span class="badge badge-muted" id="messPurCountBadge">0 entries</span>
+              </div>
+              <div class="toolbar-right">
+                <button class="btn btn-outline" id="btnExportMessPurchases">Export Purchases CSV</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="messPurchasesTable">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Supplier</th>
+                    <th>Item</th>
+                    <th>Rate (Rs.)</th>
+                    <th>Qty</th>
+                    <th>Total (Rs.)</th>
+                    <th>Bill No.</th>
+                    <th class="no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messPurchasesTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 2: Suppliers -->
+          <div id="messSupplierPanel" style="display:none;">
+            <div class="table-wrap">
+              <table class="data-table" id="messSuppliersTable">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Supplier Name</th>
+                    <th>Phone</th>
+                    <th>Notes</th>
+                    <th>Total Purchased</th>
+                    <th>Total Paid</th>
+                    <th>Balance Due</th>
+                    <th class="no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messSuppliersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 3: Items -->
+          <div id="messItemPanel" style="display:none;">
+            <div class="table-wrap">
+              <table class="data-table" id="messItemsTable">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Item Name</th>
+                    <th>Unit</th>
+                    <th>Default Rate (Rs.)</th>
+                    <th class="no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messItemsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 4: Payments & Receipts -->
+          <div id="messPaymentPanel" style="display:none;">
+            <div class="toolbar no-print">
+              <div class="toolbar-left">
+                <select id="messPayFilterSup" class="input select-sm"></select>
+                <span class="badge badge-muted" id="messPayCountBadge">0 receipts</span>
+              </div>
+              <div class="toolbar-right">
+                <button class="btn btn-outline" id="btnExportMessPayments">Export Payments CSV</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="messPaymentsTable">
+                <thead>
+                  <tr>
+                    <th>Receipt No.</th>
+                    <th>Date</th>
+                    <th>Supplier</th>
+                    <th>Mode</th>
+                    <th>Reference / Notes</th>
+                    <th>Amount Paid</th>
+                    <th class="no-print">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="messPaymentsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -974,6 +1130,141 @@
           </thead>
           <tbody id="usersTbody"></tbody>
         </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MESS SUPPLIER MODAL -->
+  <div class="modal-backdrop no-print" id="messSupplierModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="messSupModalTitle">Add Mess Supplier</h2>
+          <p class="modal-sub">Supplier master for mess purchases &amp; payments</p>
+        </div>
+        <button class="btn-icon" id="btnCloseMessSupModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="messSupplierForm" class="modal-body">
+        <input type="hidden" id="messSupId" />
+        <div class="form-group">
+          <label for="messSupName">Supplier Name *</label>
+          <input type="text" id="messSupName" class="input" placeholder="e.g. Sri Murugan Traders" required />
+        </div>
+        <div class="form-group">
+          <label for="messSupPhone">Phone Number</label>
+          <input type="text" id="messSupPhone" class="input" placeholder="e.g. 9876543210" />
+        </div>
+        <div class="form-group">
+          <label for="messSupNotes">Notes / Address</label>
+          <input type="text" id="messSupNotes" class="input" placeholder="e.g. Rice & Groceries" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelMessSup">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Supplier</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MESS ITEM MODAL -->
+  <div class="modal-backdrop no-print" id="messItemModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="messItemModalTitle">Add Mess Item</h2>
+          <p class="modal-sub">Item name, unit &amp; default rate</p>
+        </div>
+        <button class="btn-icon" id="btnCloseMessItemModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="messItemForm" class="modal-body">
+        <input type="hidden" id="messItemId" />
+        <div class="form-group">
+          <label for="messItemName">Item Name *</label>
+          <input type="text" id="messItemName" class="input" placeholder="e.g. Ponni Rice, Milk, Dal" required />
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="messItemUnit">Unit *</label>
+            <input type="text" id="messItemUnit" class="input" value="kg" placeholder="kg / Ltr / Bag / Nos" required />
+          </div>
+          <div class="form-group">
+            <label for="messItemRate">Default Rate (Rs.)</label>
+            <input type="number" id="messItemRate" class="input" min="0" step="0.01" value="0" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelMessItem">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MESS PAYMENT MODAL -->
+  <div class="modal-backdrop no-print" id="messPaymentModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Record Supplier Payment</h2>
+          <p class="modal-sub">Generates printable payment receipt</p>
+        </div>
+        <button class="btn-icon" id="btnCloseMessPayModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="messPaymentForm" class="modal-body">
+        <div class="form-group">
+          <label for="messPaySupplier">Supplier *</label>
+          <select id="messPaySupplier" class="input" required></select>
+        </div>
+        <div id="messPayDueBanner" class="tc-info-banner" style="margin-bottom:0;">Select a supplier to see Balance Due</div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="messPayDate">Payment Date *</label>
+            <input type="date" id="messPayDate" class="input" required />
+          </div>
+          <div class="form-group">
+            <label for="messPayAmount">Amount Paid (Rs.) *</label>
+            <input type="number" id="messPayAmount" class="input" min="1" step="0.01" required />
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="messPayMode">Payment Mode *</label>
+            <select id="messPayMode" class="input">
+              <option value="Cash">Cash</option>
+              <option value="UPI">UPI</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cheque">Cheque</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="messPayRef">Reference / Remarks</label>
+            <input type="text" id="messPayRef" class="input" placeholder="UPI / Cheque No." />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelMessPay">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save &amp; Generate Receipt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MESS RECEIPT MODAL -->
+  <div class="modal-backdrop no-print" id="messReceiptModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2>Mess Payment Receipt</h2>
+          <p class="modal-sub">Maharishi Vidya Mandir</p>
+        </div>
+        <button class="btn-icon" id="btnCloseMessReceiptModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="messReceiptPreview" class="mess-receipt-box"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCloseMessReceipt">Close</button>
+          <button type="button" class="btn btn-primary" id="btnPrintMessReceipt">Print Receipt</button>
+        </div>
       </div>
     </div>
   </div>
