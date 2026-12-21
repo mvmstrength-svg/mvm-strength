@@ -2011,26 +2011,31 @@ document.addEventListener('DOMContentLoaded', async () => {
   populateGradeSelects();
 
   // Auth listeners
-  document.getElementById('btnFillAdmin').addEventListener('click', () => {
-    document.getElementById('loginUsername').value = 'admin';
-    document.getElementById('loginPassword').value = 'admin123';
-  });
-  document.getElementById('btnFillStaff').addEventListener('click', () => {
-    document.getElementById('loginUsername').value = 'staff';
-    document.getElementById('loginPassword').value = 'staff123';
-  });
-  document.getElementById('btnFillMirror').addEventListener('click', () => {
-    document.getElementById('loginUsername').value = 'mirror';
-    document.getElementById('loginPassword').value = 'mirror123';
-  });
-  document.getElementById('btnFillHostel').addEventListener('click', () => {
-    document.getElementById('loginUsername').value = 'hostel';
-    document.getElementById('loginPassword').value = 'hostel123';
-  });
-  document.getElementById('btnFillBufee').addEventListener('click', () => {
-    document.getElementById('loginUsername').value = 'bufee';
-    document.getElementById('loginPassword').value = 'bufee123';
-  });
+  const roleSelectEl = document.getElementById('loginRoleSelect');
+  if (roleSelectEl) {
+    roleSelectEl.addEventListener('change', () => {
+      const val = roleSelectEl.value;
+      const userEl = document.getElementById('loginUsername');
+      const pwdEl = document.getElementById('loginPassword');
+      if (val) {
+        userEl.value = val;
+        pwdEl.focus();
+      } else {
+        userEl.value = '';
+        userEl.focus();
+      }
+    });
+  }
+
+  const togglePwdBtn = document.getElementById('btnTogglePwd');
+  if (togglePwdBtn) {
+    togglePwdBtn.addEventListener('click', () => {
+      const pwdEl = document.getElementById('loginPassword');
+      const isHidden = pwdEl.type === 'password';
+      pwdEl.type = isHidden ? 'text' : 'password';
+      togglePwdBtn.textContent = isHidden ? 'Hide' : 'Show';
+    });
+  }
 
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();

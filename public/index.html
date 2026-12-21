@@ -15,48 +15,79 @@
 <body>
   <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="login-screen">
-    <div class="login-card">
-      <div class="login-header">
-        <div class="brand-crest login-crest">MVM</div>
-        <h1>Maharishi Vidya Mandir</h1>
-        <p>Admission Enquiry &amp; School Strength Portal</p>
+    <div class="login-shell">
+      <!-- Graphical Left Hero Panel -->
+      <div class="login-hero">
+        <div class="login-hero-top">
+          <div class="brand-crest login-crest">MVM</div>
+          <span class="login-hero-badge">Campus Portal 2026–27</span>
+        </div>
+
+        <div class="login-hero-copy">
+          <h1>Maharishi Vidya Mandir</h1>
+          <p>Admission Enquiry, School Strength, Attendance &amp; B&amp;U Fee Management</p>
+        </div>
+
+        <!-- Inline SVG Graphical Illustration -->
+        <div class="login-graphic" aria-hidden="true">
+          <svg viewBox="0 0 320 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="14" width="304" height="96" rx="14" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.16)" />
+            <rect x="24" y="64" width="22" height="32" rx="5" fill="#fbbf24" opacity="0.9" />
+            <rect x="54" y="48" width="22" height="48" rx="5" fill="#60a5fa" opacity="0.9" />
+            <rect x="84" y="34" width="22" height="62" rx="5" fill="#34d399" opacity="0.9" />
+            <rect x="114" y="54" width="22" height="42" rx="5" fill="#93c5fd" opacity="0.85" />
+            <rect x="144" y="28" width="22" height="68" rx="5" fill="#fbbf24" />
+            <path d="M188 76 C208 52, 224 62, 246 40 C262 24, 278 32, 296 22" stroke="#34d399" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="188" cy="76" r="4.5" fill="#34d399" />
+            <circle cx="246" cy="40" r="4.5" fill="#fbbf24" />
+            <circle cx="296" cy="22" r="4.5" fill="#60a5fa" />
+            <rect x="186" y="88" width="110" height="8" rx="4" fill="rgba(255,255,255,0.18)" />
+          </svg>
+        </div>
+
+        <div class="login-feature-list">
+          <div class="login-feature-pill"><span class="lfp-dot" style="background:#fbbf24"></span>3-Year Strength &amp; Admissions</div>
+          <div class="login-feature-pill"><span class="lfp-dot" style="background:#34d399"></span>Mirror Note &amp; Hostel Attendance</div>
+          <div class="login-feature-pill"><span class="lfp-dot" style="background:#60a5fa"></span>B&amp;U Fee Student Calculator</div>
+        </div>
       </div>
 
-      <form id="loginForm" class="login-form">
-        <div class="form-group">
-          <label for="loginUsername">Username</label>
-          <input type="text" id="loginUsername" class="input" placeholder="Enter username (admin or staff)" required autocomplete="username" />
+      <!-- Clean Right Form Panel -->
+      <div class="login-panel">
+        <div class="login-panel-head">
+          <h2>Sign In</h2>
+          <p>Select your portal user below and enter credentials</p>
         </div>
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" class="input" placeholder="Enter password" required autocomplete="current-password" />
-        </div>
-        <div id="loginError" class="login-error" hidden></div>
-        <button type="submit" class="btn btn-primary login-btn">Sign In</button>
-      </form>
 
-      <div class="login-hints">
-        <div class="login-hints-title">Default Accounts</div>
-        <div class="login-hint-row">
-          <span><strong>Admin</strong> (All Access): <code>admin</code> / <code>admin123</code></span>
-          <button type="button" class="btn btn-sm btn-outline" id="btnFillAdmin">Use Admin</button>
-        </div>
-        <div class="login-hint-row">
-          <span><strong>Staff</strong> (Admission Enquiry): <code>staff</code> / <code>staff123</code></span>
-          <button type="button" class="btn btn-sm btn-outline" id="btnFillStaff">Use Staff</button>
-        </div>
-        <div class="login-hint-row">
-          <span><strong>Mirror Note</strong> (Class Attendance): <code>mirror</code> / <code>mirror123</code></span>
-          <button type="button" class="btn btn-sm btn-outline" id="btnFillMirror">Use Mirror</button>
-        </div>
-        <div class="login-hint-row">
-          <span><strong>Hostel</strong> (Hostel Attendance): <code>hostel</code> / <code>hostel123</code></span>
-          <button type="button" class="btn btn-sm btn-outline" id="btnFillHostel">Use Hostel</button>
-        </div>
-        <div class="login-hint-row">
-          <span><strong>B&amp;U Fee</strong> (Shoe, ID Card, Uniform): <code>bufee</code> / <code>bufee123</code></span>
-          <button type="button" class="btn btn-sm btn-outline" id="btnFillBufee">Use B&amp;U Fee</button>
-        </div>
+        <form id="loginForm" class="login-form">
+          <div class="form-group">
+            <label for="loginRoleSelect">Select User / Portal</label>
+            <select id="loginRoleSelect" class="input login-select">
+              <option value="">-- Select Role (or type custom username) --</option>
+              <option value="admin">Admin — All Access (admin)</option>
+              <option value="staff">Staff — Admission Enquiry (staff)</option>
+              <option value="mirror">Mirror Note — Class Attendance (mirror)</option>
+              <option value="hostel">Hostel — Hostel Attendance (hostel)</option>
+              <option value="bufee">B&amp;U Fee — Student Calculator (bufee)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="loginUsername">Username</label>
+            <input type="text" id="loginUsername" class="input" placeholder="Enter username" required autocomplete="username" />
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="pwd-input-wrap">
+              <input type="password" id="loginPassword" class="input" placeholder="Enter password" required autocomplete="current-password" />
+              <button type="button" class="pwd-toggle-btn" id="btnTogglePwd" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div id="loginError" class="login-error" hidden></div>
+          <button type="submit" class="btn btn-primary login-btn">Sign In to Portal</button>
+        </form>
       </div>
     </div>
   </div>
