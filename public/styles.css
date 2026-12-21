@@ -1063,23 +1063,26 @@ body {
 
 @media (max-width: 768px) {
   .login-screen {
-    padding: 14px;
+    padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+    align-items: center;
   }
 
   .login-shell {
     grid-template-columns: 1fr;
     max-width: 440px;
-    border-radius: 16px;
+    border-radius: 20px;
+    box-shadow: 0 22px 54px rgba(2, 6, 23, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.2);
   }
 
   .login-hero {
-    padding: 28px 18px;
-    min-height: 240px;
+    padding: 28px 18px 22px;
+    min-height: 225px;
+    justify-content: center;
   }
 
   .login-logo-emblem svg {
-    width: 78px;
-    height: 78px;
+    width: 88px;
+    height: 88px;
   }
 
   .login-school-title {
@@ -1087,7 +1090,17 @@ body {
   }
 
   .login-panel {
-    padding: 22px 18px;
+    padding: 24px 20px 26px;
+  }
+
+  .login-form .input {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .login-btn {
+    min-height: 48px;
+    font-size: 15.5px;
   }
 }
 

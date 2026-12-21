@@ -1,13 +1,13 @@
 {
-  "name": "MVM Admission Enquiry & School Strength",
-  "short_name": "MVM Strength",
-  "description": "Maharishi Vidya Mandir Admission Enquiry, TC & School Strength Portal",
+  "name": "Maharishi Vidya Mandir Portal",
+  "short_name": "MVM Portal",
+  "description": "Maharishi Vidya Mandir Admission Enquiry, Strength, Attendance, B&U Fee & Mess Portal",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0f2557",
-  "theme_color": "#0f2557",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
   "icons": [
     {
       "src": "/icons/icon-192.png",
