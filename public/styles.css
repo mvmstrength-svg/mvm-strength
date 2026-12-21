@@ -1,12 +1,12 @@
 :root {
-  --bg: #f4f6f9;
+  --bg: #f1f5f4;
   --surface: #ffffff;
-  --text: #1e293b;
+  --text: #0f172a;
   --muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #1e3a8a;
-  --primary-hover: #1d4ed8;
-  --accent: #ea580c;
+  --border: #dce5e3;
+  --primary: #0f766e;
+  --primary-hover: #0d9488;
+  --accent: #d97706;
   --peach: #fce1cc;
   --blue-tint: #dbeafe;
   --grey-head: #cbd5e1;
@@ -17,8 +17,8 @@
   --warn-bg: #fef3c7;
   --danger: #b91c1c;
   --danger-bg: #fee2e2;
-  --radius: 10px;
-  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(6, 78, 59, 0.06), 0 6px 16px rgba(15, 23, 42, 0.04);
 }
 
 * {
@@ -42,7 +42,7 @@ body {
 
 /* Topbar */
 .topbar {
-  background: #0f2557;
+  background: linear-gradient(135deg, #022c22 0%, #065f46 65%, #0f766e 100%);
   color: #fff;
   padding: 10px 18px;
   display: flex;
@@ -50,7 +50,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 4px 14px rgba(2, 44, 34, 0.22);
 }
 
 .brand {
@@ -63,14 +63,15 @@ body {
 .brand-crest {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f97316, #fbbf24);
-  color: #0f2557;
-  font-weight: 800;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fcd34d, #f59e0b);
+  color: #022c22;
+  font-weight: 900;
   font-size: 12px;
   display: grid;
   place-items: center;
   letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
 }
 
 .brand h1 {
@@ -1841,8 +1842,8 @@ body {
 
 /* Admission Sub-Navigation Bar */
 .sub-nav-bar {
-  background: #e2e8f0;
-  border-bottom: 1px solid #cbd5e1;
+  background: #e6f0ee;
+  border-bottom: 1px solid #cce0dc;
   padding: 8px 20px;
 }
 
