@@ -62,6 +62,30 @@ function getDefaultUsers() {
       role: 'staff',
       passwordHash: hashPassword('staff123'),
       createdAt: new Date().toISOString()
+    },
+    {
+      id: 'usr-mirror',
+      username: 'mirror',
+      name: 'Mirror Attendance',
+      role: 'mirror',
+      passwordHash: hashPassword('mirror123'),
+      createdAt: new Date().toISOString()
+    },
+    {
+      id: 'usr-hostel',
+      username: 'hostel',
+      name: 'Hostel Warden',
+      role: 'hostel',
+      passwordHash: hashPassword('hostel123'),
+      createdAt: new Date().toISOString()
+    },
+    {
+      id: 'usr-bufee',
+      username: 'bufee',
+      name: 'B&U Fee Staff',
+      role: 'bufee',
+      passwordHash: hashPassword('bufee123'),
+      createdAt: new Date().toISOString()
     }
   ];
 }
@@ -207,6 +231,13 @@ function migrateDataStructure(data) {
   if (!Array.isArray(data.users) || data.users.length === 0) {
     data.users = getDefaultUsers();
     changed = true;
+  } else {
+    for (const defU of getDefaultUsers()) {
+      if (!data.users.some(u => u.username.toLowerCase() === defU.username)) {
+        data.users.push(defU);
+        changed = true;
+      }
+    }
   }
   if (!Array.isArray(data.tcs)) {
     data.tcs = [];
@@ -305,6 +336,31 @@ function migrateDataStructure(data) {
   }
   if (!data.mirrorNotes || typeof data.mirrorNotes !== 'object') {
     data.mirrorNotes = {};
+    changed = true;
+  }
+  if (!Array.isArray(data.hostelRooms) || data.hostelRooms.length === 0) {
+    data.hostelRooms = ['Room 1'];
+    changed = true;
+  }
+  if (!data.hostelRoomMap || typeof data.hostelRoomMap !== 'object') {
+    data.hostelRoomMap = {};
+    for (const stu of (data.students || [])) {
+      if (stu.boarding === 'Hostel') {
+        data.hostelRoomMap[stu.id] = 'Room 1';
+      }
+    }
+    changed = true;
+  } else {
+    // Ensure any Hostel student without a room is placed in Room 1
+    for (const stu of (data.students || [])) {
+      if (stu.boarding === 'Hostel' && !data.hostelRoomMap[stu.id]) {
+        data.hostelRoomMap[stu.id] = 'Room 1';
+        changed = true;
+      }
+    }
+  }
+  if (!data.hostelAttendance || typeof data.hostelAttendance !== 'object') {
+    data.hostelAttendance = {};
     changed = true;
   }
   return changed;

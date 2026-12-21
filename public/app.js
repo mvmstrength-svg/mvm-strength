@@ -13,6 +13,7 @@ let state = {
   buRates: [],
   buSelections: {},
   mirror: { students: [], absentees: new Set(), record: null },
+  hostel: { rooms: ['Room 1'], room: 'Room 1', students: [], absentees: new Set(), record: null },
   cycles: [],
   activeCycleId: '26-27_27-28',
   strength: null
@@ -46,6 +47,7 @@ function isAdmin() {
 
 let liveEventSource = null;
 const ADMISSION_TABS = new Set(['enquiries', 'tc', 'strength', 'students']);
+const ATTENDANCE_TABS = new Set(['mirrornote', 'hostel']);
 
 function disconnectLiveSync() {
   if (liveEventSource) {
@@ -90,6 +92,7 @@ function refreshActiveTab() {
   if (tabName === 'students') loadStudents();
   if (tabName === 'bufee') loadBuFee();
   if (tabName === 'mirrornote') loadMirrorNote();
+  if (tabName === 'hostel') loadHostel();
 }
 
 function showLoginScreen() {
@@ -100,24 +103,34 @@ function showLoginScreen() {
 }
 
 function applyRoleUI() {
-  const admin = isAdmin();
+  const role = state.user.role;
+  const admin = role === 'admin';
   const badge = document.getElementById('currentUserBadge');
   badge.innerHTML = `
     <span>${escapeHtml(state.user.name)}</span>
-    <span class="role-tag ${admin ? 'role-admin' : 'role-staff'}">${escapeHtml(state.user.role)}</span>
+    <span class="role-tag ${admin ? 'role-admin' : 'role-staff'}">${escapeHtml(role)}</span>
   `;
   document.getElementById('btnManageUsers').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
+  document.getElementById('btnQuickNewEnquiry').style.display = (admin || role === 'staff') ? 'inline-flex' : 'none';
 
-  // Staff only sees Admission -> Admission Enquiry; Admin sees all tabs
+  // Strict per-role visibility
   document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="bufee"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="mirrornote"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="admission"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="bufee"]').style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="attendance"]').style.display = (admin || role === 'mirror' || role === 'hostel') ? 'inline-block' : 'none';
+
+  // Admission sub-tabs
+  document.querySelector('.sub-nav-tab[data-tab="enquiries"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
   document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
+
+  // Attendance sub-tabs
+  document.querySelector('.sub-nav-tab[data-tab="mirrornote"]').style.display = (admin || role === 'mirror') ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="hostel"]').style.display = (admin || role === 'hostel') ? 'inline-block' : 'none';
 }
 
 function showAppShell(user) {
@@ -126,7 +139,14 @@ function showAppShell(user) {
   document.getElementById('appShell').style.display = 'flex';
   applyRoleUI();
   connectLiveSync();
-  switchTab(isAdmin() ? 'dashboard' : 'enquiries');
+  const roleDefaultTab = {
+    admin: 'dashboard',
+    staff: 'enquiries',
+    mirror: 'mirrornote',
+    hostel: 'hostel',
+    bufee: 'bufee'
+  };
+  switchTab(roleDefaultTab[user.role] || 'enquiries');
 }
 
 function escapeHtml(str) {
@@ -157,7 +177,8 @@ function populateGradeSelects() {
     document.getElementById('stuFilterGrade'),
     document.getElementById('stuGrade'),
     document.getElementById('buStuFilterGrade'),
-    document.getElementById('mnGrade')
+    document.getElementById('mnGrade'),
+    document.getElementById('hsStuGrade')
   ];
   for (const g of GRADES) {
     targets.forEach(sel => {
@@ -189,18 +210,23 @@ function switchTab(tabName) {
   if (tabName === 'admission') {
     tabName = state.lastAdmissionTab || 'enquiries';
   }
-  const inAdmission = ADMISSION_TABS.has(tabName);
-  if (inAdmission) {
-    state.lastAdmissionTab = tabName;
+  if (tabName === 'attendance') {
+    tabName = state.lastAttendanceTab || (state.user?.role === 'hostel' ? 'hostel' : 'mirrornote');
   }
+  const inAdmission = ADMISSION_TABS.has(tabName);
+  const inAttendance = ATTENDANCE_TABS.has(tabName);
+  if (inAdmission) state.lastAdmissionTab = tabName;
+  if (inAttendance) state.lastAttendanceTab = tabName;
 
   document.querySelectorAll('.nav-tab').forEach(btn => {
-    const isMatch = btn.dataset.tab === tabName || (inAdmission && btn.dataset.tab === 'admission');
+    const isMatch = btn.dataset.tab === tabName
+      || (inAdmission && btn.dataset.tab === 'admission')
+      || (inAttendance && btn.dataset.tab === 'attendance');
     btn.classList.toggle('active', isMatch);
   });
 
-  const subBar = document.getElementById('admissionSubBar');
-  subBar.style.display = inAdmission ? 'block' : 'none';
+  document.getElementById('admissionSubBar').style.display = inAdmission ? 'block' : 'none';
+  document.getElementById('attendanceSubBar').style.display = inAttendance ? 'block' : 'none';
   document.querySelectorAll('.sub-nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
@@ -215,6 +241,7 @@ function switchTab(tabName) {
   if (tabName === 'students') loadStudents();
   if (tabName === 'bufee') loadBuFee();
   if (tabName === 'mirrornote') loadMirrorNote();
+  if (tabName === 'hostel') loadHostel();
 }
 
 // DASHBOARD
@@ -296,8 +323,10 @@ async function loadDashboard() {
     document.getElementById('dashMorningList').innerHTML = renderSessionList(attendanceSummary.morning);
     document.getElementById('dashAfternoonList').innerHTML = renderSessionList(attendanceSummary.afternoon);
 
-    // 3+ Days Continuous Leave Alert
-    const cl = attendanceSummary.continuousLeave || [];
+    // 3+ Days Continuous Leave Alert (Mirror Note + Hostel)
+    const mirrorCl = (attendanceSummary.continuousLeave || []).map(c => ({ ...c, source: 'Class' }));
+    const hostelCl = (attendanceSummary.hostelContinuousLeave || []).map(c => ({ ...c, source: `Hostel • ${c.room || 'Room 1'}` }));
+    const cl = [...mirrorCl, ...hostelCl];
     document.getElementById('continuousLeaveBadge').textContent = `${cl.length} Student${cl.length === 1 ? '' : 's'}`;
     document.getElementById('continuousLeaveList').innerHTML = cl.length
       ? `<div class="cl-grid">${cl.map(c => `
@@ -306,7 +335,10 @@ async function loadDashboard() {
               <strong>${escapeHtml(c.name)}</strong>
               <span class="badge badge-confirm">${c.streakDays} Days</span>
             </div>
-            <div style="font-size:12px;color:#475569;margin-top:2px;">Class ${escapeHtml(c.grade)} ${escapeHtml(c.section)}${c.emisNo ? ` • ${escapeHtml(c.emisNo)}` : ''}</div>
+            <div style="font-size:12px;color:#475569;margin-top:2px;">
+              <span class="badge ${c.source.startsWith('Hostel') ? 'badge-followup' : 'badge-muted'}" style="margin-right:4px;">${escapeHtml(c.source)}</span>
+              Class ${escapeHtml(c.grade)} ${escapeHtml(c.section)}${c.emisNo ? ` • ${escapeHtml(c.emisNo)}` : ''}
+            </div>
             <div style="font-size:11.5px;color:#991b1b;margin-top:4px;">Dates: ${c.dates.join(', ')}</div>
           </div>
         `).join('')}</div>`
@@ -1342,8 +1374,9 @@ function renderBuRatesTable() {
     `;
   }).join('');
 
+  const canEditRates = isAdmin() || (state.user && state.user.role === 'bufee');
   tbody.querySelectorAll('.bu-rate-inp').forEach(inp => {
-    inp.disabled = !isAdmin();
+    inp.disabled = !canEditRates;
     inp.addEventListener('input', () => {
       const tr = inp.closest('tr');
       const grade = tr.dataset.grade;
@@ -1525,7 +1558,8 @@ function exportBuCalcCsv() {
 async function loadMirrorNote() {
   const dateEl = document.getElementById('mnDate');
   const gradeEl = document.getElementById('mnGrade');
-  if (!dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+  // Date is locked to today's system date
+  dateEl.value = new Date().toISOString().slice(0, 10);
   if (!gradeEl.value) gradeEl.value = 'I';
 
   const date = dateEl.value;
@@ -1631,6 +1665,188 @@ function exportMirrorNoteCsv() {
   downloadCsv(`mirror_note_${date}_${session}_${grade}_${section}.csv`, [header, ...rows]);
 }
 
+// HOSTEL ATTENDANCE & ROOM MANAGEMENT
+async function loadHostel() {
+  const dateEl = document.getElementById('hsDate');
+  dateEl.value = new Date().toISOString().slice(0, 10);
+  const session = document.getElementById('hsSession').value;
+  const roomSel = document.getElementById('hsRoom');
+  const selectedRoom = roomSel.value || state.hostel.room || 'Room 1';
+
+  const data = await api(`/api/hostel?session=${encodeURIComponent(session)}&room=${encodeURIComponent(selectedRoom)}`);
+  state.hostel.rooms = data.rooms || ['Room 1'];
+  state.hostel.room = data.room || 'Room 1';
+  state.hostel.students = data.students || [];
+  state.hostel.record = data.record || null;
+  state.hostel.absentees = new Set((data.record && data.record.absentees) || []);
+
+  roomSel.innerHTML = state.hostel.rooms.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+  roomSel.value = state.hostel.room;
+
+  const modalRoomSel = document.getElementById('hsStuRoom');
+  if (modalRoomSel) {
+    modalRoomSel.innerHTML = state.hostel.rooms.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+    modalRoomSel.value = state.hostel.room;
+  }
+
+  renderHostelTable();
+}
+
+function updateHostelSummary() {
+  const total = state.hostel.students.length;
+  const absent = state.hostel.absentees.size;
+  const present = Math.max(0, total - absent);
+  document.getElementById('hsPresentBadge').textContent = `Present: ${present}`;
+  document.getElementById('hsAbsentBadge').textContent = `Absent: ${absent}`;
+  document.getElementById('hsTotalBadge').textContent = `Total: ${total}`;
+}
+
+function renderHostelTable() {
+  const list = state.hostel.students;
+  const rec = state.hostel.record;
+  document.getElementById('hsSavedInfo').textContent = rec
+    ? `Saved by ${rec.savedBy} (${rec.session})`
+    : 'Not saved yet — all defaulted to Present';
+
+  const tbody = document.getElementById('hostelTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:#64748b;">No students in ${escapeHtml(state.hostel.room)}. Use Swap Room or + Add Student.</td></tr>`;
+    updateHostelSummary();
+    return;
+  }
+
+  tbody.innerHTML = list.map((s, idx) => {
+    const isAbsent = state.hostel.absentees.has(s.id);
+    const radioName = `hs_att_${s.id}`;
+    return `
+      <tr>
+        <td data-label="S.No"><strong>${idx + 1}</strong></td>
+        <td data-label="EMIS No."><code>${escapeHtml(s.emisNo || '—')}</code></td>
+        <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong></td>
+        <td data-label="Class">${escapeHtml(s.grade)} ${escapeHtml(s.section)}</td>
+        <td data-label="Room (Swap)">
+          <select class="input select-sm hs-swap-select" data-sid="${escapeHtml(s.id)}" style="min-width:110px;padding:4px 8px;">
+            ${state.hostel.rooms.map(r => `<option value="${escapeHtml(r)}" ${r === state.hostel.room ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
+          </select>
+        </td>
+        <td data-label="Attendance">
+          <div class="att-group">
+            <label class="att-pill att-pill-p">
+              <input type="radio" name="${escapeHtml(radioName)}" value="P" class="hs-att-radio" data-sid="${escapeHtml(s.id)}" ${!isAbsent ? 'checked' : ''} />
+              Present
+            </label>
+            <label class="att-pill att-pill-a">
+              <input type="radio" name="${escapeHtml(radioName)}" value="A" class="hs-att-radio" data-sid="${escapeHtml(s.id)}" ${isAbsent ? 'checked' : ''} />
+              Absent
+            </label>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  updateHostelSummary();
+
+  tbody.querySelectorAll('.hs-att-radio').forEach(r => {
+    r.addEventListener('change', () => {
+      if (r.value === 'A') state.hostel.absentees.add(r.dataset.sid);
+      else state.hostel.absentees.delete(r.dataset.sid);
+      updateHostelSummary();
+    });
+  });
+
+  tbody.querySelectorAll('.hs-swap-select').forEach(sel => {
+    sel.addEventListener('change', async () => {
+      const targetRoom = sel.value;
+      const sid = sel.dataset.sid;
+      await api('/api/hostel/swap', {
+        method: 'PUT',
+        body: JSON.stringify({ studentId: sid, targetRoom })
+      });
+      showToast(`Moved student to ${targetRoom}`);
+      await loadHostel();
+    });
+  });
+}
+
+async function createHostelRoom() {
+  const suggested = `Room ${state.hostel.rooms.length + 1}`;
+  const name = prompt('Enter new Hostel Room name:', suggested);
+  if (!name || !name.trim()) return;
+  try {
+    const res = await api('/api/hostel/rooms', {
+      method: 'POST',
+      body: JSON.stringify({ name: name.trim() })
+    });
+    state.hostel.rooms = res.rooms;
+    state.hostel.room = res.room;
+    document.getElementById('hsRoom').innerHTML = res.rooms.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+    document.getElementById('hsRoom').value = res.room;
+    showToast(`Created ${res.room}`);
+    await loadHostel();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+function openAddHostelStudentModal() {
+  document.getElementById('hostelStudentForm').reset();
+  const modalRoomSel = document.getElementById('hsStuRoom');
+  modalRoomSel.innerHTML = state.hostel.rooms.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+  modalRoomSel.value = state.hostel.room;
+  document.getElementById('hostelStudentModal').classList.add('open');
+}
+
+function closeAddHostelStudentModal() {
+  document.getElementById('hostelStudentModal').classList.remove('open');
+}
+
+async function saveHostelStudentForm(ev) {
+  ev.preventDefault();
+  const payload = {
+    name: document.getElementById('hsStuName').value.trim(),
+    emisNo: document.getElementById('hsStuEmis').value.trim(),
+    grade: document.getElementById('hsStuGrade').value,
+    section: document.getElementById('hsStuSection').value,
+    gender: document.getElementById('hsStuGender').value,
+    room: document.getElementById('hsStuRoom').value
+  };
+  await api('/api/hostel/students', {
+    method: 'POST',
+    body: JSON.stringify(payload)
+  });
+  showToast(`Added ${payload.name} to ${payload.room}`);
+  closeAddHostelStudentModal();
+  await loadHostel();
+}
+
+async function saveHostelAttendance() {
+  const payload = {
+    session: document.getElementById('hsSession').value,
+    room: document.getElementById('hsRoom').value,
+    absentees: Array.from(state.hostel.absentees)
+  };
+  const res = await api('/api/hostel/attendance', {
+    method: 'PUT',
+    body: JSON.stringify(payload)
+  });
+  state.hostel.record = res.record;
+  renderHostelTable();
+  showToast(`Hostel attendance saved (${payload.room} ${payload.session}: ${res.record.presentCount} P, ${res.record.absentCount} A)`);
+}
+
+function exportHostelCsv() {
+  const date = document.getElementById('hsDate').value;
+  const session = document.getElementById('hsSession').value;
+  const room = document.getElementById('hsRoom').value;
+  const header = ['Date', 'Session', 'Room', 'S.No', 'EMIS No', 'Student Name', 'Class', 'Section', 'Status'];
+  const rows = state.hostel.students.map((s, idx) => [
+    date, session, room, idx + 1, s.emisNo || '', s.name, s.grade, s.section,
+    state.hostel.absentees.has(s.id) ? 'Absent' : 'Present'
+  ]);
+  downloadCsv(`hostel_${date}_${session}_${room}.csv`, [header, ...rows]);
+}
+
 // USER MANAGEMENT (Admin)
 async function openUsersModal() {
   document.getElementById('usersModal').classList.add('open');
@@ -1684,6 +1900,18 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnFillStaff').addEventListener('click', () => {
     document.getElementById('loginUsername').value = 'staff';
     document.getElementById('loginPassword').value = 'staff123';
+  });
+  document.getElementById('btnFillMirror').addEventListener('click', () => {
+    document.getElementById('loginUsername').value = 'mirror';
+    document.getElementById('loginPassword').value = 'mirror123';
+  });
+  document.getElementById('btnFillHostel').addEventListener('click', () => {
+    document.getElementById('loginUsername').value = 'hostel';
+    document.getElementById('loginPassword').value = 'hostel123';
+  });
+  document.getElementById('btnFillBufee').addEventListener('click', () => {
+    document.getElementById('loginUsername').value = 'bufee';
+    document.getElementById('loginPassword').value = 'bufee123';
   });
 
   document.getElementById('loginForm').addEventListener('submit', async (e) => {
@@ -1822,11 +2050,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Mirror Note listeners
-  ['mnDate', 'mnSession', 'mnGrade', 'mnSection'].forEach(id => {
+  ['mnSession', 'mnGrade', 'mnSection'].forEach(id => {
     document.getElementById(id).addEventListener('change', loadMirrorNote);
   });
   document.getElementById('btnSaveMirror').addEventListener('click', saveMirrorNote);
   document.getElementById('btnExportMirror').addEventListener('click', exportMirrorNoteCsv);
+
+  // Hostel Attendance listeners
+  ['hsSession', 'hsRoom'].forEach(id => {
+    document.getElementById(id).addEventListener('change', loadHostel);
+  });
+  document.getElementById('btnCreateRoom').addEventListener('click', createHostelRoom);
+  document.getElementById('btnAddHostelStudent').addEventListener('click', openAddHostelStudentModal);
+  document.getElementById('btnCloseHostelStuModal').addEventListener('click', closeAddHostelStudentModal);
+  document.getElementById('btnCancelHostelStuModal').addEventListener('click', closeAddHostelStudentModal);
+  document.getElementById('hostelStudentForm').addEventListener('submit', saveHostelStudentForm);
+  document.getElementById('btnSaveHostel').addEventListener('click', saveHostelAttendance);
+  document.getElementById('btnExportHostel').addEventListener('click', exportHostelCsv);
   document.getElementById('dashAttDate').addEventListener('change', loadDashboard);
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');

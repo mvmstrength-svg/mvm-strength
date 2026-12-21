@@ -200,7 +200,7 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    if (pathname === '/api/events' && req.method === 'GET') {
+      if (pathname === '/api/events' && req.method === 'GET') {
       res.writeHead(200, {
         'Content-Type': 'text/event-stream',
         'Cache-Control': 'no-cache',
@@ -212,6 +212,24 @@ const server = http.createServer(async (req, res) => {
         sseClients.delete(res);
       });
       return;
+    }
+
+    // Role-based API isolation
+    const VALID_ROLES = new Set(['admin', 'staff', 'mirror', 'hostel', 'bufee']);
+    if (pathname.startsWith('/api/') && !pathname.startsWith('/api/auth/')) {
+      const r = currentUser.role;
+      if (r === 'staff' && !pathname.startsWith('/api/enquiries')) {
+        return sendJson(res, 403, { error: 'Staff login only has access to Admission Enquiry' });
+      }
+      if (r === 'mirror' && !pathname.startsWith('/api/mirror-note')) {
+        return sendJson(res, 403, { error: 'Mirror login only has access to Mirror Note Attendance' });
+      }
+      if (r === 'hostel' && !pathname.startsWith('/api/hostel')) {
+        return sendJson(res, 403, { error: 'Hostel login only has access to Hostel Attendance' });
+      }
+      if (r === 'bufee' && !pathname.startsWith('/api/bu-fee')) {
+        return sendJson(res, 403, { error: 'B&U Fee login only has access to B&U Fee Calculator' });
+      }
     }
 
     if (pathname === '/api/dashboard' && req.method === 'GET') {
@@ -294,40 +312,64 @@ const server = http.createServer(async (req, res) => {
       morningList.sort(sortByClass);
       afternoonList.sort(sortByClass);
 
-      // Detect 3+ consecutive calendar days leave
-      const continuousLeave = [];
-      for (const [sid, dateSet] of absentDatesByStudent.entries()) {
-        const sortedDates = Array.from(dateSet).sort();
-        if (sortedDates.length < 3) continue;
-        let streak = [sortedDates[0]];
-        let maxStreak = [];
-        for (let i = 1; i < sortedDates.length; i++) {
-          const prev = new Date(sortedDates[i - 1] + 'T00:00:00Z');
-          const curr = new Date(sortedDates[i] + 'T00:00:00Z');
-          const diffDays = Math.round((curr - prev) / 86400000);
-          if (diffDays === 1) {
-            streak.push(sortedDates[i]);
-          } else {
-            if (streak.length >= 3 && streak.length >= maxStreak.length) maxStreak = [...streak];
-            streak = [sortedDates[i]];
+      // Detect 3+ consecutive calendar days leave (Mirror Note + Hostel)
+      function detectContinuousLeave(absentMap, isHostel) {
+        const out = [];
+        for (const [sid, dateSet] of absentMap.entries()) {
+          const sortedDates = Array.from(dateSet).sort();
+          if (sortedDates.length < 3) continue;
+          let streak = [sortedDates[0]];
+          let maxStreak = [];
+          for (let i = 1; i < sortedDates.length; i++) {
+            const prev = new Date(sortedDates[i - 1] + 'T00:00:00Z');
+            const curr = new Date(sortedDates[i] + 'T00:00:00Z');
+            const diffDays = Math.round((curr - prev) / 86400000);
+            if (diffDays === 1) {
+              streak.push(sortedDates[i]);
+            } else {
+              if (streak.length >= 3 && streak.length >= maxStreak.length) maxStreak = [...streak];
+              streak = [sortedDates[i]];
+            }
+          }
+          if (streak.length >= 3 && streak.length >= maxStreak.length) maxStreak = [...streak];
+          if (maxStreak.length >= 3) {
+            const st = studentMap.get(sid);
+            if (st) {
+              out.push({
+                id: st.id,
+                name: st.name,
+                emisNo: st.emisNo || '',
+                grade: st.grade,
+                section: st.section,
+                room: isHostel ? ((data.hostelRoomMap && data.hostelRoomMap[st.id]) || 'Room 1') : '',
+                streakDays: maxStreak.length,
+                dates: maxStreak
+              });
+            }
           }
         }
-        if (streak.length >= 3 && streak.length >= maxStreak.length) maxStreak = [...streak];
-        if (maxStreak.length >= 3) {
-          const st = studentMap.get(sid);
-          if (st) {
-            continuousLeave.push({
-              id: st.id,
-              name: st.name,
-              emisNo: st.emisNo || '',
-              grade: st.grade,
-              section: st.section,
-              streakDays: maxStreak.length,
-              dates: maxStreak
-            });
-          }
+        return out;
+      }
+
+      const continuousLeave = detectContinuousLeave(absentDatesByStudent, false);
+
+      // Hostel continuous leave & today's hostel absentees
+      const hostelAbsentDates = new Map();
+      let hostelMorningAbsent = 0;
+      let hostelAfternoonAbsent = 0;
+      for (const rec of Object.values(data.hostelAttendance || {})) {
+        if (!rec || !rec.date) continue;
+        const absIds = Array.isArray(rec.absentees) ? rec.absentees : [];
+        for (const sid of absIds) {
+          if (!hostelAbsentDates.has(sid)) hostelAbsentDates.set(sid, new Set());
+          hostelAbsentDates.get(sid).add(rec.date);
+        }
+        if (rec.date === attDate) {
+          if (rec.session === 'Afternoon') hostelAfternoonAbsent += absIds.length;
+          else hostelMorningAbsent += absIds.length;
         }
       }
+      const hostelContinuousLeave = detectContinuousLeave(hostelAbsentDates, true);
 
       return sendJson(res, 200, {
         settings: data.settings,
@@ -341,7 +383,10 @@ const server = http.createServer(async (req, res) => {
           afternoonTotalAbsent,
           morning: morningList,
           afternoon: afternoonList,
-          continuousLeave
+          continuousLeave,
+          hostelContinuousLeave,
+          hostelMorningAbsent,
+          hostelAfternoonAbsent
         },
         enquiryStats: {
           total: enquiries.length,
@@ -728,8 +773,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/bu-fee/items' && req.method === 'POST') {
-      if (currentUser.role !== 'admin') {
-        return sendJson(res, 403, { error: 'Admin access required' });
+      if (currentUser.role !== 'admin' && currentUser.role !== 'bufee') {
+        return sendJson(res, 403, { error: 'Admin or B&U Fee access required' });
       }
       const body = await parseBody(req);
       const label = String(body.label || '').trim();
@@ -754,8 +799,8 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/bu-fee/rates' && req.method === 'PUT') {
-      if (currentUser.role !== 'admin') {
-        return sendJson(res, 403, { error: 'Admin access required to update B&U rates' });
+      if (currentUser.role !== 'admin' && currentUser.role !== 'bufee') {
+        return sendJson(res, 403, { error: 'Admin or B&U Fee access required to update B&U rates' });
       }
       const body = await parseBody(req);
       const data = readData();
@@ -818,7 +863,8 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/mirror-note' && req.method === 'PUT') {
       const body = await parseBody(req);
-      const date = String(body.date || new Date().toISOString().slice(0, 10));
+      // Date is locked to today's system date
+      const date = new Date().toISOString().slice(0, 10);
       const session = body.session === 'Afternoon' ? 'Afternoon' : 'Morning';
       const grade = String(body.grade || '').trim();
       const section = String(body.section || '').trim();
@@ -847,6 +893,112 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, record });
     }
 
+    // Hostel Attendance & Room Management
+    if (pathname === '/api/hostel' && req.method === 'GET') {
+      const date = new Date().toISOString().slice(0, 10);
+      const session = urlObj.searchParams.get('session') === 'Afternoon' ? 'Afternoon' : 'Morning';
+      const data = readData();
+      const rooms = data.hostelRooms || ['Room 1'];
+      const room = rooms.includes(urlObj.searchParams.get('room')) ? urlObj.searchParams.get('room') : rooms[0];
+      const roomMap = data.hostelRoomMap || {};
+      const allHostelStudents = (data.students || []).filter(s => s.boarding === 'Hostel');
+      const students = allHostelStudents.filter(s => (roomMap[s.id] || 'Room 1') === room);
+      const key = `${date}|${session}|${room}`;
+      const record = (data.hostelAttendance && data.hostelAttendance[key]) || null;
+      return sendJson(res, 200, { date, session, rooms, room, students, allHostelStudents, roomMap, record });
+    }
+
+    if (pathname === '/api/hostel/rooms' && req.method === 'POST') {
+      const body = await parseBody(req);
+      const data = readData();
+      data.hostelRooms = data.hostelRooms || ['Room 1'];
+      const roomName = String(body.name || '').trim() || `Room ${data.hostelRooms.length + 1}`;
+      if (data.hostelRooms.includes(roomName)) {
+        return sendJson(res, 400, { error: 'Room already exists' });
+      }
+      data.hostelRooms.push(roomName);
+      await persistAndBroadcast(data);
+      return sendJson(res, 201, { rooms: data.hostelRooms, room: roomName });
+    }
+
+    if (pathname === '/api/hostel/swap' && req.method === 'PUT') {
+      const body = await parseBody(req);
+      const studentId = String(body.studentId || '').trim();
+      const targetRoom = String(body.targetRoom || '').trim();
+      const data = readData();
+      if (!studentId || !(data.hostelRooms || []).includes(targetRoom)) {
+        return sendJson(res, 400, { error: 'Valid student and target room are required' });
+      }
+      data.hostelRoomMap = data.hostelRoomMap || {};
+      data.hostelRoomMap[studentId] = targetRoom;
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { ok: true, roomMap: data.hostelRoomMap });
+    }
+
+    if (pathname === '/api/hostel/students' && req.method === 'POST') {
+      const body = await parseBody(req);
+      const name = String(body.name || '').trim();
+      const emisNo = String(body.emisNo || '').trim();
+      const grade = String(body.grade || '').trim();
+      const section = String(body.section || 'A1').trim();
+      const gender = body.gender === 'GIRL' ? 'GIRL' : 'BOY';
+      const room = String(body.room || 'Room 1').trim();
+      if (!name || !emisNo || !grade) {
+        return sendJson(res, 400, { error: 'Student Name, EMIS No., and Class are compulsory' });
+      }
+      const data = readData();
+      data.students = data.students || [];
+      const sameClass = data.students.filter(s => s.grade === grade && s.section === section);
+      const nextSNo = sameClass.reduce((m, s) => Math.max(m, Number(s.sNo || 0)), 0) + 1;
+      const newStudent = {
+        id: `stu-${Date.now()}`,
+        sNo: nextSNo,
+        emisNo,
+        name,
+        grade,
+        section,
+        gender,
+        boarding: 'Hostel',
+        enteredBy: currentUser.name,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      data.students.push(newStudent);
+      data.hostelRooms = data.hostelRooms || ['Room 1'];
+      if (!data.hostelRooms.includes(room)) data.hostelRooms.push(room);
+      data.hostelRoomMap = data.hostelRoomMap || {};
+      data.hostelRoomMap[newStudent.id] = room;
+      await persistAndBroadcast(data);
+      return sendJson(res, 201, { student: newStudent, room });
+    }
+
+    if (pathname === '/api/hostel/attendance' && req.method === 'PUT') {
+      const body = await parseBody(req);
+      const date = new Date().toISOString().slice(0, 10);
+      const session = body.session === 'Afternoon' ? 'Afternoon' : 'Morning';
+      const room = String(body.room || 'Room 1').trim();
+      const key = `${date}|${session}|${room}`;
+      const data = readData();
+      data.hostelAttendance = data.hostelAttendance || {};
+      const roomMap = data.hostelRoomMap || {};
+      const roomStudents = (data.students || []).filter(s => s.boarding === 'Hostel' && (roomMap[s.id] || 'Room 1') === room);
+      const absentees = Array.isArray(body.absentees) ? body.absentees : [];
+      const record = {
+        date,
+        session,
+        room,
+        absentees,
+        absentCount: absentees.length,
+        presentCount: Math.max(0, roomStudents.length - absentees.length),
+        totalCount: roomStudents.length,
+        savedBy: currentUser.name,
+        savedAt: new Date().toISOString()
+      };
+      data.hostelAttendance[key] = record;
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { ok: true, record });
+    }
+
     // User Management (Admin only)
     if (pathname === '/api/users' && req.method === 'GET') {
       if (currentUser.role !== 'admin') {
@@ -863,7 +1015,7 @@ const server = http.createServer(async (req, res) => {
       const body = await parseBody(req);
       const username = String(body.username || '').trim().toLowerCase();
       const name = String(body.name || '').trim();
-      const role = body.role === 'admin' ? 'admin' : 'staff';
+      const role = VALID_ROLES.has(body.role) ? body.role : 'staff';
       const password = String(body.password || '');
 
       if (!username || !name || password.length < 4) {
@@ -897,7 +1049,7 @@ const server = http.createServer(async (req, res) => {
       if (!user) return sendJson(res, 404, { error: 'User not found' });
 
       if (body.name) user.name = String(body.name).trim();
-      if (body.role === 'admin' || body.role === 'staff') user.role = body.role;
+      if (VALID_ROLES.has(body.role)) user.role = body.role;
       if (body.password && String(body.password).length >= 4) {
         user.passwordHash = hashPassword(String(body.password));
       }

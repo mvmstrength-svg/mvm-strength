@@ -38,12 +38,24 @@
       <div class="login-hints">
         <div class="login-hints-title">Default Accounts</div>
         <div class="login-hint-row">
-          <span><strong>Admin</strong> (Full Access): <code>admin</code> / <code>admin123</code></span>
+          <span><strong>Admin</strong> (All Access): <code>admin</code> / <code>admin123</code></span>
           <button type="button" class="btn btn-sm btn-outline" id="btnFillAdmin">Use Admin</button>
         </div>
         <div class="login-hint-row">
-          <span><strong>Staff</strong> (Enquiry Entry &amp; View): <code>staff</code> / <code>staff123</code></span>
+          <span><strong>Staff</strong> (Admission Enquiry): <code>staff</code> / <code>staff123</code></span>
           <button type="button" class="btn btn-sm btn-outline" id="btnFillStaff">Use Staff</button>
+        </div>
+        <div class="login-hint-row">
+          <span><strong>Mirror Note</strong> (Class Attendance): <code>mirror</code> / <code>mirror123</code></span>
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillMirror">Use Mirror</button>
+        </div>
+        <div class="login-hint-row">
+          <span><strong>Hostel</strong> (Hostel Attendance): <code>hostel</code> / <code>hostel123</code></span>
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillHostel">Use Hostel</button>
+        </div>
+        <div class="login-hint-row">
+          <span><strong>B&amp;U Fee</strong> (Shoe, ID Card, Uniform): <code>bufee</code> / <code>bufee123</code></span>
+          <button type="button" class="btn btn-sm btn-outline" id="btnFillBufee">Use B&amp;U Fee</button>
         </div>
       </div>
     </div>
@@ -64,7 +76,7 @@
         <button class="nav-tab active" data-tab="dashboard" role="tab">Dashboard</button>
         <button class="nav-tab" data-tab="admission" id="navAdmissionGroup" role="tab">Admission</button>
         <button class="nav-tab" data-tab="bufee" role="tab">B&amp;U Fee</button>
-        <button class="nav-tab" data-tab="mirrornote" role="tab">Mirror Note</button>
+        <button class="nav-tab" data-tab="attendance" id="navAttendanceGroup" role="tab">Attendance</button>
       </nav>
 
       <div class="topbar-actions">
@@ -82,6 +94,14 @@
         <button class="sub-nav-tab" data-tab="tc">TC</button>
         <button class="sub-nav-tab" data-tab="strength">School Strength</button>
         <button class="sub-nav-tab" data-tab="students">Student List</button>
+      </div>
+    </div>
+
+    <!-- Attendance Sub-Navigation Bar -->
+    <div id="attendanceSubBar" class="sub-nav-bar no-print" style="display:none;">
+      <div class="sub-nav-inner">
+        <button class="sub-nav-tab active" data-tab="mirrornote">Mirror Note</button>
+        <button class="sub-nav-tab" data-tab="hostel">Hostel Attendance</button>
       </div>
     </div>
 
@@ -446,7 +466,7 @@
         <div class="card">
           <div class="toolbar no-print">
             <div class="toolbar-left">
-              <input type="date" id="mnDate" class="input select-sm" />
+              <input type="date" id="mnDate" class="input select-sm input-locked" readonly />
               <select id="mnSession" class="input select-sm">
                 <option value="Morning">Morning</option>
                 <option value="Afternoon">Afternoon</option>
@@ -481,6 +501,50 @@
                 </tr>
               </thead>
               <tbody id="mirrorTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- HOSTEL ATTENDANCE TAB -->
+      <section id="tab-hostel" class="tab-panel">
+        <div class="card">
+          <div class="toolbar no-print">
+            <div class="toolbar-left">
+              <input type="date" id="hsDate" class="input select-sm input-locked" readonly />
+              <select id="hsSession" class="input select-sm">
+                <option value="Morning">Morning</option>
+                <option value="Afternoon">Afternoon</option>
+              </select>
+              <select id="hsRoom" class="input select-sm"></select>
+              <button class="btn btn-sm btn-outline" id="btnCreateRoom">+ Create Room</button>
+              <button class="btn btn-sm btn-outline" id="btnAddHostelStudent">+ Add Student</button>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportHostel">Export CSV</button>
+              <button class="btn btn-primary" id="btnSaveHostel">Save Attendance</button>
+            </div>
+          </div>
+
+          <div class="mirror-summary-bar">
+            <span class="badge badge-admitted" id="hsPresentBadge">Present: 0</span>
+            <span class="badge badge-confirm" id="hsAbsentBadge">Absent: 0</span>
+            <span class="badge badge-muted" id="hsTotalBadge">Total: 0</span>
+            <span class="badge badge-muted" id="hsSavedInfo" style="margin-left:auto;">Not saved yet for this room/session</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" id="hostelTable">
+              <thead>
+                <tr>
+                  <th>S.No</th>
+                  <th>EMIS No.</th>
+                  <th>Student Name</th>
+                  <th>Class</th>
+                  <th>Room (Swap)</th>
+                  <th>Attendance (Default: Present)</th>
+                </tr>
+              </thead>
+              <tbody id="hostelTbody"></tbody>
             </table>
           </div>
         </div>
@@ -789,6 +853,57 @@
     </div>
   </div>
 
+  <!-- ADD HOSTEL STUDENT MODAL -->
+  <div class="modal-backdrop no-print" id="hostelStudentModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <h2>Add Hostel Student</h2>
+          <p class="modal-sub">Student will be added to the selected Hostel Room</p>
+        </div>
+        <button class="btn-icon" id="btnCloseHostelStuModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="hostelStudentForm" class="modal-body">
+        <div class="form-group">
+          <label for="hsStuName">Student Name *</label>
+          <input type="text" id="hsStuName" class="input" required />
+        </div>
+        <div class="form-group">
+          <label for="hsStuEmis">EMIS No. * (Compulsory)</label>
+          <input type="text" id="hsStuEmis" class="input" required />
+        </div>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label for="hsStuGrade">Class *</label>
+            <select id="hsStuGrade" class="input" required></select>
+          </div>
+          <div class="form-group">
+            <label for="hsStuSection">Section *</label>
+            <select id="hsStuSection" class="input" required>
+              <option value="A1">A1</option>
+              <option value="A2">A2</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="hsStuGender">Gender *</label>
+            <select id="hsStuGender" class="input" required>
+              <option value="BOY">BOY</option>
+              <option value="GIRL">GIRL</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="hsStuRoom">Hostel Room *</label>
+          <select id="hsStuRoom" class="input" required></select>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCancelHostelStuModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- USER MANAGEMENT MODAL (Admin Only) -->
   <div class="modal-backdrop no-print" id="usersModal" aria-hidden="true">
     <div class="modal-dialog" style="max-width: 680px;">
@@ -805,8 +920,11 @@
           <input type="text" id="uUsername" class="input" placeholder="Username" required />
           <input type="password" id="uPassword" class="input" placeholder="Password (min 4 chars)" minlength="4" required />
           <select id="uRole" class="input">
-            <option value="staff">Staff</option>
-            <option value="admin">Admin</option>
+            <option value="staff">Staff (Admission Enquiry)</option>
+            <option value="mirror">Mirror Note Attendance</option>
+            <option value="hostel">Hostel Attendance</option>
+            <option value="bufee">B&amp;U Fee Calculator</option>
+            <option value="admin">Admin (All Access)</option>
           </select>
           <button type="submit" class="btn btn-primary">Add User</button>
         </form>
