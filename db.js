@@ -212,13 +212,15 @@ function migrateDataStructure(data) {
     data.tcs = [];
     changed = true;
   }
-  if (!Array.isArray(data.students) || data.students.length === 0) {
+  data.settings = data.settings || {};
+  if (!Array.isArray(data.students) || data.students.length === 0 || (data.settings.studentsVersion || 0) < 2) {
     const seedPath = path.join(DATA_DIR, 'students_seed.json');
     if (fs.existsSync(seedPath)) {
       data.students = JSON.parse(fs.readFileSync(seedPath, 'utf8'));
     } else {
       data.students = [];
     }
+    data.settings.studentsVersion = 2;
     changed = true;
   }
   if (!Array.isArray(data.strengthCycles) || data.strengthCycles.length === 0) {

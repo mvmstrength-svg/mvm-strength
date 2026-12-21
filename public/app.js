@@ -1127,12 +1127,16 @@ function getFilteredStudents() {
   const q = document.getElementById('stuSearch').value.trim().toLowerCase();
   const grade = document.getElementById('stuFilterGrade').value;
   const section = document.getElementById('stuFilterSection').value;
+  const gender = document.getElementById('stuFilterGender').value;
+  const boarding = document.getElementById('stuFilterBoarding').value;
 
   return state.students.filter(s => {
     if (grade && s.grade !== grade) return false;
     if (section && s.section !== section) return false;
+    if (gender && s.gender !== gender) return false;
+    if (boarding && (s.boarding || 'Day Scholar') !== boarding) return false;
     if (q) {
-      const hay = `${s.name} ${s.emisNo} ${s.grade} ${s.section}`.toLowerCase();
+      const hay = `${s.name} ${s.emisNo} ${s.grade} ${s.section} ${s.gender || ''} ${s.boarding || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1145,11 +1149,17 @@ function renderStudentsTable() {
   const tbody = document.getElementById('studentsTbody');
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:28px;color:#64748b;">No students found.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:28px;color:#64748b;">No students found.</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = list.map(s => `
+  tbody.innerHTML = list.map(s => {
+    const boardingVal = s.boarding === 'Hostel' ? 'Hostel' : 'Day Scholar';
+    const boardingBadge = boardingVal === 'Hostel' ? 'badge-followup' : 'badge-muted';
+    const genderBadge = s.gender === 'BOY'
+      ? '<span class="gender-badge-b">BOY</span>'
+      : (s.gender === 'GIRL' ? '<span class="gender-badge-g">GIRL</span>' : '—');
+    return `
     <tr>
       <td data-label="S.No"><strong>${escapeHtml(s.sNo)}</strong></td>
       <td data-label="EMIS No.">
@@ -1160,12 +1170,15 @@ function renderStudentsTable() {
       <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong></td>
       <td data-label="Class"><strong>${escapeHtml(s.grade)}</strong></td>
       <td data-label="Section">${escapeHtml(s.section)}</td>
+      <td data-label="Gender">${genderBadge}</td>
+      <td data-label="Day Scholar / Hostel"><span class="badge ${boardingBadge}">${boardingVal}</span></td>
       <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
         <button class="btn btn-sm btn-outline" onclick="openEditStudent('${s.id}')">Edit</button>
         ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteStudent('${s.id}')">Delete</button>` : ''}
       </td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 function openNewStudentModal() {
@@ -1176,6 +1189,8 @@ function openNewStudentModal() {
   if (filterGrade) document.getElementById('stuGrade').value = filterGrade;
   const filterSec = document.getElementById('stuFilterSection').value;
   if (filterSec) document.getElementById('stuSection').value = filterSec;
+  document.getElementById('stuGender').value = 'BOY';
+  document.getElementById('stuBoarding').value = 'Day Scholar';
   document.getElementById('studentModal').classList.add('open');
 }
 
@@ -1189,6 +1204,8 @@ window.openEditStudent = function(id) {
   document.getElementById('stuGrade').value = s.grade || 'I';
   document.getElementById('stuSection').value = s.section || 'A1';
   document.getElementById('stuSNo').value = s.sNo || '';
+  document.getElementById('stuGender').value = s.gender === 'GIRL' ? 'GIRL' : 'BOY';
+  document.getElementById('stuBoarding').value = s.boarding === 'Hostel' ? 'Hostel' : 'Day Scholar';
   document.getElementById('studentModal').classList.add('open');
 };
 
@@ -1204,7 +1221,9 @@ async function saveStudentForm(ev) {
     emisNo: document.getElementById('stuEmis').value.trim(),
     grade: document.getElementById('stuGrade').value,
     section: document.getElementById('stuSection').value,
-    sNo: document.getElementById('stuSNo').value
+    sNo: document.getElementById('stuSNo').value,
+    gender: document.getElementById('stuGender').value,
+    boarding: document.getElementById('stuBoarding').value
   };
   if (!payload.emisNo) {
     alert('EMIS No. is compulsory!');
@@ -1230,8 +1249,8 @@ window.deleteStudent = async function(id) {
 
 function exportStudentsCsv() {
   const list = getFilteredStudents();
-  const header = ['S.No', 'EMIS No.', 'Student Name', 'Class', 'Section'];
-  const rows = list.map(s => [s.sNo, s.emisNo, s.name, s.grade, s.section]);
+  const header = ['S.No', 'EMIS No.', 'Student Name', 'Class', 'Section', 'Gender', 'Day Scholar / Hostel'];
+  const rows = list.map(s => [s.sNo, s.emisNo, s.name, s.grade, s.section, s.gender || '', s.boarding || 'Day Scholar']);
   downloadCsv('student_list.csv', [header, ...rows]);
 }
 
@@ -1359,7 +1378,9 @@ function getStudentSelection(studentId) {
   if (!state.buSelections[studentId]) {
     const defaultQty = {};
     BU_ITEMS.forEach(it => { defaultQty[it.key] = 1; });
-    state.buSelections[studentId] = { gender: 'B', items: defaultQty };
+    const stu = state.students.find(s => s.id === studentId);
+    const defaultGender = stu && stu.gender === 'GIRL' ? 'G' : 'B';
+    state.buSelections[studentId] = { gender: defaultGender, items: defaultQty };
   }
   return state.buSelections[studentId];
 }
@@ -1782,7 +1803,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnCancelStudentModal').addEventListener('click', closeStudentModal);
   document.getElementById('studentForm').addEventListener('submit', saveStudentForm);
   document.getElementById('btnExportStudents').addEventListener('click', exportStudentsCsv);
-  ['stuSearch', 'stuFilterGrade', 'stuFilterSection'].forEach(id => {
+  ['stuSearch', 'stuFilterGrade', 'stuFilterSection', 'stuFilterGender', 'stuFilterBoarding'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderStudentsTable);
     document.getElementById(id).addEventListener('change', renderStudentsTable);
   });

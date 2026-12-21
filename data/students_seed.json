@@ -1,11 +1,1153 @@
 [
   {
+    "id": "stu-Pre-KG-A1-1",
+    "sNo": 1,
+    "emisNo": "2033242418",
+    "name": "AADHIRAN.M",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-2",
+    "sNo": 2,
+    "emisNo": "2033242908",
+    "name": "ATHVIK CHINNA.M.S",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-3",
+    "sNo": 3,
+    "emisNo": "1000000019",
+    "name": "DEVMAGILAN J",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-4",
+    "sNo": 4,
+    "emisNo": "2033242345",
+    "name": "DHANVANTH.N",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-5",
+    "sNo": 5,
+    "emisNo": "1000000020",
+    "name": "DHANVANTH P.K.",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-6",
+    "sNo": 6,
+    "emisNo": "1000000021",
+    "name": "INIYAN N.D.",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-7",
+    "sNo": 7,
+    "emisNo": "2033242064",
+    "name": "KANIYAN.M",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-8",
+    "sNo": 8,
+    "emisNo": "1000000022",
+    "name": "MAGILAN K",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-9",
+    "sNo": 9,
+    "emisNo": "2033243057",
+    "name": "NAVISUYAAN.K",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-10",
+    "sNo": 10,
+    "emisNo": "1000000023",
+    "name": "NILAN T",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-11",
+    "sNo": 11,
+    "emisNo": "2032594687",
+    "name": "NILAVAN.S",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-12",
+    "sNo": 12,
+    "emisNo": "2033242297",
+    "name": "PARAMESH.S",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-13",
+    "sNo": 13,
+    "emisNo": "2033242640",
+    "name": "SIVA.S.D",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-14",
+    "sNo": 14,
+    "emisNo": "1000000024",
+    "name": "THAMIZHINIYAN N",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-15",
+    "sNo": 15,
+    "emisNo": "1000000025",
+    "name": "VEDANTH D.K.",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-16",
+    "sNo": 16,
+    "emisNo": "1000000026",
+    "name": "VISHAGAN K.N",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-17",
+    "sNo": 17,
+    "emisNo": "2033243330",
+    "name": "YAAZH AGARAN.S",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-18",
+    "sNo": 18,
+    "emisNo": "1000000027",
+    "name": "ATHITHA S.T.",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-19",
+    "sNo": 19,
+    "emisNo": "2032598056",
+    "name": "ISHANVI SREENATH",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-20",
+    "sNo": 20,
+    "emisNo": "2033243129",
+    "name": "IYALIGAI.K",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-21",
+    "sNo": 21,
+    "emisNo": "2033241870",
+    "name": "KAARUNYA RAJKUMAR",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-22",
+    "sNo": 22,
+    "emisNo": "2033242564",
+    "name": "MAHISHA VARDHINI.P.M",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-23",
+    "sNo": 23,
+    "emisNo": "2033243202",
+    "name": "RAKSHIKA.M",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-24",
+    "sNo": 24,
+    "emisNo": "1000000028",
+    "name": "RITHVIKA K",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-25",
+    "sNo": 25,
+    "emisNo": "2033243283",
+    "name": "SHREENIKA.Y.K",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-26",
+    "sNo": 26,
+    "emisNo": "2032591768",
+    "name": "VIKA VARSHINI.T",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-27",
+    "sNo": 27,
+    "emisNo": "2033240939",
+    "name": "YAAZHAADHIRAI.V",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-Pre-KG-A1-28",
+    "sNo": 28,
+    "emisNo": "2033242110",
+    "name": "YADHVI.N.R",
+    "grade": "Pre-KG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-1",
+    "sNo": 1,
+    "emisNo": "2032305898",
+    "name": "DEEKSAN AADITH.J.G",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-1",
+    "sNo": 1,
+    "emisNo": "2031714449",
+    "name": "AADVIK.J",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-2",
+    "sNo": 2,
+    "emisNo": "2031719029",
+    "name": "HARISH.J.V",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-2",
+    "sNo": 2,
+    "emisNo": "2032312562",
+    "name": "KAVIN SAICHARAN.D",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-3",
+    "sNo": 3,
+    "emisNo": "2031964813",
+    "name": "IRVIN JOREY.J",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-3",
+    "sNo": 3,
+    "emisNo": "2032306496",
+    "name": "MAGDHESH.J",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-4",
+    "sNo": 4,
+    "emisNo": "2032202092",
+    "name": "KRISHVANTH.K.R",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-4",
+    "sNo": 4,
+    "emisNo": "2031963485",
+    "name": "MOKILESH.T.S",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-5",
+    "sNo": 5,
+    "emisNo": "2033332001",
+    "name": "MAGIZHL MITRAN.A",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-5",
+    "sNo": 5,
+    "emisNo": "2032306522",
+    "name": "NIBIN MANOEL.B",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-6",
+    "sNo": 6,
+    "emisNo": "2032299978",
+    "name": "NIKITHRAN.S.D",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-6",
+    "sNo": 6,
+    "emisNo": "2032595677",
+    "name": "RIDHAY SREENATH",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-7",
+    "sNo": 7,
+    "emisNo": "2033332103",
+    "name": "NIRUSH KRITHIK.V.S",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-7",
+    "sNo": 7,
+    "emisNo": "2033324868",
+    "name": "SHRITHICK KRISHNA.R",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-8",
+    "sNo": 8,
+    "emisNo": "2033332316",
+    "name": "SHASTIKUMARAN.G",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-8",
+    "sNo": 8,
+    "emisNo": "2033324909",
+    "name": "SHUBAN.C.K",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-9",
+    "sNo": 9,
+    "emisNo": "2032306572",
+    "name": "SHREE VISHAKKAN.P",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-9",
+    "sNo": 9,
+    "emisNo": "2032306618",
+    "name": "TAMILAMUDAN.L",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-10",
+    "sNo": 10,
+    "emisNo": "2031688539",
+    "name": "SIDDARTHAN.G",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-10",
+    "sNo": 10,
+    "emisNo": "2033324977",
+    "name": "VINAV KARTHIK.K",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-11",
+    "sNo": 11,
+    "emisNo": "2032306891",
+    "name": "UTHIYAN SERAL.K.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-11",
+    "sNo": 11,
+    "emisNo": "2032307304",
+    "name": "AATHIRA SHRI.S",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-12",
+    "sNo": 12,
+    "emisNo": "2032306921",
+    "name": "VIKRAM.S",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-12",
+    "sNo": 12,
+    "emisNo": "2033326410",
+    "name": "ANANTHIHA.M",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-13",
+    "sNo": 13,
+    "emisNo": "2032306929",
+    "name": "VIVEK.S",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-13",
+    "sNo": 13,
+    "emisNo": "2033326440",
+    "name": "ARCHI PATEL",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-14",
+    "sNo": 14,
+    "emisNo": "2033332470",
+    "name": "AADHIRA.K.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-14",
+    "sNo": 14,
+    "emisNo": "2033326475",
+    "name": "DHANYA.K",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-15",
+    "sNo": 15,
+    "emisNo": "2033332616",
+    "name": "AARATHIHA.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-15",
+    "sNo": 15,
+    "emisNo": "2033326502",
+    "name": "HANUMITHRA.O.S",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-16",
+    "sNo": 16,
+    "emisNo": "2032307071",
+    "name": "DHARIKA.S",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-16",
+    "sNo": 16,
+    "emisNo": "2033265507",
+    "name": "LAKSHAYA.K",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-17",
+    "sNo": 17,
+    "emisNo": "2033342519",
+    "name": "KAVINAYA SAI.M.R",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-17",
+    "sNo": 17,
+    "emisNo": "2033326528",
+    "name": "LITHIKA.A",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-18",
+    "sNo": 18,
+    "emisNo": "2033342552",
+    "name": "LAKSHANIKA.Ko",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-18",
+    "sNo": 18,
+    "emisNo": "2033331869",
+    "name": "SAIDHANIYA.S",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-19",
+    "sNo": 19,
+    "emisNo": "2032307461",
+    "name": "MELLINA.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-19",
+    "sNo": 19,
+    "emisNo": "2033326558",
+    "name": "SUVEDHARANI.D.M",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-20",
+    "sNo": 20,
+    "emisNo": "2031718155",
+    "name": "NANDHANNA.S.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A2-20",
+    "sNo": 20,
+    "emisNo": "2032307492",
+    "name": "TAMIZHINIYA.I.P",
+    "grade": "LKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-21",
+    "sNo": 21,
+    "emisNo": "2033342593",
+    "name": "PUHAZHINI.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-22",
+    "sNo": 22,
+    "emisNo": "2033342615",
+    "name": "RASHMIKA.P",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-23",
+    "sNo": 23,
+    "emisNo": "2031969284",
+    "name": "RITHUMEKA.S",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-24",
+    "sNo": 24,
+    "emisNo": "2031705827",
+    "name": "TANVI.K",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-25",
+    "sNo": 25,
+    "emisNo": "2031887801",
+    "name": "TVARITA MADURA.E.D",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-LKG-A1-26",
+    "sNo": 26,
+    "emisNo": "2033265593",
+    "name": "UTHRA.T.P",
+    "grade": "LKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-1",
+    "sNo": 1,
+    "emisNo": "2032306106",
+    "name": "AREVARAPU SRI SATHWIK",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-1",
+    "sNo": 1,
+    "emisNo": "2032305905",
+    "name": "AARIYAN.J.K",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-2",
+    "sNo": 2,
+    "emisNo": "2031692022",
+    "name": "HASVANTH.S.D",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-2",
+    "sNo": 2,
+    "emisNo": "2031723339",
+    "name": "DHANVANTH.A",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-3",
+    "sNo": 3,
+    "emisNo": "2031706242",
+    "name": "JAI KRISHNAN.P.S",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-3",
+    "sNo": 3,
+    "emisNo": "2032305888",
+    "name": "DHANVIK.S.G",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-4",
+    "sNo": 4,
+    "emisNo": "2031715203",
+    "name": "KRISHEETH KRISHNA.R",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-4",
+    "sNo": 4,
+    "emisNo": "2031889832",
+    "name": "PEREZHILAN.T.M",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-5",
+    "sNo": 5,
+    "emisNo": "2031969488",
+    "name": "KRISHVAA.S",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-5",
+    "sNo": 5,
+    "emisNo": "2031712921",
+    "name": "RITTHILAN.M",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-6",
+    "sNo": 6,
+    "emisNo": "2031964747",
+    "name": "LITHVIN.G",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-6",
+    "sNo": 6,
+    "emisNo": "2031707459",
+    "name": "SHANTHANU PRIYAN.M.S",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-7",
+    "sNo": 7,
+    "emisNo": "2030974718",
+    "name": "MAGIZH MITHRAN.S",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-7",
+    "sNo": 7,
+    "emisNo": "2033325226",
+    "name": "SHREYANSH KUMAR SAHOO",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-8",
+    "sNo": 8,
+    "emisNo": "2030322773",
+    "name": "MUKILAN.A",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-8",
+    "sNo": 8,
+    "emisNo": "2031964074",
+    "name": "HARSHITHA.S",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-9",
+    "sNo": 9,
+    "emisNo": "2030928474",
+    "name": "NITHVIK.D",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-9",
+    "sNo": 9,
+    "emisNo": "2031873800",
+    "name": "KOTHAIINIYAL.D",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-10",
+    "sNo": 10,
+    "emisNo": "2030912797",
+    "name": "PRASIDHDEV.P.M",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-10",
+    "sNo": 10,
+    "emisNo": "2031713635",
+    "name": "MAGATHI.B",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-11",
+    "sNo": 11,
+    "emisNo": "2030918568",
+    "name": "SASMITH SAKKTHI.S",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-11",
+    "sNo": 11,
+    "emisNo": "2031968237",
+    "name": "MAGIZHINI.S",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-12",
+    "sNo": 12,
+    "emisNo": "2030917560",
+    "name": "SASWIN SARVES.S",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-12",
+    "sNo": 12,
+    "emisNo": "2030916169",
+    "name": "RAKSHANIVASINI.A.S",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-13",
+    "sNo": 13,
+    "emisNo": "2033325268",
+    "name": "SHUVAM KUMAR",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-13",
+    "sNo": 13,
+    "emisNo": "2033325250",
+    "name": "SOUMYASHREE SETHI",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-14",
+    "sNo": 14,
+    "emisNo": "2032305884",
+    "name": "SIDDHARTH.K",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A2-14",
+    "sNo": 14,
+    "emisNo": "2030916688",
+    "name": "THEJASHRI.L",
+    "grade": "UKG",
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-15",
+    "sNo": 15,
+    "emisNo": "2030916466",
+    "name": "THANVIK NITHIN.N",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-16",
+    "sNo": 16,
+    "emisNo": "2032306126",
+    "name": "KANITHRAA.G.R",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-17",
+    "sNo": 17,
+    "emisNo": "2031717167",
+    "name": "KOWUSHIKA.M",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-18",
+    "sNo": 18,
+    "emisNo": "2030916236",
+    "name": "LITHIKA SRI.K",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-19",
+    "sNo": 19,
+    "emisNo": "2030917367",
+    "name": "MAHITHRA.V.P",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-20",
+    "sNo": 20,
+    "emisNo": "2030982855",
+    "name": "MAHIZHINI.M",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-21",
+    "sNo": 21,
+    "emisNo": "2032306265",
+    "name": "MAYA.P",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-22",
+    "sNo": 22,
+    "emisNo": "2031715738",
+    "name": "NIHA.S",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-23",
+    "sNo": 23,
+    "emisNo": "2031969586",
+    "name": "SHASTI.M",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-24",
+    "sNo": 24,
+    "emisNo": "2032170638",
+    "name": "TAMILINI.R",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-25",
+    "sNo": 25,
+    "emisNo": "2031879018",
+    "name": "THARA.R",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
+    "id": "stu-UKG-A1-26",
+    "sNo": 26,
+    "emisNo": "1000000018",
+    "name": "VISHAKA.P.V",
+    "grade": "UKG",
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
+  },
+  {
     "id": "stu-I-A1-1",
     "sNo": 1,
     "emisNo": "2030917447",
     "name": "AKHIL.S",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-1",
@@ -13,7 +1155,9 @@
     "emisNo": "1000000003",
     "name": "DHANAMITHRAN.T.Y",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-2",
@@ -21,7 +1165,9 @@
     "emisNo": "2028656702",
     "name": "DEVRANJAN.B.L",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-2",
@@ -29,7 +1175,9 @@
     "emisNo": "2030925050",
     "name": "DHANUSH.S",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-3",
@@ -37,7 +1185,9 @@
     "emisNo": "2030671486",
     "name": "GUNAVAZHAGAN.M",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-3",
@@ -45,7 +1195,9 @@
     "emisNo": "2030924911",
     "name": "JEGATH VRIKKSHAN.P",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-4",
@@ -53,7 +1205,9 @@
     "emisNo": "2030103449",
     "name": "HARSHAN.K",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-4",
@@ -61,7 +1215,9 @@
     "emisNo": "2030924464",
     "name": "NIIMALAN.S",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-5",
@@ -69,7 +1225,9 @@
     "emisNo": "2032306415",
     "name": "HARSH CHAUHAN",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-5",
@@ -77,7 +1235,9 @@
     "emisNo": "2030981794",
     "name": "NITHTHIN.K",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-6",
@@ -85,7 +1245,9 @@
     "emisNo": "2029924122",
     "name": "JEYASIDDHARTH.J.P",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-6",
@@ -93,7 +1255,9 @@
     "emisNo": "2030915089",
     "name": "RITHESH.P.P",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-7",
@@ -101,7 +1265,9 @@
     "emisNo": "2030915858",
     "name": "KOUSHIKAN.M",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-7",
@@ -109,7 +1275,9 @@
     "emisNo": "2030925370",
     "name": "SHASHTICVEL.G.S",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-8",
@@ -117,7 +1285,9 @@
     "emisNo": "2030140169",
     "name": "MAGIN ATHIRAN.P",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-8",
@@ -125,7 +1295,9 @@
     "emisNo": "2029990047",
     "name": "THEJESHWARAN.V",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-9",
@@ -133,7 +1305,9 @@
     "emisNo": "1000000001",
     "name": "VAISHIKAN.S.R",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-9",
@@ -141,7 +1315,9 @@
     "emisNo": "2031022598",
     "name": "VARSHITH.M",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-10",
@@ -149,7 +1325,9 @@
     "emisNo": "2030927807",
     "name": "YOGITH.K",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-10",
@@ -157,7 +1335,9 @@
     "emisNo": "2029923705",
     "name": "VITHUN KRITHIK.Y",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-11",
@@ -165,7 +1345,9 @@
     "emisNo": "2030147987",
     "name": "BERYL AVISHAG.J.D",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-11",
@@ -173,7 +1355,9 @@
     "emisNo": "2030086540",
     "name": "YUVADARSHAN.K",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-12",
@@ -181,7 +1365,9 @@
     "emisNo": "1000000002",
     "name": "DHANANTHI.K",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-12",
@@ -189,7 +1375,9 @@
     "emisNo": "2030318503",
     "name": "ATHIRA.A",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-13",
@@ -197,7 +1385,9 @@
     "emisNo": "2030918913",
     "name": "KANISHKA.S.L",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-13",
@@ -205,7 +1395,9 @@
     "emisNo": "2031691362",
     "name": "DHANSHIKA SAKTHI.G",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-14",
@@ -213,7 +1405,9 @@
     "emisNo": "2030745182",
     "name": "KIRUTHVIKA.B",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-14",
@@ -221,7 +1415,9 @@
     "emisNo": "1000000004",
     "name": "DHANVIKA.T.Y",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-15",
@@ -229,7 +1425,9 @@
     "emisNo": "2030911365",
     "name": "LEEYAZH.S",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-15",
@@ -237,7 +1435,9 @@
     "emisNo": "2031056731",
     "name": "EDHALYA.T",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-16",
@@ -245,7 +1445,9 @@
     "emisNo": "2031706754",
     "name": "LOGHAMIDHURA.M",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-16",
@@ -253,7 +1455,9 @@
     "emisNo": "2030599228",
     "name": "JEFFINA.R",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-17",
@@ -261,7 +1465,9 @@
     "emisNo": "2030897014",
     "name": "NEERA IKIGAI.E.D",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-17",
@@ -269,7 +1475,9 @@
     "emisNo": "2030114448",
     "name": "LAKSSHITHA.T",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-18",
@@ -277,7 +1485,9 @@
     "emisNo": "1030014880",
     "name": "NIRALYAA.S.A",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-18",
@@ -285,7 +1495,9 @@
     "emisNo": "2029924164",
     "name": "LIYASINI SREE.V",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-19",
@@ -293,7 +1505,9 @@
     "emisNo": "2029923756",
     "name": "SAMYUKTHAA.V.S",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-19",
@@ -301,7 +1515,9 @@
     "emisNo": "2030923744",
     "name": "MAHITHASRI.T",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-20",
@@ -309,7 +1525,9 @@
     "emisNo": "2030103464",
     "name": "SHRI THANYA.M",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-20",
@@ -317,7 +1535,9 @@
     "emisNo": "1000000005",
     "name": "NAVISNA.K",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-21",
@@ -325,7 +1545,9 @@
     "emisNo": "2030897144",
     "name": "SHRISTI.G.K",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-21",
@@ -333,7 +1555,9 @@
     "emisNo": "2030111194",
     "name": "NITARAAVAMIKA.S",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-22",
@@ -341,7 +1565,9 @@
     "emisNo": "2030103133",
     "name": "THANIRIKA.K",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-22",
@@ -349,7 +1575,9 @@
     "emisNo": "2031968250",
     "name": "SHRITHIKA PRASEED",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-23",
@@ -357,7 +1585,9 @@
     "emisNo": "2030103056",
     "name": "THANISHA.J",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-23",
@@ -365,7 +1595,9 @@
     "emisNo": "2031022451",
     "name": "THANVIKA.S",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A1-24",
@@ -373,7 +1605,9 @@
     "emisNo": "2030248575",
     "name": "YAZHINI.J",
     "grade": "I",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-I-A2-24",
@@ -381,7 +1615,9 @@
     "emisNo": "2030897695",
     "name": "THEJU.B",
     "grade": "I",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-1",
@@ -389,7 +1625,9 @@
     "emisNo": "2029977900",
     "name": "AADISH .K",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-1",
@@ -397,7 +1635,9 @@
     "emisNo": "2032137641",
     "name": "AADHITHYA.N",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-2",
@@ -405,7 +1645,9 @@
     "emisNo": "2029780639",
     "name": "AARUDHRACHEZHIAN .S.S",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-2",
@@ -413,7 +1655,9 @@
     "emisNo": "2029977985",
     "name": "ABDHUL RAKHMAN.J",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-3",
@@ -421,7 +1665,9 @@
     "emisNo": "2030043696",
     "name": "AREVARAPU DEVANSH",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-3",
@@ -429,7 +1675,9 @@
     "emisNo": "2029961505",
     "name": "ABIKOUSIK.G.N",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-4",
@@ -437,7 +1685,9 @@
     "emisNo": "2029781160",
     "name": "DHASHVANTH .D",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-4",
@@ -445,7 +1695,9 @@
     "emisNo": "2028923798",
     "name": "DAKSHITH.S",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-5",
@@ -453,7 +1705,9 @@
     "emisNo": "2028813821",
     "name": "DIVINTH .R",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-5",
@@ -461,7 +1715,9 @@
     "emisNo": "2028900162",
     "name": "DHARUN SARAVANAN.K",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-6",
@@ -469,7 +1725,9 @@
     "emisNo": "2031690940",
     "name": "DIVYANSHU CHAUHAN",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-6",
@@ -477,7 +1735,9 @@
     "emisNo": "2029967473",
     "name": "GAJANTHAN.J",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-7",
@@ -485,7 +1745,9 @@
     "emisNo": "2029961311",
     "name": "HRITHIK .R",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-7",
@@ -493,7 +1755,9 @@
     "emisNo": "2030071369",
     "name": "KAYILAN.M",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-8",
@@ -501,7 +1765,9 @@
     "emisNo": "2028900094",
     "name": "KIRTHIV GOBINATH",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-8",
@@ -509,7 +1775,9 @@
     "emisNo": "2029977638",
     "name": "MITHUN KARTHICK.G",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-9",
@@ -517,7 +1785,9 @@
     "emisNo": "2029977598",
     "name": "MOHAMED SHAMEER .N",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-9",
@@ -525,7 +1795,9 @@
     "emisNo": "2029977143",
     "name": "NIKHIL VEL.A",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-10",
@@ -533,7 +1805,9 @@
     "emisNo": "2029977481",
     "name": "ROHIT .P",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-10",
@@ -541,7 +1815,9 @@
     "emisNo": "2028900693",
     "name": "SASWIN.V.P",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-11",
@@ -549,7 +1825,9 @@
     "emisNo": "2028900065",
     "name": "SHAKTHIDHARANN .U",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-11",
@@ -557,7 +1835,9 @@
     "emisNo": "2028716589",
     "name": "SIDHU KARTHICK.K",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-12",
@@ -565,7 +1845,9 @@
     "emisNo": "2028715398",
     "name": "SHREE SUKUVELAN .R",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-12",
@@ -573,7 +1855,9 @@
     "emisNo": "2028715453",
     "name": "SREE AADHAV.M.S",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-13",
@@ -581,7 +1865,9 @@
     "emisNo": "2028900213",
     "name": "THIRUPUZHAL .N",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-13",
@@ -589,7 +1875,9 @@
     "emisNo": "2028704223",
     "name": "SRI RITHISH KUMAR.K",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-14",
@@ -597,7 +1885,9 @@
     "emisNo": "2029977530",
     "name": "VISAKAMITHIRAN .T",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-14",
@@ -605,7 +1895,9 @@
     "emisNo": "2029969087",
     "name": "THUGILAN.R",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-15",
@@ -613,7 +1905,9 @@
     "emisNo": "2029961374",
     "name": "AARAADHIYA .J.K",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-15",
@@ -621,7 +1915,9 @@
     "emisNo": "2028967181",
     "name": "VITHUN.S",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-16",
@@ -629,7 +1925,9 @@
     "emisNo": "2029977412",
     "name": "AARATHANA .K",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-16",
@@ -637,7 +1935,9 @@
     "emisNo": "2029977671",
     "name": "AKSHARA.K",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-17",
@@ -645,7 +1945,9 @@
     "emisNo": "2028900994",
     "name": "ATHARSHANA .S.S",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-17",
@@ -653,7 +1955,9 @@
     "emisNo": "2030073770",
     "name": "BAVANIKA.K.G",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-18",
@@ -661,7 +1965,9 @@
     "emisNo": "2029977389",
     "name": "DEEKSHIDHAYA .G",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-18",
@@ -669,7 +1975,9 @@
     "emisNo": "2029977722",
     "name": "HARTHIKA.T",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-19",
@@ -677,7 +1985,9 @@
     "emisNo": "2030069648",
     "name": "DHANVIKAA .S.M",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-19",
@@ -685,15 +1995,19 @@
     "emisNo": "2028900721",
     "name": "ISHANA.P",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-20",
     "sNo": 20,
     "emisNo": "2029977935",
-    "name": "GYANAMANJARI SWAIN .P",
+    "name": "GYANAMANJARI SWAIN.P",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-20",
@@ -701,7 +2015,9 @@
     "emisNo": "2029614274",
     "name": "KAYALVIZHI.S",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-21",
@@ -709,7 +2025,9 @@
     "emisNo": "2028704121",
     "name": "KRISHIKAA .K",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-21",
@@ -717,7 +2035,9 @@
     "emisNo": "2028382576",
     "name": "MAHAA.L",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-22",
@@ -725,7 +2045,9 @@
     "emisNo": "2030093566",
     "name": "MIGALI .S.A",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-22",
@@ -733,7 +2055,9 @@
     "emisNo": "2030043718",
     "name": "MIRACLIN JOY.J",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-23",
@@ -741,7 +2065,9 @@
     "emisNo": "2029977358",
     "name": "NIKKITHA .S.S",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-23",
@@ -749,7 +2075,9 @@
     "emisNo": "2029783068",
     "name": "NARMADHA DEVI.K",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-24",
@@ -757,7 +2085,9 @@
     "emisNo": "2028774423",
     "name": "NILA .T",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-24",
@@ -765,7 +2095,9 @@
     "emisNo": "2029977870",
     "name": "RAJATHANVIKA.A",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-25",
@@ -773,7 +2105,9 @@
     "emisNo": "2030982045",
     "name": "SANDHYA KUMARI",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-25",
@@ -781,7 +2115,9 @@
     "emisNo": "2028900575",
     "name": "RUDHVEKA.K",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-26",
@@ -789,7 +2125,9 @@
     "emisNo": "2029622205",
     "name": "SASHVIKA.J",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-26",
@@ -797,7 +2135,9 @@
     "emisNo": "2029977748",
     "name": "THANVI.Y",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-27",
@@ -805,7 +2145,9 @@
     "emisNo": "2030200196",
     "name": "SHADHURTHIKA .G.M",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-27",
@@ -813,7 +2155,9 @@
     "emisNo": "2029924269",
     "name": "THIYA SRI.S",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A1-28",
@@ -821,7 +2165,9 @@
     "emisNo": "2029977327",
     "name": "SHREE INIYAAL .T.M",
     "grade": "II",
-    "section": "A1"
+    "section": "A1",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-II-A2-28",
@@ -829,3798 +2175,4748 @@
     "emisNo": "2029969093",
     "name": "THUHIRA.R",
     "grade": "II",
-    "section": "A2"
+    "section": "A2",
+    "gender": "",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-1",
     "sNo": 1,
-    "emisNo": "301",
+    "emisNo": "2028775329",
     "name": "AADHIK.S.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-1",
     "sNo": 1,
-    "emisNo": "332",
+    "emisNo": "2028820244",
     "name": "ANIRVINNA BHAIRAV.E",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-2",
     "sNo": 2,
-    "emisNo": "302",
+    "emisNo": "2028901147",
     "name": "INAN.R",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-2",
     "sNo": 2,
-    "emisNo": "333",
+    "emisNo": "2027659503",
     "name": "ARUN PRANAV.N",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-3",
     "sNo": 3,
-    "emisNo": "303",
+    "emisNo": "2028797225",
     "name": "JABRIL ZIYON.J.D",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-3",
     "sNo": 3,
-    "emisNo": "334",
+    "emisNo": "2028126130",
     "name": "DHAKSHESH.M",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-4",
     "sNo": 4,
-    "emisNo": "304",
+    "emisNo": "2027835886",
     "name": "KRITHVIK.G",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-4",
     "sNo": 4,
-    "emisNo": "335",
+    "emisNo": "2028819718",
     "name": "GAJANESH.S.H",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-5",
     "sNo": 5,
-    "emisNo": "305",
+    "emisNo": "2028094791",
     "name": "LAKSHITH.V.S",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-5",
     "sNo": 5,
-    "emisNo": "363",
+    "emisNo": "1000000007",
     "name": "GOWARAVA BAHARTHI.M",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-6",
     "sNo": 6,
-    "emisNo": "306",
+    "emisNo": "2030166333",
     "name": "MAYANK KUMAR MIRDHA",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-6",
     "sNo": 6,
-    "emisNo": "336",
+    "emisNo": "2028716765",
     "name": "KANISK MANIKKAM.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-7",
     "sNo": 7,
-    "emisNo": "307",
+    "emisNo": "2028819009",
     "name": "MITHRAN.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-7",
     "sNo": 7,
-    "emisNo": "337",
+    "emisNo": "2030178890",
     "name": "KATHIEER.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-8",
     "sNo": 8,
-    "emisNo": "308",
+    "emisNo": "2030940246",
     "name": "NAKSH SINGH",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-8",
     "sNo": 8,
-    "emisNo": "338",
+    "emisNo": "2028819203",
     "name": "KESHAVA KRISHNA.D",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-9",
     "sNo": 9,
-    "emisNo": "309",
+    "emisNo": "2028799171",
     "name": "PAVIZHAN.T.G",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-9",
     "sNo": 9,
-    "emisNo": "339",
+    "emisNo": "2028348069",
     "name": "NILAN SURESHKUMAR",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-10",
     "sNo": 10,
-    "emisNo": "310",
+    "emisNo": "2028819267",
     "name": "PIRANEETH.V",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-10",
     "sNo": 10,
-    "emisNo": "340",
+    "emisNo": "2027366276",
     "name": "PUGAL.N.A",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-11",
     "sNo": 11,
-    "emisNo": "312",
+    "emisNo": "2028774959",
     "name": "SASTIK.G.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-11",
     "sNo": 11,
-    "emisNo": "341",
+    "emisNo": "2028820802",
     "name": "SANJEEV.A",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-12",
     "sNo": 12,
-    "emisNo": "313",
+    "emisNo": "2028523660",
     "name": "SUGHI SIVAM.D",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-12",
     "sNo": 12,
-    "emisNo": "342",
+    "emisNo": "2028819677",
     "name": "SHAKITHYAN.T",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-13",
     "sNo": 13,
-    "emisNo": "314",
+    "emisNo": "2028799117",
     "name": "TAYAMITHRAN.Y.G",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-13",
     "sNo": 13,
-    "emisNo": "343",
+    "emisNo": "2027650626",
     "name": "SHASSHVAT RAM.R.J",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-14",
     "sNo": 14,
-    "emisNo": "315",
+    "emisNo": "2032305791",
     "name": "UTKARSH CHAUHAN",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-14",
     "sNo": 14,
-    "emisNo": "344",
+    "emisNo": "2028796800",
     "name": "SHIVA VESHNU.B.B",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-15",
     "sNo": 15,
-    "emisNo": "316",
+    "emisNo": "2028372670",
     "name": "YAATHITH.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-15",
     "sNo": 15,
-    "emisNo": "345",
+    "emisNo": "2029922987",
     "name": "AARADHYA.R",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-16",
     "sNo": 16,
-    "emisNo": "317",
+    "emisNo": "2028820738",
     "name": "ADVIKHA.K.N",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-16",
     "sNo": 16,
-    "emisNo": "346",
+    "emisNo": "2029914062",
     "name": "DIYASAI.M.R",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-17",
     "sNo": 17,
-    "emisNo": "318",
+    "emisNo": "2028770104",
     "name": "ATHIRAI.R.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-17",
     "sNo": 17,
-    "emisNo": "347",
+    "emisNo": "2027878560",
     "name": "HAASHINI.B.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-18",
     "sNo": 18,
-    "emisNo": "319",
+    "emisNo": "2028799207",
     "name": "AVANDIKA.P.D",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-18",
     "sNo": 18,
-    "emisNo": "348",
+    "emisNo": "2028775226",
     "name": "HARSIKA.G",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-19",
     "sNo": 19,
-    "emisNo": "320",
+    "emisNo": "2028775183",
     "name": "DARSHANA.V",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-19",
     "sNo": 19,
-    "emisNo": "349",
+    "emisNo": "2028774005",
     "name": "KANITHRAA.A",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-20",
     "sNo": 20,
-    "emisNo": "362",
+    "emisNo": "1000000006",
     "name": "JEEVIKAA.P",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-20",
     "sNo": 20,
-    "emisNo": "350",
+    "emisNo": "2028774184",
     "name": "KARNIKAA.P",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-21",
     "sNo": 21,
-    "emisNo": "321",
+    "emisNo": "2028819637",
     "name": "KAVISHRI.T.M",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-21",
     "sNo": 21,
-    "emisNo": "351",
+    "emisNo": "2028697270",
     "name": "KAVIKUZHALINI.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-22",
     "sNo": 22,
-    "emisNo": "322",
+    "emisNo": "2028774062",
     "name": "OATHARKINEYAAL.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-22",
     "sNo": 22,
-    "emisNo": "352",
+    "emisNo": "2028697257",
     "name": "KAVIYAAZHINI.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-23",
     "sNo": 23,
-    "emisNo": "323",
+    "emisNo": "2028768638",
     "name": "PAVISHNAA.C.K",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-23",
     "sNo": 23,
-    "emisNo": "353",
+    "emisNo": "2028792562",
     "name": "KRISHE AARUTHRAA.G",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-24",
     "sNo": 24,
-    "emisNo": "324",
+    "emisNo": "2028792587",
     "name": "SAINDHAVI.S",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-24",
     "sNo": 24,
-    "emisNo": "354",
+    "emisNo": "2028796877",
     "name": "MOUNIKA.K",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-25",
     "sNo": 25,
-    "emisNo": "325",
+    "emisNo": "1027638401",
     "name": "SANCHANA.S.V",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-25",
     "sNo": 25,
-    "emisNo": "355",
+    "emisNo": "2028717375",
     "name": "NATASHA MORE.R",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-26",
     "sNo": 26,
-    "emisNo": "326",
+    "emisNo": "2028798981",
     "name": "SANVIKHA.P",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-26",
     "sNo": 26,
-    "emisNo": "356",
+    "emisNo": "2028773604",
     "name": "NETRA.S.T",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-27",
     "sNo": 27,
-    "emisNo": "327",
+    "emisNo": "2028798905",
     "name": "SARA.R",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-27",
     "sNo": 27,
-    "emisNo": "357",
+    "emisNo": "2028775290",
     "name": "NITHISHA.V.P",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-28",
     "sNo": 28,
-    "emisNo": "328",
+    "emisNo": "2027364812",
     "name": "SRI VARSHINI.C",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-28",
     "sNo": 28,
-    "emisNo": "358",
+    "emisNo": "2028819779",
     "name": "PRAKATHI.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-29",
     "sNo": 29,
-    "emisNo": "329",
+    "emisNo": "2028774144",
     "name": "THANVIKA.G",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-29",
     "sNo": 29,
-    "emisNo": "359",
+    "emisNo": "2027370799",
     "name": "RIYAANIKA.Ko",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-30",
     "sNo": 30,
-    "emisNo": "330",
+    "emisNo": "2027438151",
     "name": "UMAYAL.M",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-30",
     "sNo": 30,
-    "emisNo": "360",
+    "emisNo": "2028798946",
     "name": "SANGAMITHRA.P.S",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A1-31",
     "sNo": 31,
-    "emisNo": "331",
+    "emisNo": "2028774250",
     "name": "VIKASINI.S",
     "grade": "III",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-III-A2-31",
     "sNo": 31,
-    "emisNo": "361",
+    "emisNo": "2028796840",
     "name": "VIHAA.C.A",
     "grade": "III",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-1",
     "sNo": 1,
-    "emisNo": "401",
+    "emisNo": "2027387397",
     "name": "BRAGATHEESWARAN.V",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-1",
     "sNo": 1,
-    "emisNo": "429",
+    "emisNo": "2027354103",
     "name": "AADHITHYAN.S.P",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-2",
     "sNo": 2,
-    "emisNo": "402",
+    "emisNo": "2026954363",
     "name": "CHEZHIYAN.R",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-2",
     "sNo": 2,
-    "emisNo": "430",
+    "emisNo": "2025537155",
     "name": "AARAV.R.K",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-3",
     "sNo": 3,
-    "emisNo": "403",
+    "emisNo": "2027053498",
     "name": "DHAKSITH.P",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-3",
     "sNo": 3,
-    "emisNo": "431",
+    "emisNo": "2026831617",
     "name": "DHARSAN.G",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-4",
     "sNo": 4,
-    "emisNo": "404",
+    "emisNo": "2027219628",
     "name": "EZHIL MUGILAN.V",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-4",
     "sNo": 4,
-    "emisNo": "432",
+    "emisNo": "2026839034",
     "name": "DHUVARAKESH.A",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-5",
     "sNo": 5,
-    "emisNo": "405",
+    "emisNo": "2026954663",
     "name": "KALKIN MUKUNTH.M.J",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-5",
     "sNo": 5,
-    "emisNo": "433",
+    "emisNo": "2027386701",
     "name": "HIRTHVIK.S.G",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-6",
     "sNo": 6,
-    "emisNo": "406",
+    "emisNo": "2029923267",
     "name": "KRITHVIK.K",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-6",
     "sNo": 6,
-    "emisNo": "434",
+    "emisNo": "2027053442",
     "name": "KATHIREZHIL.V",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-7",
     "sNo": 7,
-    "emisNo": "407",
+    "emisNo": "2027363526",
     "name": "MITHRAN.K",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-7",
     "sNo": 7,
-    "emisNo": "435",
+    "emisNo": "2027026438",
     "name": "MUHIL ADITHYA.R.G",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-8",
     "sNo": 8,
-    "emisNo": "408",
+    "emisNo": "2026967745",
     "name": "NITHEESH.M",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-8",
     "sNo": 8,
-    "emisNo": "436",
+    "emisNo": "2028725547",
     "name": "NUVAAN.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-9",
     "sNo": 9,
-    "emisNo": "409",
+    "emisNo": "2028777213",
     "name": "PRITHVICK.T",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-9",
     "sNo": 9,
-    "emisNo": "437",
+    "emisNo": "2028747877",
     "name": "OM PRANAV.A.P",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-10",
     "sNo": 10,
-    "emisNo": "410",
+    "emisNo": "1027568564",
     "name": "RUPESH.M",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-10",
     "sNo": 10,
-    "emisNo": "438",
+    "emisNo": "2026954266",
     "name": "SARAVANAKUMAR P",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-11",
     "sNo": 11,
-    "emisNo": "411",
+    "emisNo": "2026954484",
     "name": "SANJIEV.B",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-11",
     "sNo": 11,
-    "emisNo": "439",
+    "emisNo": "2028718073",
     "name": "SHASANTH.B",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-12",
     "sNo": 12,
-    "emisNo": "412",
+    "emisNo": "2027053530",
     "name": "SARAVANAN.L.T",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-12",
     "sNo": 12,
-    "emisNo": "440",
+    "emisNo": "2027363348",
     "name": "SIVARUDHRRAN.D",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-13",
     "sNo": 13,
-    "emisNo": "413",
+    "emisNo": "2027360908",
     "name": "THARUNADITH.M",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-13",
     "sNo": 13,
-    "emisNo": "441",
+    "emisNo": "2027340290",
     "name": "TASVANTH.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-14",
     "sNo": 14,
-    "emisNo": "458",
+    "emisNo": "1000000007",
     "name": "THEERAN.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-14",
     "sNo": 14,
-    "emisNo": "442",
+    "emisNo": "2027454940",
     "name": "VIDHUN.M.R",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-15",
     "sNo": 15,
-    "emisNo": "414",
+    "emisNo": "2027366310",
     "name": "THIRUPUGAL.T.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-15",
     "sNo": 15,
-    "emisNo": "443",
+    "emisNo": "2028718254",
     "name": "YUNAY.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-16",
     "sNo": 16,
-    "emisNo": "415",
+    "emisNo": "2024872111",
     "name": "ASHVI PATEL",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-16",
     "sNo": 16,
-    "emisNo": "444",
+    "emisNo": "2028836419",
     "name": "DANYAA.K",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-17",
     "sNo": 17,
-    "emisNo": "416",
+    "emisNo": "2026987780",
     "name": "DHEEKDSHA.P.M",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-17",
     "sNo": 17,
-    "emisNo": "445",
+    "emisNo": "2025538906",
     "name": "DHANVIKHA.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-18",
     "sNo": 18,
-    "emisNo": "417",
+    "emisNo": "2027439042",
     "name": "EESHANTHIKA.A.V",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-18",
     "sNo": 18,
-    "emisNo": "446",
+    "emisNo": "1026911864",
     "name": "DHANYA.A",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-19",
     "sNo": 19,
-    "emisNo": "418",
+    "emisNo": "2028242899",
     "name": "JOFINA.R",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-19",
     "sNo": 19,
-    "emisNo": "447",
+    "emisNo": "2026954553",
     "name": "JOSNIKA.N",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-20",
     "sNo": 20,
-    "emisNo": "419",
+    "emisNo": "2026954918",
     "name": "JYOTHISHA.P.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-20",
     "sNo": 20,
-    "emisNo": "448",
+    "emisNo": "2026953665",
     "name": "KANITHRA.T.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-21",
     "sNo": 21,
-    "emisNo": "420",
+    "emisNo": "2027354999",
     "name": "KAVINASRI.B",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-21",
     "sNo": 21,
-    "emisNo": "449",
+    "emisNo": "2026964386",
     "name": "KAVIYAAZHINI R.G",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-22",
     "sNo": 22,
-    "emisNo": "421",
+    "emisNo": "2027367530",
     "name": "KRISHIKA.D.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-22",
     "sNo": 22,
-    "emisNo": "450",
+    "emisNo": "2030043629",
     "name": "MAHIZHINI.P",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-23",
     "sNo": 23,
-    "emisNo": "422",
+    "emisNo": "2027363153",
     "name": "MAHIZHINI.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-23",
     "sNo": 23,
-    "emisNo": "451",
-    "name": "MITHRA .K",
+    "emisNo": "2028727158",
+    "name": "MITHRA.K",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-24",
     "sNo": 24,
-    "emisNo": "423",
+    "emisNo": "2027363153",
     "name": "MAHIZHINIE.S.P",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-24",
     "sNo": 24,
-    "emisNo": "452",
+    "emisNo": "1027329795",
     "name": "NIHATHI.B",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-25",
     "sNo": 25,
-    "emisNo": "424",
+    "emisNo": "2028350332",
     "name": "MOKSHITHA.K",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-25",
     "sNo": 25,
-    "emisNo": "453",
+    "emisNo": "2028726177",
     "name": "PRANAVI.P",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-26",
     "sNo": 26,
-    "emisNo": "425",
+    "emisNo": "2026970191",
     "name": "SAKARNA.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-26",
     "sNo": 26,
-    "emisNo": "454",
+    "emisNo": "2026923237",
     "name": "SAMVARTHINI.D.M",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-27",
     "sNo": 27,
-    "emisNo": "426",
+    "emisNo": "2027363841",
     "name": "SUBIKSAVARDHINI.S.R",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-27",
     "sNo": 27,
-    "emisNo": "455",
+    "emisNo": "2027355079",
     "name": "THANVIKA .P.P",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-28",
     "sNo": 28,
-    "emisNo": "427",
+    "emisNo": "2027363132",
     "name": "TANYA.M.S",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-28",
     "sNo": 28,
-    "emisNo": "456",
+    "emisNo": "2028915123",
     "name": "VISHMAYA.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A1-29",
     "sNo": 29,
-    "emisNo": "428",
+    "emisNo": "2027356568",
     "name": "VENBAA.M",
     "grade": "IV",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IV-A2-29",
     "sNo": 29,
-    "emisNo": "457",
+    "emisNo": "2028717992",
     "name": "VISHWAATHARA.R.S",
     "grade": "IV",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-1",
     "sNo": 1,
-    "emisNo": "",
+    "emisNo": "2025313356",
     "name": "ABINAV.R",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-1",
     "sNo": 1,
-    "emisNo": "",
+    "emisNo": "2027455891",
     "name": "JAHAZITH.M.P",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-2",
     "sNo": 2,
-    "emisNo": "",
+    "emisNo": "2025536457",
     "name": "ARUL PRIYAN.S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-2",
     "sNo": 2,
-    "emisNo": "",
+    "emisNo": "2026869930",
     "name": "JASHWANTH.R",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-3",
     "sNo": 3,
-    "emisNo": "",
+    "emisNo": "2026963993",
     "name": "DUSHYANT.S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-3",
     "sNo": 3,
-    "emisNo": "",
+    "emisNo": "2025194263",
     "name": "KIRUTHICK.P",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-4",
     "sNo": 4,
-    "emisNo": "",
+    "emisNo": "2023911062",
     "name": "HARI DASHWANTH.V.S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-4",
     "sNo": 4,
-    "emisNo": "",
+    "emisNo": "2028913966",
     "name": "LITHEASH.L.D",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-5",
     "sNo": 5,
-    "emisNo": "",
+    "emisNo": "2026970190",
     "name": "HARISH.T",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-5",
     "sNo": 5,
-    "emisNo": "",
+    "emisNo": "2025589108",
     "name": "MAGADHEERAN.S.R",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-6",
     "sNo": 6,
-    "emisNo": "",
+    "emisNo": "1027577916",
     "name": "KARTHEKEYAN.P",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-6",
     "sNo": 6,
-    "emisNo": "",
+    "emisNo": "2028822552",
     "name": "NIVETHAN.K.S",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-7",
     "sNo": 7,
-    "emisNo": "",
+    "emisNo": "2025557716",
     "name": "LINGESHR.S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-7",
     "sNo": 7,
-    "emisNo": "",
+    "emisNo": "2026974809",
     "name": "SANJITH.S",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-8",
     "sNo": 8,
-    "emisNo": "",
+    "emisNo": "2025536083",
     "name": "PRANAV RAM.M.S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-8",
     "sNo": 8,
-    "emisNo": "",
+    "emisNo": "2025536379",
     "name": "SASTHICK.V",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-9",
     "sNo": 9,
-    "emisNo": "",
+    "emisNo": "2025338502",
     "name": "RITHISH ABINAVS.K",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-9",
     "sNo": 9,
-    "emisNo": "",
+    "emisNo": "2027181477",
     "name": "SHAI PRANAV.G.M",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-10",
     "sNo": 10,
-    "emisNo": "",
+    "emisNo": "2027364866",
     "name": "SAKTHI KUMARAN .M",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-10",
     "sNo": 10,
-    "emisNo": "",
+    "emisNo": "2028822207",
     "name": "SIDARRTHA.A",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-11",
     "sNo": 11,
-    "emisNo": "",
+    "emisNo": "2027318868",
     "name": "SARAVANA PRIYANS.S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-11",
     "sNo": 11,
-    "emisNo": "",
+    "emisNo": "2025338522",
     "name": "BHAVANI SHRI.M.V",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-12",
     "sNo": 12,
-    "emisNo": "",
+    "emisNo": "2024053120",
     "name": "SHASVANTH .T",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-12",
     "sNo": 12,
-    "emisNo": "",
+    "emisNo": "2029020643",
     "name": "DAKSHAKANYA.G",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-13",
     "sNo": 13,
-    "emisNo": "",
+    "emisNo": "2026188234",
     "name": "THARUN.R",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-13",
     "sNo": 13,
-    "emisNo": "",
+    "emisNo": "2024684179",
     "name": "DHANUSHASTIKA.L",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-14",
     "sNo": 14,
-    "emisNo": "",
+    "emisNo": "2025537134",
     "name": "YAAZH MUHIL.G",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-14",
     "sNo": 14,
-    "emisNo": "",
+    "emisNo": "2027104730",
     "name": "DHANVI.K",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-15",
     "sNo": 15,
-    "emisNo": "",
+    "emisNo": "2028822480",
     "name": "HARSHITHA SRE .K.G",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-15",
     "sNo": 15,
-    "emisNo": "",
+    "emisNo": "2025536197",
     "name": "KAVIYAZHINI",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-16",
     "sNo": 16,
-    "emisNo": "",
+    "emisNo": "1000000008",
     "name": "JANAKI .S",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-16",
     "sNo": 16,
-    "emisNo": "",
+    "emisNo": "2026116890",
     "name": "KIRUTTHIKSHA.S",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-17",
     "sNo": 17,
-    "emisNo": "",
+    "emisNo": "2032312639",
     "name": "KANAK PRIYA SINGH",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-17",
     "sNo": 17,
-    "emisNo": "",
+    "emisNo": "2025536040",
     "name": "LIASHINI.G",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-18",
     "sNo": 18,
-    "emisNo": "",
+    "emisNo": "2025538880",
     "name": "KANSHIKKA.R",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-18",
     "sNo": 18,
-    "emisNo": "",
+    "emisNo": "2026916227",
     "name": "NILANI S",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-19",
     "sNo": 19,
-    "emisNo": "",
+    "emisNo": "2026022824",
     "name": "MEGHA.J",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-19",
     "sNo": 19,
-    "emisNo": "",
+    "emisNo": "2028287077",
     "name": "NISHVI.S",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-20",
     "sNo": 20,
-    "emisNo": "",
+    "emisNo": "2025338529",
     "name": "PRANAVI.V",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-20",
     "sNo": 20,
-    "emisNo": "",
+    "emisNo": "2027498352",
     "name": "RAJ LAXMI SWAIN.P",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-21",
     "sNo": 21,
-    "emisNo": "",
+    "emisNo": "2026964653",
     "name": "RITHIKA S.A",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-21",
     "sNo": 21,
-    "emisNo": "",
+    "emisNo": "2025535928",
     "name": "RITHVIKA.R",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-22",
     "sNo": 22,
-    "emisNo": "",
+    "emisNo": "2025338390",
     "name": "SAKTHI E.K",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-22",
     "sNo": 22,
-    "emisNo": "",
+    "emisNo": "2025542450",
     "name": "SAYEE PPRATHIYANKARA.M",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A1-23",
     "sNo": 23,
-    "emisNo": "",
+    "emisNo": "2026964698",
     "name": "THANVANTHI.M",
     "grade": "V",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-V-A2-23",
     "sNo": 23,
-    "emisNo": "",
+    "emisNo": "2026964750",
     "name": "SUHITA.M",
     "grade": "V",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-1",
     "sNo": 1,
-    "emisNo": "601",
+    "emisNo": "2025329183",
     "name": "CIRAUTHIK.N",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-1",
     "sNo": 1,
-    "emisNo": "626",
+    "emisNo": "2025046366",
     "name": "AADHIVELAN.A",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-2",
     "sNo": 2,
-    "emisNo": "602",
+    "emisNo": "2027379136",
     "name": "DOREN JERIAH.G",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-2",
     "sNo": 2,
-    "emisNo": "627",
+    "emisNo": "2025329305",
     "name": "DHARUN VIKASH.R",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-3",
     "sNo": 3,
-    "emisNo": "603",
+    "emisNo": "2025047724",
     "name": "JAIKRISH .B.A",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-3",
     "sNo": 3,
-    "emisNo": "628",
+    "emisNo": "2025189620",
     "name": "HARES.R",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-4",
     "sNo": 4,
-    "emisNo": "604",
+    "emisNo": "2025333256",
     "name": "NIDHULAN.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-4",
     "sNo": 4,
-    "emisNo": "629",
+    "emisNo": "2025331849",
     "name": "KEERTHIV.R",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-5",
     "sNo": 5,
-    "emisNo": "605",
+    "emisNo": "2032312616",
     "name": "PRAJITH.J.S",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-5",
     "sNo": 5,
-    "emisNo": "630",
+    "emisNo": "2025307276",
     "name": "PRANAV BALAJI.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-6",
     "sNo": 6,
-    "emisNo": "606",
+    "emisNo": "2023422219",
     "name": "SARAN.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-6",
     "sNo": 6,
-    "emisNo": "631",
+    "emisNo": "2025333324",
     "name": "PRASATH.P.N",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-7",
     "sNo": 7,
-    "emisNo": "607",
+    "emisNo": "2025184495",
     "name": "SHANJAYPRANAV.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-7",
     "sNo": 7,
-    "emisNo": "632",
+    "emisNo": "2025183714",
     "name": "RITHUN.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-8",
     "sNo": 8,
-    "emisNo": "608",
+    "emisNo": "2026966816",
     "name": "SREE ABHINAV.M.S",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-8",
     "sNo": 8,
-    "emisNo": "633",
+    "emisNo": "2023908424",
     "name": "RYITUN.K.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-9",
     "sNo": 9,
-    "emisNo": "609",
+    "emisNo": "2025187888",
     "name": "THASARATHAN.M",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-9",
     "sNo": 9,
-    "emisNo": "634",
+    "emisNo": "2025056675",
     "name": "UDHAISIRAGIRI.C.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-10",
     "sNo": 10,
-    "emisNo": "610",
+    "emisNo": "2024904570",
     "name": "VIDHUR VAIBHAV.R.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VI-A2-10",
     "sNo": 10,
-    "emisNo": "635",
+    "emisNo": "2026012026",
     "name": "VEDAVIYAAS.G",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-11",
     "sNo": 11,
-    "emisNo": "611",
+    "emisNo": "2025307800",
     "name": "YUVANKRISHNA.M",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-11",
     "sNo": 11,
-    "emisNo": "636",
+    "emisNo": "2025336159",
     "name": "DEEKSHI.P",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-12",
     "sNo": 12,
-    "emisNo": "612",
+    "emisNo": "2027021197",
     "name": "ADHIRA.R",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-12",
     "sNo": 12,
-    "emisNo": "637",
+    "emisNo": "2025336161",
     "name": "DHIVISHNA.V",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-13",
     "sNo": 13,
-    "emisNo": "613",
+    "emisNo": "2025575091",
     "name": "AMAYA GOSAIN.A",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-13",
     "sNo": 13,
-    "emisNo": "638",
+    "emisNo": "2025217262",
     "name": "HANANYA.K",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-14",
     "sNo": 14,
-    "emisNo": "614",
+    "emisNo": "2023955190",
     "name": "HANVITHA.A.P",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-14",
     "sNo": 14,
-    "emisNo": "639",
+    "emisNo": "2024663332",
     "name": "HARINI.P",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-15",
     "sNo": 15,
-    "emisNo": "615",
+    "emisNo": "2026417072",
     "name": "KRISHHNYKA.Y.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-15",
     "sNo": 15,
-    "emisNo": "640",
+    "emisNo": "2025312239",
     "name": "MAKATHI.P",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-16",
     "sNo": 16,
-    "emisNo": "616",
+    "emisNo": "1000000009",
     "name": "LAKSHA SENTHILKUMAR",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-16",
     "sNo": 16,
-    "emisNo": "641",
+    "emisNo": "2025336168",
     "name": "MONASRI.J",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-17",
     "sNo": 17,
-    "emisNo": "617",
+    "emisNo": "2024049050",
     "name": "MARUDHA YAAZHINI.S.P",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-17",
     "sNo": 17,
-    "emisNo": "642",
+    "emisNo": "2025336170",
     "name": "NIRALYA.T.G",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-18",
     "sNo": 18,
-    "emisNo": "618",
+    "emisNo": "2025336180",
     "name": "PRAGYA.P",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-18",
     "sNo": 18,
-    "emisNo": "643",
+    "emisNo": "2026938229",
     "name": "PHOOJA.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-19",
     "sNo": 19,
-    "emisNo": "619",
+    "emisNo": "2025216710",
     "name": "PRATHIKSHA.J",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-19",
     "sNo": 19,
-    "emisNo": "644",
+    "emisNo": "2025336188",
     "name": "SAMRUTHASREE.K.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-20",
     "sNo": 20,
-    "emisNo": "620",
+    "emisNo": "2025313732",
     "name": "SIDDHIKSHAA.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-20",
     "sNo": 20,
-    "emisNo": "645",
+    "emisNo": "2025336191",
     "name": "SAMYUKTTHASRE.K.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-21",
     "sNo": 21,
-    "emisNo": "621",
+    "emisNo": "1000000010",
     "name": "TANISHA SENTHILKUMAR",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-21",
     "sNo": 21,
-    "emisNo": "646",
+    "emisNo": "2025336197",
     "name": "SASMITHA.K",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-22",
     "sNo": 22,
-    "emisNo": "622",
+    "emisNo": "2025314579",
     "name": "VAISHNAVI.S",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-22",
     "sNo": 22,
-    "emisNo": "647",
+    "emisNo": "2025336202",
     "name": "SOWBARNIKA.P.D",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-23",
     "sNo": 23,
-    "emisNo": "651",
+    "emisNo": "1000000011",
     "name": "VANISHIKAA.P",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-23",
     "sNo": 23,
-    "emisNo": "648",
+    "emisNo": "2025336205",
     "name": "THAKSHITHAA SRI.G",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-24",
     "sNo": 24,
-    "emisNo": "623",
+    "emisNo": "2025336187",
     "name": "VEDHIKA.T",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-24",
     "sNo": 24,
-    "emisNo": "649",
+    "emisNo": "2024895055",
     "name": "THANISHKA.S",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-25",
     "sNo": 25,
-    "emisNo": "624",
+    "emisNo": "2025336195",
     "name": "VIKALYA.K.K",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A2-25",
     "sNo": 25,
-    "emisNo": "650",
+    "emisNo": "2025351563",
     "name": "YUVASHREE.R",
     "grade": "VI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VI-A1-26",
     "sNo": 26,
-    "emisNo": "625",
+    "emisNo": "2024907512",
     "name": "YESMITHA.S",
     "grade": "VI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-1",
     "sNo": 1,
-    "emisNo": "701",
+    "emisNo": "2023143659",
     "name": "ASRITH MAHADEV.N",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-1",
     "sNo": 1,
-    "emisNo": "724",
+    "emisNo": "2023434664",
     "name": "DHAKSNESH . S.H",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-2",
     "sNo": 2,
-    "emisNo": "702",
+    "emisNo": "2022841398",
     "name": "JAWAHAR KRISHNA.V.A",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-2",
     "sNo": 2,
-    "emisNo": "725",
+    "emisNo": "2023169493",
     "name": "HARSHAN. K. P",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-3",
     "sNo": 3,
-    "emisNo": "703",
+    "emisNo": "2023427297",
     "name": "KAILASH KUMAR.P",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-3",
     "sNo": 3,
-    "emisNo": "726",
+    "emisNo": "2025278951",
     "name": "JEGATH JEEVAN . P",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-4",
     "sNo": 4,
-    "emisNo": "704",
+    "emisNo": "2023016789",
     "name": "KAVIPRABHU.S",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-4",
     "sNo": 4,
-    "emisNo": "727",
+    "emisNo": "2023431766",
     "name": "KIRTHICK.T.A",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-5",
     "sNo": 5,
-    "emisNo": "706",
+    "emisNo": "2025394438",
     "name": "MEGANTH.A.M.J",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-5",
     "sNo": 5,
-    "emisNo": "705",
+    "emisNo": "2025155643",
     "name": "KISHORE .B.V",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VII-A1-6",
     "sNo": 6,
-    "emisNo": "707",
+    "emisNo": "2023427764",
     "name": "MOHIT.R",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-6",
     "sNo": 6,
-    "emisNo": "728",
+    "emisNo": "2023428344",
     "name": "NITIN .T.G",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-7",
     "sNo": 7,
-    "emisNo": "708",
+    "emisNo": "2023702450",
     "name": "RITHUL.S",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-7",
     "sNo": 7,
-    "emisNo": "729",
+    "emisNo": "2023741141",
     "name": "ROHAN . M",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-8",
     "sNo": 8,
-    "emisNo": "709",
+    "emisNo": "2022817374",
     "name": "SESHANTH VIKRAM.S",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-8",
     "sNo": 8,
-    "emisNo": "730",
+    "emisNo": "2022896402",
     "name": "SHRI HAREESH. O.G.S",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-9",
     "sNo": 9,
-    "emisNo": "710",
+    "emisNo": "2023051335",
     "name": "SHIDDESHRAM.R.J",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-9",
     "sNo": 9,
-    "emisNo": "731",
+    "emisNo": "2023345245",
     "name": "THATSITH . E",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-10",
     "sNo": 10,
-    "emisNo": "711",
+    "emisNo": "2030983493",
     "name": "SIVAMKUMAR.A",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-10",
     "sNo": 10,
-    "emisNo": "732",
+    "emisNo": "2023594136",
     "name": "VEDHA VYASH. V.R",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VII-A1-11",
     "sNo": 11,
-    "emisNo": "712",
+    "emisNo": "2024448934",
     "name": "VISHWA.A",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VII-A2-11",
     "sNo": 11,
-    "emisNo": "733",
+    "emisNo": "2023439343",
     "name": "ANUJHAA .S",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-12",
     "sNo": 12,
-    "emisNo": "713",
+    "emisNo": "2023642901",
     "name": "YUVRAJ SINGH.U",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-12",
     "sNo": 12,
-    "emisNo": "734",
+    "emisNo": "2023983585",
     "name": "BHINU. C.A",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-13",
     "sNo": 13,
-    "emisNo": "714",
+    "emisNo": "2024074892",
     "name": "AADHIRA.S",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-13",
     "sNo": 13,
-    "emisNo": "735",
+    "emisNo": "2023349417",
     "name": "DEEPTHI . A",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-14",
     "sNo": 14,
-    "emisNo": "715",
-    "name": "KAVISHKA. S.P",
+    "emisNo": "2023439601",
+    "name": "KAVISHKA.S.P",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-14",
     "sNo": 14,
-    "emisNo": "736",
+    "emisNo": "2023423157",
     "name": "DHEEKSHITHA SRI.P",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-15",
     "sNo": 15,
-    "emisNo": "716",
+    "emisNo": "2023309498",
     "name": "KEERTHI C",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-15",
     "sNo": 15,
-    "emisNo": "737",
+    "emisNo": "2025244058",
     "name": "HARINISRI. S",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-16",
     "sNo": 16,
-    "emisNo": "717",
+    "emisNo": "2023649116",
     "name": "MOUNIKAA.N",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-16",
     "sNo": 16,
-    "emisNo": "738",
+    "emisNo": "2023426240",
     "name": "HARSHINI.R",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-17",
     "sNo": 17,
-    "emisNo": "718",
+    "emisNo": "2023147610",
     "name": "PRAVITHRA.P",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-17",
     "sNo": 17,
-    "emisNo": "739",
+    "emisNo": "2023188922",
     "name": "HARSHITHA SHREE. H",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-18",
     "sNo": 18,
-    "emisNo": "719",
+    "emisNo": "2023702630",
     "name": "RITHUSRI.S",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-18",
     "sNo": 18,
-    "emisNo": "740",
+    "emisNo": "2023350563",
     "name": "HEMANYA.K",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-19",
     "sNo": 19,
-    "emisNo": "720",
+    "emisNo": "2023363585",
     "name": "SATHANA.M.V",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-19",
     "sNo": 19,
-    "emisNo": "741",
+    "emisNo": "1025693537",
     "name": "KAUSHITHA. B.S",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-20",
     "sNo": 20,
-    "emisNo": "721",
-    "name": "SHASMITHA SRI . B",
+    "emisNo": "2023366164",
+    "name": "SHASMITHA SRI.B",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-20",
     "sNo": 20,
-    "emisNo": "742",
+    "emisNo": "2023360669",
     "name": "NITHANVI.A",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-21",
     "sNo": 21,
-    "emisNo": "722",
+    "emisNo": "1000000012",
     "name": "SUBHIKSHAA D",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-21",
     "sNo": 21,
-    "emisNo": "743",
+    "emisNo": "2023439691",
     "name": "SAMYUKTHAA .A.P",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A1-22",
     "sNo": 22,
-    "emisNo": "723",
+    "emisNo": "2025291954",
     "name": "SUDHEKSHA.Y.S",
     "grade": "VII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-22",
     "sNo": 22,
-    "emisNo": "744",
+    "emisNo": "2023374199",
     "name": "SRILAKKSHMI .U",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-23",
     "sNo": 23,
-    "emisNo": "745",
+    "emisNo": "2023840022",
     "name": "THANYAA.S.S",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VII-A2-24",
     "sNo": 24,
-    "emisNo": "746",
+    "emisNo": "2025310747",
     "name": "VARSHITHA.N",
     "grade": "VII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-1",
     "sNo": 1,
-    "emisNo": "801",
+    "emisNo": "2023335445",
     "name": "ABHISHEK.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-1",
     "sNo": 1,
-    "emisNo": "825",
+    "emisNo": "2023040856",
     "name": "AATHI KESHAVAAN.S.V",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-2",
     "sNo": 2,
-    "emisNo": "802",
+    "emisNo": "2023115497",
     "name": "ASWANTH.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VIII-A2-2",
     "sNo": 2,
-    "emisNo": "826",
+    "emisNo": "2025325394",
     "name": "DARSHAN KIRUTHIK.V",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-3",
     "sNo": 3,
-    "emisNo": "803",
+    "emisNo": "2023347105",
     "name": "HARIPRANAV.D.V",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-3",
     "sNo": 3,
-    "emisNo": "827",
+    "emisNo": "2023323628",
     "name": "DEEPAK.G.M",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-4",
     "sNo": 4,
-    "emisNo": "804",
+    "emisNo": "2023286066",
     "name": "KANISHK.S.B",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-4",
     "sNo": 4,
-    "emisNo": "828",
+    "emisNo": "2023342984",
     "name": "DHANVANTH.P",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-5",
     "sNo": 5,
-    "emisNo": "805",
+    "emisNo": "2023324914",
     "name": "KARNESH.K.P",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-5",
     "sNo": 5,
-    "emisNo": "829",
+    "emisNo": "2022946522",
     "name": "MEHUL.P.K",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VIII-A1-6",
     "sNo": 6,
-    "emisNo": "806",
+    "emisNo": "2022897844",
     "name": "LAKSHAN.G",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-6",
     "sNo": 6,
-    "emisNo": "830",
+    "emisNo": "2023013024",
     "name": "PRANAV NITHIN.K.H",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-7",
     "sNo": 7,
-    "emisNo": "807",
+    "emisNo": "2023407972",
     "name": "LOKRANJAN.B.L",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-7",
     "sNo": 7,
-    "emisNo": "831",
+    "emisNo": "2023365483",
     "name": "REVANTH.D",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-8",
     "sNo": 8,
-    "emisNo": "808",
+    "emisNo": "2023075354",
     "name": "NIKHIL.C.M",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-8",
     "sNo": 8,
-    "emisNo": "832",
+    "emisNo": "2023729829",
     "name": "SANJITH.S.L",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-9",
     "sNo": 9,
-    "emisNo": "809",
+    "emisNo": "2031015846",
     "name": "PRAJITH.V",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-9",
     "sNo": 9,
-    "emisNo": "833",
+    "emisNo": "2023149614",
     "name": "SIVAPRAKAASH.R.J",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VIII-A1-10",
     "sNo": 10,
-    "emisNo": "810",
+    "emisNo": "2023271203",
     "name": "SAIDANVARSHAN.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-VIII-A2-10",
     "sNo": 10,
-    "emisNo": "834",
+    "emisNo": "2023295319",
     "name": "THANVANTH.S.G",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-11",
     "sNo": 11,
-    "emisNo": "811",
+    "emisNo": "2023286743",
     "name": "SARVESWARAN.S.M",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-11",
     "sNo": 11,
-    "emisNo": "835",
+    "emisNo": "2023374172",
     "name": "THANWANTH.J.D",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-12",
     "sNo": 12,
-    "emisNo": "812",
+    "emisNo": "2023288210",
     "name": "SASHWIN.V.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-12",
     "sNo": 12,
-    "emisNo": "836",
+    "emisNo": "2023299487",
     "name": "VISHNUMITHRAN.P.T",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-13",
     "sNo": 13,
-    "emisNo": "813",
+    "emisNo": "2023760721",
     "name": "SHAMITH.V",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-13",
     "sNo": 13,
-    "emisNo": "837",
+    "emisNo": "2031083726",
     "name": "AMRUTHA ROY.C",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-14",
     "sNo": 14,
-    "emisNo": "814",
+    "emisNo": "2023309033",
     "name": "SIDDARTH.K.J",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-14",
     "sNo": 14,
-    "emisNo": "838",
+    "emisNo": "2022587863",
     "name": "DHANISHKA.S",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-15",
     "sNo": 15,
-    "emisNo": "815",
+    "emisNo": "2023289935",
     "name": "SRI KUMARAN.B",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-15",
     "sNo": 15,
-    "emisNo": "839",
+    "emisNo": "2023352984",
     "name": "DURGA SREE.S",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-16",
     "sNo": 16,
-    "emisNo": "816",
+    "emisNo": "2023297190",
     "name": "THEJASWIN.R.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-16",
     "sNo": 16,
-    "emisNo": "840",
+    "emisNo": "2023610430",
     "name": "KANISHKA.B",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-17",
     "sNo": 17,
-    "emisNo": "817",
+    "emisNo": "2025459375",
     "name": "VARSHAN.J",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-17",
     "sNo": 17,
-    "emisNo": "841",
+    "emisNo": "2023383187",
     "name": "KAVIYA.S",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-18",
     "sNo": 18,
-    "emisNo": "818",
+    "emisNo": "2023706553",
     "name": "DHIVISREE.R.M",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-18",
     "sNo": 18,
-    "emisNo": "842",
+    "emisNo": "2023387083",
     "name": "LAKSHNA.G",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-19",
     "sNo": 19,
-    "emisNo": "819",
+    "emisNo": "2023493601",
     "name": "MIRUTHIKA.S.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-19",
     "sNo": 19,
-    "emisNo": "843",
+    "emisNo": "2022892110",
     "name": "LATYIKKA.G",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-20",
     "sNo": 20,
-    "emisNo": "820",
+    "emisNo": "2023314900",
     "name": "NAVYA.M",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-20",
     "sNo": 20,
-    "emisNo": "844",
+    "emisNo": "2023388802",
     "name": "MADHURAYAZHINI.V.J",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-21",
     "sNo": 21,
-    "emisNo": "821",
+    "emisNo": "2023315148",
     "name": "RETHANYA.S",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-21",
     "sNo": 21,
-    "emisNo": "845",
+    "emisNo": "2022916994",
     "name": "PRANITHA.N.M",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-22",
     "sNo": 22,
-    "emisNo": "822",
+    "emisNo": "2023409989",
     "name": "RITHANYA.S.A",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-22",
     "sNo": 22,
-    "emisNo": "846",
+    "emisNo": "2022961732",
     "name": "RIDUMIKA.G",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-23",
     "sNo": 23,
-    "emisNo": "823",
+    "emisNo": "2023404962",
     "name": "SAIPRAKATHI.V.A",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-23",
     "sNo": 23,
-    "emisNo": "847",
+    "emisNo": "2023401545",
     "name": "RITHANYA.S",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A1-24",
     "sNo": 24,
-    "emisNo": "824",
+    "emisNo": "1000000013",
     "name": "VARSHIKA.K",
     "grade": "VIII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-24",
     "sNo": 24,
-    "emisNo": "848",
+    "emisNo": "2023340348",
     "name": "SHAMAVATH FATHIMA.N",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-25",
     "sNo": 25,
-    "emisNo": "849",
+    "emisNo": "2023832675",
     "name": "SOWMIYA.C.K",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-VIII-A2-26",
     "sNo": 26,
-    "emisNo": "850",
+    "emisNo": "2023052469",
     "name": "SRI NITHI.P",
     "grade": "VIII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-1",
     "sNo": 1,
-    "emisNo": "901",
+    "emisNo": "2023052469",
     "name": "CHIDROOP.M",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-IX-A2-1",
     "sNo": 1,
-    "emisNo": "922",
+    "emisNo": "2021964359",
     "name": "DARSSHWIN.G.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-2",
     "sNo": 2,
-    "emisNo": "902",
+    "emisNo": "2021769471",
     "name": "DARSHAN.P.S",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-2",
     "sNo": 2,
-    "emisNo": "923",
+    "emisNo": "2022046127",
     "name": "DHANVANTH.N",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-3",
     "sNo": 3,
-    "emisNo": "903",
+    "emisNo": "2022586361",
     "name": "DHANISH.D.M",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-3",
     "sNo": 3,
-    "emisNo": "924",
+    "emisNo": "2021945010",
     "name": "JAYA GANESH.C.M",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-4",
     "sNo": 4,
-    "emisNo": "904",
+    "emisNo": "2021964064",
     "name": "DHARINEESH.M.V",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-4",
     "sNo": 4,
-    "emisNo": "925",
+    "emisNo": "2022177701",
     "name": "KAVISH KEERTHIVASHAN.R",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-5",
     "sNo": 5,
-    "emisNo": "905",
+    "emisNo": "2022173928",
     "name": "HANUMITHRAN.M",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-5",
     "sNo": 5,
-    "emisNo": "927",
+    "emisNo": "2021432099",
     "name": "LOGESH.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-6",
     "sNo": 6,
-    "emisNo": "906",
+    "emisNo": "2022175381",
     "name": "JAI PRITHIK .R",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-6",
     "sNo": 6,
-    "emisNo": "928",
+    "emisNo": "2022178876",
     "name": "NEGAN.R.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-7",
     "sNo": 7,
-    "emisNo": "907",
+    "emisNo": "2022172898",
     "name": "KISANTH.L.D",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-7",
     "sNo": 7,
-    "emisNo": "929",
+    "emisNo": "2022179634",
     "name": "PRANAV.M.G",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-8",
     "sNo": 8,
-    "emisNo": "908",
+    "emisNo": "2022173412",
     "name": "MAHADEV JAYAGOPAL.P",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-8",
     "sNo": 8,
-    "emisNo": "930",
+    "emisNo": "2021835264",
     "name": "PRANEETH.V",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-9",
     "sNo": 9,
-    "emisNo": "909",
+    "emisNo": "2022218393",
     "name": "MOHITHDAYA.P",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-IX-A2-9",
     "sNo": 9,
-    "emisNo": "931",
+    "emisNo": "2022608508",
     "name": "PRANESH.M",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-10",
     "sNo": 10,
-    "emisNo": "910",
+    "emisNo": "2021892689",
     "name": "NIKILSARAN.KS",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-IX-A2-10",
     "sNo": 10,
-    "emisNo": "932",
+    "emisNo": "2022181388",
     "name": "PRITHIVI RAJ.R.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-11",
     "sNo": 11,
-    "emisNo": "911",
+    "emisNo": "2022179266",
     "name": "POONJCHEZHIAN.K.K",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-11",
     "sNo": 11,
-    "emisNo": "933",
+    "emisNo": "2021890241",
     "name": "RITHIK.M",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-12",
     "sNo": 12,
-    "emisNo": "912",
+    "emisNo": "2022174156",
     "name": "PRADOSH.G",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-12",
     "sNo": 12,
-    "emisNo": "934",
+    "emisNo": "2022174603",
     "name": "SAAIVARSHAN.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-13",
     "sNo": 13,
-    "emisNo": "913",
+    "emisNo": "2023711529",
     "name": "PUGALENDI.D.R",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-13",
     "sNo": 13,
-    "emisNo": "935",
+    "emisNo": "2022420618",
     "name": "SHRIJESH.P",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-14",
     "sNo": 14,
-    "emisNo": "914",
+    "emisNo": "2022176726",
     "name": "SANJITH.B.K",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-14",
     "sNo": 14,
-    "emisNo": "936",
+    "emisNo": "2025431909",
     "name": "SREE KUMARAN.R",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-15",
     "sNo": 15,
-    "emisNo": "915",
+    "emisNo": "2022178473",
     "name": "SUKASH.S",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-15",
     "sNo": 15,
-    "emisNo": "937",
+    "emisNo": "2022166460",
     "name": "SRI SARVESH.P.R",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-16",
     "sNo": 16,
-    "emisNo": "916",
+    "emisNo": "2022184453",
     "name": "AKSHAYA.A",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-16",
     "sNo": 16,
-    "emisNo": "938",
+    "emisNo": "2021766712",
     "name": "VAISHAV.T",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-17",
     "sNo": 17,
-    "emisNo": "917",
+    "emisNo": "2022187503",
     "name": "DHEEKSITHA.S.P",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-17",
     "sNo": 17,
-    "emisNo": "939",
+    "emisNo": "2021963525",
     "name": "ANU HASINI.N",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-18",
     "sNo": 18,
-    "emisNo": "918",
+    "emisNo": "2022174616",
     "name": "KAVEPREIYA.V.S",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-18",
     "sNo": 18,
-    "emisNo": "940",
+    "emisNo": "2022180332",
     "name": "DHANANI.M",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-19",
     "sNo": 19,
-    "emisNo": "919",
+    "emisNo": "2022606006",
     "name": "LAKSAYA.S",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-19",
     "sNo": 19,
-    "emisNo": "941",
+    "emisNo": "2022515936",
     "name": "HARINI.Y.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-20",
     "sNo": 20,
-    "emisNo": "920",
+    "emisNo": "2023439165",
     "name": "LEHITHA.N",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-20",
     "sNo": 20,
-    "emisNo": "942",
+    "emisNo": "2022181834",
     "name": "JWALA.P.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A1-21",
     "sNo": 21,
-    "emisNo": "921",
+    "emisNo": "1000000014",
     "name": "VYSHNAVI.S",
     "grade": "IX",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-IX-A2-21",
     "sNo": 21,
-    "emisNo": "943",
+    "emisNo": "2022183456",
     "name": "PRANIKA.S",
     "grade": "IX",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-1",
     "sNo": 1,
-    "emisNo": "1001",
+    "emisNo": "2032312594",
     "name": "ASHWATH.J.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-1",
     "sNo": 1,
-    "emisNo": "1045",
+    "emisNo": "1000000015",
     "name": "AGILAN.S",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-2",
     "sNo": 2,
-    "emisNo": "1002",
+    "emisNo": "2020966548",
     "name": "ASHWIN.P.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-2",
     "sNo": 2,
-    "emisNo": "1024",
+    "emisNo": "2020988638",
     "name": "ASWINKUMAR.A",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A1-3",
     "sNo": 3,
-    "emisNo": "1003",
+    "emisNo": "2020720896",
     "name": "AVINASH.M",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-3",
     "sNo": 3,
-    "emisNo": "1025",
+    "emisNo": "2020970098",
     "name": "BAHUL PRANAV.R",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-4",
     "sNo": 4,
-    "emisNo": "1004",
+    "emisNo": "2020970353",
     "name": "ENIYEN.S.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-4",
     "sNo": 4,
-    "emisNo": "1026",
+    "emisNo": "2020616748",
     "name": "DHARRSHAN.V.M",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A1-5",
     "sNo": 5,
-    "emisNo": "1005",
+    "emisNo": "2020967416",
     "name": "HARSHAN.J",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-5",
     "sNo": 5,
-    "emisNo": "1027",
+    "emisNo": "2020616455",
     "name": "GAUTHAM SURYA.T",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-6",
     "sNo": 6,
-    "emisNo": "1006",
+    "emisNo": "2017744746",
     "name": "JAIKRISHIV.V.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-6",
     "sNo": 6,
-    "emisNo": "1028",
+    "emisNo": "2020970696",
     "name": "KIRITTHIK.R.M",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-7",
     "sNo": 7,
-    "emisNo": "1007",
+    "emisNo": "2021058605",
     "name": "KAVITH.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-7",
     "sNo": 7,
-    "emisNo": "1029",
+    "emisNo": "2021007454",
     "name": "LITHICK KRISHNA.V.A",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-8",
     "sNo": 8,
-    "emisNo": "1008",
+    "emisNo": "2020049972",
     "name": "LOGESH.R",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-8",
     "sNo": 8,
-    "emisNo": "1030",
+    "emisNo": "2020967110",
     "name": "NITHIN KARTHI.K.P",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-9",
     "sNo": 9,
-    "emisNo": "1009",
+    "emisNo": "2020418603",
     "name": "MOUNIDH C.K",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-9",
     "sNo": 9,
-    "emisNo": "1031",
+    "emisNo": "2020961797",
     "name": "PRAJITH.S.P",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-10",
     "sNo": 10,
-    "emisNo": "1010",
+    "emisNo": "2017719046",
     "name": "NANDHA KISHORE.A.P",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-10",
     "sNo": 10,
-    "emisNo": "1032",
+    "emisNo": "2020969607",
     "name": "SABARI.T",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-11",
     "sNo": 11,
-    "emisNo": "1011",
+    "emisNo": "2020967166",
     "name": "PRANAV PRAKASH.K",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-11",
     "sNo": 11,
-    "emisNo": "1033",
+    "emisNo": "2023964126",
     "name": "SURENDAR.T",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A1-12",
     "sNo": 12,
-    "emisNo": "1012",
+    "emisNo": "2020434199",
     "name": "RISHINANDHAN.B.T",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-12",
     "sNo": 12,
-    "emisNo": "1034",
+    "emisNo": "2020969891",
     "name": "DEEKSHITHA.R",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-13",
     "sNo": 13,
-    "emisNo": "1013",
+    "emisNo": "2020489681",
     "name": "SASHVANTH.T.M",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-13",
     "sNo": 13,
-    "emisNo": "1035",
+    "emisNo": "2020968203",
     "name": "DIKSHA SAKTHIVEL",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-14",
     "sNo": 14,
-    "emisNo": "1014",
+    "emisNo": "2020971199",
     "name": "SHAAI GUGAN.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-14",
     "sNo": 14,
-    "emisNo": "1036",
+    "emisNo": "2021055247",
     "name": "HARSHAVARTHINI.K.K",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-15",
     "sNo": 15,
-    "emisNo": "1015",
+    "emisNo": "2020967633",
     "name": "SIRAGIRI.S.A",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-15",
     "sNo": 15,
-    "emisNo": "1037",
+    "emisNo": "2020968329",
     "name": "ILAKIYA.K.L",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-16",
     "sNo": 16,
-    "emisNo": "1016",
+    "emisNo": "2023481895",
     "name": "THIRUKUMARAN.T",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-X-A2-16",
     "sNo": 16,
-    "emisNo": "1038",
+    "emisNo": "2020970033",
     "name": "KALANJIYAA.V",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-17",
     "sNo": 17,
-    "emisNo": "1017",
+    "emisNo": "2020489158",
     "name": "VISHVHA.S.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-17",
     "sNo": 17,
-    "emisNo": "1039",
+    "emisNo": "2020391210",
     "name": "PRANA VARNAA.P",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-18",
     "sNo": 18,
-    "emisNo": "1018",
+    "emisNo": "2020968138",
     "name": "DHIEYA SHREE.A.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-18",
     "sNo": 18,
-    "emisNo": "1040",
+    "emisNo": "2020970319",
     "name": "PRANETHA.K",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-19",
     "sNo": 19,
-    "emisNo": "1019",
+    "emisNo": "2020970379",
     "name": "ROSHINI.M",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-19",
     "sNo": 19,
-    "emisNo": "1041",
+    "emisNo": "2020970448",
     "name": "SAMYUKTHA.P.M",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-20",
     "sNo": 20,
-    "emisNo": "1020",
+    "emisNo": "2020971851",
     "name": "SAMYUKTHA.S.B",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-20",
     "sNo": 20,
-    "emisNo": "1042",
+    "emisNo": "2020462792",
     "name": "SHIVANI.S",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-21",
     "sNo": 21,
-    "emisNo": "1021",
+    "emisNo": "2020971871",
     "name": "SANGAMITRA.P.T",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-21",
     "sNo": 21,
-    "emisNo": "1043",
+    "emisNo": "2020485172",
     "name": "SUDEEPA.S",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-22",
     "sNo": 22,
-    "emisNo": "1022",
+    "emisNo": "2020970482",
     "name": "SRIMATHI.S",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A2-22",
     "sNo": 22,
-    "emisNo": "1044",
+    "emisNo": "2020968710",
     "name": "TANISKA.Y.G",
     "grade": "X",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-X-A1-23",
     "sNo": 23,
-    "emisNo": "1023",
+    "emisNo": "2020986369",
     "name": "YHALINI.V",
     "grade": "X",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-1",
     "sNo": 1,
-    "emisNo": "11001",
+    "emisNo": "2017689547",
     "name": "DHANVAND.S.S",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-1",
     "sNo": 1,
-    "emisNo": "11029",
+    "emisNo": "2017085828",
     "name": "PRADHEEP.N.S",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-2",
     "sNo": 2,
-    "emisNo": "11002",
+    "emisNo": "2016924808",
     "name": "GOWSHIK.V.M",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-2",
     "sNo": 2,
-    "emisNo": "11030",
+    "emisNo": "2017639986",
     "name": "SRINATH.P.S",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-3",
     "sNo": 3,
-    "emisNo": "11003",
+    "emisNo": "2017680344",
     "name": "HARISHVELAVAN.R",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A2-3",
     "sNo": 3,
-    "emisNo": "11031",
+    "emisNo": "2017676388",
     "name": "VISHANTH.SM",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-4",
     "sNo": 4,
-    "emisNo": "11004",
+    "emisNo": "2014690029",
     "name": "LALIKTH.M.D",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A2-4",
     "sNo": 4,
-    "emisNo": "11032",
+    "emisNo": "2014781495",
     "name": "YUVARAJ.M",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-5",
     "sNo": 5,
-    "emisNo": "11005",
+    "emisNo": "2017642317",
     "name": "NISHANTH.M",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A2-5",
     "sNo": 5,
-    "emisNo": "11033",
+    "emisNo": "2016941029",
     "name": "MAHI VARSHAA.P.S",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-6",
     "sNo": 6,
-    "emisNo": "11006",
+    "emisNo": "2017148451",
     "name": "PRIYADHARSHAN.S",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-6",
     "sNo": 6,
-    "emisNo": "11034",
+    "emisNo": "2017613376",
     "name": "SHIVANI SREE.E",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-7",
     "sNo": 7,
-    "emisNo": "11007",
+    "emisNo": "2017148451",
     "name": "RITHIKA.P",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-7",
     "sNo": 7,
-    "emisNo": "11035",
+    "emisNo": "2017614150",
     "name": "SHUBHASRI.K.S",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-8",
     "sNo": 8,
-    "emisNo": "11008",
+    "emisNo": "2017613672",
     "name": "SHRUTHI.S.S",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-8",
     "sNo": 8,
-    "emisNo": "11036",
+    "emisNo": "2017641942",
     "name": "DEEPAK.A.V",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-9",
     "sNo": 9,
-    "emisNo": "11009",
+    "emisNo": "2017524557",
     "name": "YAZHINI.S",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-9",
     "sNo": 9,
-    "emisNo": "11037",
+    "emisNo": "2017691034",
     "name": "KALAIARASU.P.G",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-10",
     "sNo": 10,
-    "emisNo": "11010",
+    "emisNo": "2017642270",
     "name": "HARIHARESHWAR.V.J",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-10",
     "sNo": 10,
-    "emisNo": "11038",
+    "emisNo": "2016939219",
     "name": "ABISHRI.K.R",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-11",
     "sNo": 11,
-    "emisNo": "11011",
+    "emisNo": "2017636456",
     "name": "HARISH.K",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A2-11",
     "sNo": 11,
-    "emisNo": "11039",
+    "emisNo": "2017613325",
     "name": "PRAGALYA.R",
     "grade": "XI",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-12",
     "sNo": 12,
-    "emisNo": "11012",
+    "emisNo": "2016925577",
     "name": "NISITH MOHAAMMED.H",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-13",
     "sNo": 13,
-    "emisNo": "11013",
+    "emisNo": "2021342157",
     "name": "NITHISH.S",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-14",
     "sNo": 14,
-    "emisNo": "11014",
+    "emisNo": "1025945504",
     "name": "NITISH.K.R",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-15",
     "sNo": 15,
-    "emisNo": "11015",
+    "emisNo": "2017150516",
     "name": "PRANESH.D",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-16",
     "sNo": 16,
-    "emisNo": "11016",
+    "emisNo": "2017787378",
     "name": "ROHIT.D",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-17",
     "sNo": 17,
-    "emisNo": "11017",
+    "emisNo": "2016938414",
     "name": "VAISHNAV.D",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-18",
     "sNo": 18,
-    "emisNo": "11018",
+    "emisNo": "2017691588",
     "name": "VELU MAHENDRA.K",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XI-A1-19",
     "sNo": 19,
-    "emisNo": "11019",
+    "emisNo": "2016941379",
     "name": "MIDUNA.R",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-20",
     "sNo": 20,
-    "emisNo": "11020",
+    "emisNo": "2017642396",
     "name": "PAVISHNA.G",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-21",
     "sNo": 21,
-    "emisNo": "11021",
+    "emisNo": "2017327884",
     "name": "THIRUVARUL.J",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XI-A1-22",
     "sNo": 22,
-    "emisNo": "11022",
+    "emisNo": "2017614238",
     "name": "YOGAMITHRA.M",
     "grade": "XI",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-1",
     "sNo": 1,
-    "emisNo": "12001",
+    "emisNo": "2016098823",
     "name": "DHANIN.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A2-1",
     "sNo": 1,
-    "emisNo": "12035",
+    "emisNo": "2016096854",
     "name": "BALAJI.S.K",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-2",
     "sNo": 2,
-    "emisNo": "12002",
+    "emisNo": "1000000016",
     "name": "GANGIPAKA PRINCE",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A2-2",
     "sNo": 2,
-    "emisNo": "12036",
+    "emisNo": "2026279121",
     "name": "KARTHIK.P.P",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-3",
     "sNo": 3,
-    "emisNo": "12003",
+    "emisNo": "2015943306",
     "name": "HARISH.P.K",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A2-3",
     "sNo": 3,
-    "emisNo": "12037",
+    "emisNo": "2015948573",
     "name": "KISHORE KUMAR.P.K",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-4",
     "sNo": 4,
-    "emisNo": "12004",
+    "emisNo": "2016453342",
     "name": "NAVANEETH.U.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-4",
     "sNo": 4,
-    "emisNo": "12038",
+    "emisNo": "2016629920",
     "name": "RITHISH PRABHU.B.T",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-5",
     "sNo": 5,
-    "emisNo": "12005",
+    "emisNo": "2014846715",
     "name": "ROHITH.V.G",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-5",
     "sNo": 5,
-    "emisNo": "12039",
+    "emisNo": "2019774565",
     "name": "SREI VERSSHUN.S.K",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-6",
     "sNo": 6,
-    "emisNo": "12006",
+    "emisNo": "2019818746",
     "name": "TEJAASWIN.A",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-6",
     "sNo": 6,
-    "emisNo": "12040",
+    "emisNo": "2019922396",
     "name": "DIVYADARSHINI.S",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-7",
     "sNo": 7,
-    "emisNo": "12007",
+    "emisNo": "2014752466",
     "name": "AASINEE.C",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-7",
     "sNo": 7,
-    "emisNo": "12041",
+    "emisNo": "2023939029",
     "name": "MRUTHIKA S M",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-8",
     "sNo": 8,
-    "emisNo": "12008",
+    "emisNo": "2023193016",
     "name": "DEEKSHA.R.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-8",
     "sNo": 8,
-    "emisNo": "12042",
+    "emisNo": "2019771827",
     "name": "POORVA.M",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-9",
     "sNo": 9,
-    "emisNo": "12009",
+    "emisNo": "2014780607",
     "name": "DHARANI SHREE.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-9",
     "sNo": 9,
-    "emisNo": "12043",
+    "emisNo": "2014875796",
     "name": "SWETHA.C",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-10",
     "sNo": 10,
-    "emisNo": "12010",
+    "emisNo": "2019535522",
     "name": "ELAKKIYAA.V.G",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-10",
     "sNo": 10,
-    "emisNo": "12044",
+    "emisNo": "2016078220",
     "name": "MITHUNESH.P",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-11",
     "sNo": 11,
-    "emisNo": "12011",
+    "emisNo": "2015296570",
     "name": "KANESKA.B.B",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A2-11",
     "sNo": 11,
-    "emisNo": "12045",
+    "emisNo": "2015055260",
     "name": "MANU VIDHYA.S",
     "grade": "XII",
-    "section": "A2"
+    "section": "A2",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-12",
     "sNo": 12,
-    "emisNo": "12012",
+    "emisNo": "2014872805",
     "name": "KRISHANDHINI.K",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-13",
     "sNo": 13,
-    "emisNo": "12013",
+    "emisNo": "2016167932",
     "name": "RIKASHINII.P.G",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-14",
     "sNo": 14,
-    "emisNo": "12014",
+    "emisNo": "2013467073",
     "name": "VEDHA LAKSHMI.B",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-15",
     "sNo": 15,
-    "emisNo": "12015",
+    "emisNo": "2014669987",
     "name": "AJAAY.P.K",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-16",
     "sNo": 16,
-    "emisNo": "12016",
+    "emisNo": "2016097181",
     "name": "BALAMITHRAN. S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-17",
     "sNo": 17,
-    "emisNo": "12017",
+    "emisNo": "2016453341",
     "name": "BENO JOEL.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-18",
     "sNo": 18,
-    "emisNo": "12018",
+    "emisNo": "2015833458",
     "name": "DHARANEESH.V.T",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-19",
     "sNo": 19,
-    "emisNo": "12019",
+    "emisNo": "2014665495",
     "name": "JAYESH.P",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-20",
     "sNo": 20,
-    "emisNo": "12020",
+    "emisNo": "2015272866",
     "name": "KAPILAN.R",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-21",
     "sNo": 21,
-    "emisNo": "12021",
+    "emisNo": "2016123624",
     "name": "MITHUN RRAM.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-22",
     "sNo": 22,
-    "emisNo": "12022",
+    "emisNo": "2019772410",
     "name": "PRAKKUL SEKAR",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-23",
     "sNo": 23,
-    "emisNo": "12023",
+    "emisNo": "1000000017",
     "name": "RAGHIPATTU HARSHAVARDHAN",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-24",
     "sNo": 24,
-    "emisNo": "12024",
+    "emisNo": "2016053626",
     "name": "RITHUN.A",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-25",
     "sNo": 25,
-    "emisNo": "12025",
+    "emisNo": "2015572929",
     "name": "SELVAKUMAR.S.R",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-26",
     "sNo": 26,
-    "emisNo": "12026",
+    "emisNo": "2016095719",
     "name": "SHAGAN.R.S",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-27",
     "sNo": 27,
-    "emisNo": "12027",
+    "emisNo": "2015001079",
     "name": "SHARVESH.G",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-28",
     "sNo": 28,
-    "emisNo": "12028",
+    "emisNo": "2015613364",
     "name": "THENNAVAN.S.R",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Hostel"
   },
   {
     "id": "stu-XII-A1-29",
     "sNo": 29,
-    "emisNo": "12029",
+    "emisNo": "2016096405",
     "name": "VEDAKAWIN.R.M",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "BOY",
+    "boarding": "Day Scholar"
   },
   {
     "id": "stu-XII-A1-30",
     "sNo": 30,
-    "emisNo": "12030",
+    "emisNo": "2015259730",
     "name": "DHANUSHRI.N.M",
     "grade": "XII",
-    "section": "A1"
+    "section": "A1",
+    "gender": "GIRL",
+    "boarding": "Day Scholar"
   }
 ]

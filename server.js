@@ -658,6 +658,8 @@ const server = http.createServer(async (req, res) => {
         name,
         grade,
         section,
+        gender: body.gender === 'GIRL' ? 'GIRL' : (body.gender === 'BOY' ? 'BOY' : ''),
+        boarding: body.boarding === 'Hostel' ? 'Hostel' : 'Day Scholar',
         enteredBy: currentUser.name,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
@@ -691,6 +693,8 @@ const server = http.createServer(async (req, res) => {
         name,
         grade,
         section: section || existing.section,
+        gender: body.gender !== undefined ? body.gender : (existing.gender || ''),
+        boarding: body.boarding === 'Hostel' ? 'Hostel' : (body.boarding === 'Day Scholar' ? 'Day Scholar' : (existing.boarding || 'Day Scholar')),
         updatedBy: currentUser.name,
         updatedAt: new Date().toISOString()
       };

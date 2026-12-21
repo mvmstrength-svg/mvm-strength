@@ -349,6 +349,16 @@
                 <option value="A1">A1</option>
                 <option value="A2">A2</option>
               </select>
+              <select id="stuFilterGender" class="input select-sm">
+                <option value="">All Gender</option>
+                <option value="BOY">BOY</option>
+                <option value="GIRL">GIRL</option>
+              </select>
+              <select id="stuFilterBoarding" class="input select-sm">
+                <option value="">All (DS / Hostel)</option>
+                <option value="Day Scholar">Day Scholar</option>
+                <option value="Hostel">Hostel</option>
+              </select>
               <span class="badge badge-muted" id="studentsCountBadge">0 Students</span>
             </div>
             <div class="toolbar-right">
@@ -366,6 +376,8 @@
                   <th>Student Name</th>
                   <th>Class</th>
                   <th>Section</th>
+                  <th>Gender</th>
+                  <th>Day Scholar / Hostel</th>
                   <th class="no-print">Actions</th>
                 </tr>
               </thead>
@@ -751,6 +763,22 @@
           <div class="form-group">
             <label for="stuSNo">S.No.</label>
             <input type="number" id="stuSNo" class="input" min="1" placeholder="Auto" />
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="stuGender">Gender *</label>
+            <select id="stuGender" class="input" required>
+              <option value="BOY">BOY</option>
+              <option value="GIRL">GIRL</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stuBoarding">Day Scholar / Hostel *</label>
+            <select id="stuBoarding" class="input" required>
+              <option value="Day Scholar">Day Scholar</option>
+              <option value="Hostel">Hostel</option>
+            </select>
           </div>
         </div>
         <div class="modal-footer">
