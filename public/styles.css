@@ -1,14 +1,14 @@
 :root {
-  --bg: #f1f5f4;
+  --bg: #f5f6fb;
   --surface: #ffffff;
   --text: #0f172a;
   --muted: #64748b;
-  --border: #dce5e3;
-  --primary: #0f766e;
-  --primary-hover: #0d9488;
-  --accent: #d97706;
+  --border: #e2e5f0;
+  --primary: #4338ca;
+  --primary-hover: #4f46e5;
+  --accent: #f59e0b;
   --peach: #fce1cc;
-  --blue-tint: #dbeafe;
+  --blue-tint: #e0e7ff;
   --grey-head: #cbd5e1;
   --total-orange: #f9b88b;
   --success: #15803d;
@@ -18,7 +18,7 @@
   --danger: #b91c1c;
   --danger-bg: #fee2e2;
   --radius: 12px;
-  --shadow: 0 2px 6px rgba(6, 78, 59, 0.06), 0 6px 16px rgba(15, 23, 42, 0.04);
+  --shadow: 0 2px 6px rgba(30, 27, 75, 0.06), 0 6px 16px rgba(15, 23, 42, 0.04);
 }
 
 * {
@@ -42,7 +42,7 @@ body {
 
 /* Topbar */
 .topbar {
-  background: linear-gradient(135deg, #022c22 0%, #065f46 65%, #0f766e 100%);
+  background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
   color: #fff;
   padding: 10px 18px;
   display: flex;
@@ -50,7 +50,7 @@ body {
   justify-content: space-between;
   gap: 10px;
   flex-wrap: nowrap;
-  box-shadow: 0 4px 14px rgba(2, 44, 34, 0.22);
+  box-shadow: 0 4px 14px rgba(30, 27, 75, 0.24);
 }
 
 .brand {
@@ -64,8 +64,8 @@ body {
   width: 38px;
   height: 38px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #fcd34d, #f59e0b);
-  color: #022c22;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #1e1b4b;
   font-weight: 900;
   font-size: 12px;
   display: grid;
@@ -864,7 +864,7 @@ body {
   text-align: left;
 }
 
-/* Login Screen & Auth UI (Emerald & Champagne Gold Theme) */
+/* Login Screen & Auth UI (Royal Indigo & Platinum Gold Theme) */
 .login-screen {
   min-height: 100vh;
   display: flex;
@@ -873,9 +873,9 @@ body {
   padding: 20px;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle at 15% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
-              radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.2), transparent 45%),
-              linear-gradient(135deg, #031a18 0%, #072e2b 55%, #0b1320 100%);
+  background: radial-gradient(circle at 18% 20%, rgba(99, 102, 241, 0.32), transparent 45%),
+              radial-gradient(circle at 84% 82%, rgba(245, 158, 11, 0.2), transparent 45%),
+              linear-gradient(135deg, #0f0c29 0%, #1e1b4b 55%, #111827 100%);
 }
 
 .login-shell {
@@ -886,14 +886,14 @@ body {
   background: #fff;
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 30px 75px rgba(2, 16, 14, 0.55);
+  box-shadow: 0 30px 75px rgba(15, 12, 41, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .login-hero {
-  background: radial-gradient(circle at 25% 15%, rgba(45, 212, 191, 0.22), transparent 55%),
+  background: radial-gradient(circle at 25% 15%, rgba(129, 140, 248, 0.28), transparent 55%),
               radial-gradient(circle at 80% 85%, rgba(251, 191, 36, 0.2), transparent 50%),
-              linear-gradient(155deg, #022c22 0%, #065f46 52%, #0f766e 100%);
+              linear-gradient(155deg, #1e1b4b 0%, #3730a3 52%, #4f46e5 100%);
   color: #fff;
   padding: 40px 32px;
   display: flex;
@@ -969,7 +969,7 @@ body {
 .login-panel-head h2 {
   font-size: 23px;
   font-weight: 800;
-  color: #064e3b;
+  color: #1e1b4b;
 }
 
 .login-panel-head p {
@@ -986,7 +986,7 @@ body {
 
 .login-select {
   font-weight: 600;
-  color: #064e3b;
+  color: #1e1b4b;
   background-color: #f8fafc;
 }
 
@@ -1025,8 +1025,8 @@ body {
   font-weight: 700;
   margin-top: 4px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0f766e 0%, #064e3b 100%);
-  box-shadow: 0 8px 20px rgba(15, 118, 110, 0.3);
+  background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
 }
 
 .login-error {
@@ -1842,8 +1842,8 @@ body {
 
 /* Admission Sub-Navigation Bar */
 .sub-nav-bar {
-  background: #e6f0ee;
-  border-bottom: 1px solid #cce0dc;
+  background: #ebedf7;
+  border-bottom: 1px solid #d5daf0;
   padding: 8px 20px;
 }
 
