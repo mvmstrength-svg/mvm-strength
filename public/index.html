@@ -16,12 +16,36 @@
   <!-- LOGIN SCREEN -->
   <div id="loginScreen" class="login-screen">
     <div class="login-shell">
-      <!-- Modern Minimalist Graphical Left Hero Panel -->
+      <!-- Modern Emerald & Gold Left Hero Panel -->
       <div class="login-hero">
         <div class="login-hero-glow" aria-hidden="true"></div>
         <div class="login-hero-center">
-          <div class="login-logo-ring">
-            <div class="brand-crest login-crest-lg">MVM</div>
+          <div class="login-logo-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120" width="108" height="108" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mvmShieldGrad" x1="16" y1="10" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde68a" />
+                  <stop offset="50%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#b45309" />
+                </linearGradient>
+                <linearGradient id="mvmInnerGrad" x1="24" y1="18" x2="96" y2="102" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#065f46" />
+                  <stop offset="100%" stop-color="#022c22" />
+                </linearGradient>
+              </defs>
+              <!-- Outer Gold Shield -->
+              <path d="M60 8 L102 24 V58 C102 84 84 102 60 112 C36 102 18 84 18 58 V24 L60 8 Z" fill="url(#mvmShieldGrad)" />
+              <!-- Inner Emerald Shield -->
+              <path d="M60 14 L96 28 V57 C96 80 80 96 60 105 C40 96 24 80 24 57 V28 L60 14 Z" fill="url(#mvmInnerGrad)" />
+              <!-- Rising Sun / Knowledge Crown -->
+              <circle cx="60" cy="36" r="8" fill="#fcd34d" />
+              <path d="M46 40 C50 31, 70 31, 74 40" stroke="#fde68a" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+              <!-- Bold MVM Monogram -->
+              <text x="60" y="69" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="900" letter-spacing="1.5">MVM</text>
+              <!-- Open Book Accent -->
+              <path d="M38 80 Q49 75 60 82 Q71 75 82 80" stroke="#fcd34d" stroke-width="2.6" stroke-linecap="round" fill="none" />
+              <path d="M42 86 Q51 82 60 87 Q69 82 78 86" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.75" />
+            </svg>
           </div>
           <h1 class="login-school-title">Maharishi Vidya Mandir</h1>
           <span class="login-hero-badge">Campus Portal 2026–27</span>
