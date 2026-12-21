@@ -353,10 +353,12 @@ const server = http.createServer(async (req, res) => {
 
       const continuousLeave = detectContinuousLeave(absentDatesByStudent, false);
 
-      // Hostel continuous leave & today's hostel absentees
+      // Hostel continuous leave & today's hostel absentees (room-wise)
       const hostelAbsentDates = new Map();
       let hostelMorningAbsent = 0;
       let hostelAfternoonAbsent = 0;
+      const hostelMorningList = [];
+      const hostelAfternoonList = [];
       for (const rec of Object.values(data.hostelAttendance || {})) {
         if (!rec || !rec.date) continue;
         const absIds = Array.isArray(rec.absentees) ? rec.absentees : [];
@@ -365,10 +367,30 @@ const server = http.createServer(async (req, res) => {
           hostelAbsentDates.get(sid).add(rec.date);
         }
         if (rec.date === attDate) {
-          if (rec.session === 'Afternoon') hostelAfternoonAbsent += absIds.length;
-          else hostelMorningAbsent += absIds.length;
+          const absDetails = absIds.map(sid => studentMap.get(sid)).filter(Boolean).map(st => ({
+            id: st.id,
+            name: st.name,
+            emisNo: st.emisNo || '',
+            grade: st.grade,
+            section: st.section
+          }));
+          const entry = {
+            room: rec.room || 'Room 1',
+            absentCount: absIds.length,
+            totalCount: Number(rec.totalCount || 0),
+            absentees: absDetails
+          };
+          if (rec.session === 'Afternoon') {
+            hostelAfternoonAbsent += absIds.length;
+            hostelAfternoonList.push(entry);
+          } else {
+            hostelMorningAbsent += absIds.length;
+            hostelMorningList.push(entry);
+          }
         }
       }
+      hostelMorningList.sort((a, b) => a.room.localeCompare(b.room));
+      hostelAfternoonList.sort((a, b) => a.room.localeCompare(b.room));
       const hostelContinuousLeave = detectContinuousLeave(hostelAbsentDates, true);
 
       const students = data.students || [];
@@ -407,7 +429,9 @@ const server = http.createServer(async (req, res) => {
           continuousLeave,
           hostelContinuousLeave,
           hostelMorningAbsent,
-          hostelAfternoonAbsent
+          hostelAfternoonAbsent,
+          hostelMorning: hostelMorningList,
+          hostelAfternoon: hostelAfternoonList
         },
         enquiryStats: {
           total: enquiries.length,

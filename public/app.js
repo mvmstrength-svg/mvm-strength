@@ -441,6 +441,28 @@ async function loadDashboard() {
     document.getElementById('dashMorningList').innerHTML = renderSessionList(attendanceSummary.morning);
     document.getElementById('dashAfternoonList').innerHTML = renderSessionList(attendanceSummary.afternoon);
 
+    // Render Hostel Attendance Split (Morning vs Afternoon)
+    document.getElementById('dashHostelMorningCount').textContent = `${attendanceSummary.hostelMorningAbsent || 0} Absent`;
+    document.getElementById('dashHostelAfternoonCount').textContent = `${attendanceSummary.hostelAfternoonAbsent || 0} Absent`;
+    const renderHostelSessionList = (items) => {
+      if (!items || !items.length) {
+        return `<p style="font-size:12.5px;color:#64748b;">No hostel attendance saved for this date/session yet.</p>`;
+      }
+      return items.map(it => `
+        <div class="att-class-row">
+          <div class="att-class-top">
+            <span>${escapeHtml(it.room)}</span>
+            <span class="badge ${it.absentCount > 0 ? 'badge-confirm' : 'badge-admitted'}">${it.absentCount} Absent / ${it.totalCount}</span>
+          </div>
+          ${it.absentees.length
+            ? `<div class="att-names">${it.absentees.map(a => `${escapeHtml(a.name)} (${escapeHtml(a.grade)})`).join(', ')}</div>`
+            : `<div style="font-size:11.5px;color:#15803d;margin-top:2px;">All Present</div>`}
+        </div>
+      `).join('');
+    };
+    document.getElementById('dashHostelMorningList').innerHTML = renderHostelSessionList(attendanceSummary.hostelMorning);
+    document.getElementById('dashHostelAfternoonList').innerHTML = renderHostelSessionList(attendanceSummary.hostelAfternoon);
+
     // 3+ Days Continuous Leave Alert (Mirror Note + Hostel)
     const mirrorCl = (attendanceSummary.continuousLeave || []).map(c => ({ ...c, source: 'Class' }));
     const hostelCl = (attendanceSummary.hostelContinuousLeave || []).map(c => ({ ...c, source: `Hostel • ${c.room || 'Room 1'}` }));

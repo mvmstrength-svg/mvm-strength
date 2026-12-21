@@ -10,6 +10,9 @@
   <link rel="icon" type="image/png" href="/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="/icons/icon-192.png" />
   <title>MVM — Admission Enquiry &amp; School Strength</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -29,8 +32,8 @@
                   <stop offset="100%" stop-color="#b45309" />
                 </linearGradient>
                 <linearGradient id="mvmInnerGrad" x1="24" y1="18" x2="96" y2="102" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#312e81" />
-                  <stop offset="100%" stop-color="#1e1b4b" />
+                  <stop offset="0%" stop-color="#1e293b" />
+                  <stop offset="100%" stop-color="#0f172a" />
                 </linearGradient>
               </defs>
               <!-- Outer Gold Shield -->
@@ -171,6 +174,32 @@
                 <span class="badge badge-confirm" id="dashAfternoonAbsentCount">0 Absent</span>
               </div>
               <div id="dashAfternoonList" class="att-split-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hostel Attendance Split (Morning vs Afternoon / Evening) -->
+        <div class="card" style="margin-bottom: 18px;">
+          <div class="card-header">
+            <h2>Hostel Attendance (Morning vs Afternoon / Evening)</h2>
+            <button class="btn btn-sm btn-ghost" data-goto="hostel">Hostel Attendance →</button>
+          </div>
+
+          <div class="att-split-grid">
+            <div class="att-split-box">
+              <div class="att-split-head">
+                <strong>Hostel Morning Absentees</strong>
+                <span class="badge badge-confirm" id="dashHostelMorningCount">0 Absent</span>
+              </div>
+              <div id="dashHostelMorningList" class="att-split-list"></div>
+            </div>
+
+            <div class="att-split-box">
+              <div class="att-split-head">
+                <strong>Hostel Afternoon / Evening Absentees</strong>
+                <span class="badge badge-confirm" id="dashHostelAfternoonCount">0 Absent</span>
+              </div>
+              <div id="dashHostelAfternoonList" class="att-split-list"></div>
             </div>
           </div>
         </div>
