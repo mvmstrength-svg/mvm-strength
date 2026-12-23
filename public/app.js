@@ -121,11 +121,11 @@ function applyRoleUI() {
   document.getElementById('btnQuickNewEnquiry').style.display = (admin || role === 'staff') ? 'inline-flex' : 'none';
 
   // Strict per-role visibility
-  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = (role !== 'bufee') ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = (role !== 'bufee' && role !== 'ro') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="admission"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="attendance"]').style.display = (admin || role === 'mirror' || role === 'hostel') ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="maintenance"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="maintenance"]').style.display = (admin || role === 'ro') ? 'inline-block' : 'none';
 
   // Role-scoped Dashboard card visibility (read-only views for staff, mirror, hostel)
   const showStrengthDash = admin || role === 'staff';
@@ -156,16 +156,16 @@ function applyRoleUI() {
   document.querySelector('.sub-nav-tab[data-tab="hostel"]').style.display = (admin || role === 'hostel') ? 'inline-block' : 'none';
 
   // Maintenance sub-tabs
-  document.querySelector('.sub-nav-tab[data-tab="ro"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="ro"]').style.display = (admin || role === 'ro') ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="mess"]').style.display = admin ? 'inline-block' : 'none';
 
-  // B&U Fee: both admin and bufee see Fee Rate Card (read-only for bufee), Student Fee Calculator, and Summary
+  // B&U Fee: both admin and bufee see Fee Rate Card (read-only for bufee), Student Fee Calculator, and Summary (Summary opens first)
   const btnBuRates = document.getElementById('btnBuSubRates');
   if (btnBuRates) btnBuRates.style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
   setDisp('btnAddBuItem', admin);
   setDisp('btnSaveBuRates', admin);
-  if (!admin && role === 'bufee') {
-    switchBuSubTab('calc');
+  if (admin || role === 'bufee') {
+    switchBuSubTab('summary');
   }
 }
 
@@ -179,8 +179,9 @@ function showAppShell(user) {
     admin: 'dashboard',
     staff: 'dashboard',
     mirror: 'mirrornote',
-    hostel: 'hostel',
-    bufee: 'bufee'
+    hostel: 'dashboard',
+    bufee: 'bufee',
+    ro: 'ro'
   };
   switchTab(roleDefaultTab[user.role] || 'enquiries');
 }
@@ -1564,6 +1565,10 @@ async function loadBuFee() {
   renderBuRatesTable();
   renderBuCalcTable();
   renderBuSummary();
+  if (!state.buInitialized) {
+    state.buInitialized = true;
+    switchBuSubTab('summary');
+  }
 }
 
 async function addNewBuItem() {
@@ -2718,7 +2723,7 @@ function exportMessPaymentsCsv() {
   downloadCsv('mess_payments.csv', [header, ...rows]);
 }
 
-// MAINTENANCE -> RO & WATER TANKS (Live iTank Sync + RO Efficiency & Filter/Membrane Log)
+// MAINTENANCE -> RO & WATER TANKS (Live iTank Sync + Excel-Exact RO Efficiency & Filter/Membrane Log)
 async function loadRo() {
   const dateEl = document.getElementById('roLogDate');
   if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
@@ -2728,8 +2733,22 @@ async function loadRo() {
   ]);
   state.ro.logs = logsRes.logs || [];
   state.ro.summary = logsRes.summary || {};
+  state.ro.baselineHrs = logsRes.baselineHrs || 0;
+  const baseEl = document.getElementById('roBaselineHrs');
+  if (baseEl) baseEl.value = state.ro.baselineHrs || '';
   renderRoEffSummary();
   renderRoLogsTable();
+}
+
+async function saveRoBaseline() {
+  const val = Math.max(0, Number(document.getElementById('roBaselineHrs').value) || 0);
+  const res = await api('/api/ro/baseline', { method: 'PUT', body: JSON.stringify({ baselineHrs: val }) });
+  state.ro.logs = res.logs || [];
+  state.ro.summary = res.summary || {};
+  state.ro.baselineHrs = res.baselineHrs || 0;
+  renderRoEffSummary();
+  renderRoLogsTable();
+  showToast(`Initial Running Hrs set to ${val}`);
 }
 
 async function refreshRoLive(silent) {
@@ -2839,12 +2858,13 @@ function renderRoLive(live) {
 }
 
 function renderRoEffSummary() {
-  const s = state.ro.summary || { totalRunHours: 0, totalPureLitres: 0, totalWasteLitres: 0, avgRecoveryPct: 0, hoursSinceFilter: 0, hoursSinceMembrane: 0 };
+  const s = state.ro.summary || { totalRunHours: 0, totalRawWater: 0, totalRoWater: 0, overallRoPct: 0, latestRoPct: 0, avgRawPerDay: 0, avgRoPerDay: 0, hoursSinceFilter: 0, hoursSinceMembrane: 0 };
+  const pctAccent = s.latestRoPct > 0 && s.latestRoPct < 30 ? 'kpi-accent-rose' : 'kpi-accent-green';
   const cards = [
-    { accent: 'kpi-accent-blue', tag: 'FILTER', label: 'Hours Since Filter Change', value: `${s.hoursSinceFilter} hrs`, sub: 'Total run hours on current filter' },
-    { accent: 'kpi-accent-navy', tag: 'MEMBRANE', label: 'Hours Since Membrane Change', value: `${s.hoursSinceMembrane} hrs`, sub: 'Total run hours on current membrane' },
-    { accent: 'kpi-accent-green', tag: 'OUTPUT', label: 'Total RO Pure / Waste', value: `${s.totalPureLitres} L`, sub: `Waste Water: ${s.totalWasteLitres} L` },
-    { accent: 'kpi-accent-amber', tag: 'EFFICIENCY', label: 'Avg Recovery Efficiency', value: `${s.avgRecoveryPct}%`, sub: `Total Motor Run: ${s.totalRunHours} hrs` }
+    { accent: pctAccent, tag: 'MEMBRANE', label: 'Latest RO % (Efficiency)', value: `${s.latestRoPct}%`, sub: `Overall Avg RO %: ${s.overallRoPct}%` },
+    { accent: 'kpi-accent-blue', tag: 'HOURS', label: 'Total Running Hrs', value: `${s.totalRunHours} hrs`, sub: `Filter: ${s.hoursSinceFilter}h • Membrane: ${s.hoursSinceMembrane}h` },
+    { accent: 'kpi-accent-navy', tag: 'WATER', label: 'Total Raw / RO Water', value: `${Number(s.totalRoWater || 0).toLocaleString()} L`, sub: `Raw Water Used: ${Number(s.totalRawWater || 0).toLocaleString()} L` },
+    { accent: 'kpi-accent-amber', tag: 'AVG / DAY', label: 'Avg Per Day (Raw / RO)', value: `${Number(s.avgRoPerDay || 0).toLocaleString()} L`, sub: `Avg Raw/Day: ${Number(s.avgRawPerDay || 0).toLocaleString()} L` }
   ];
   document.getElementById('roEffSummary').innerHTML = cards.map(c => `
     <div class="kpi-card ${c.accent}">
@@ -2861,71 +2881,101 @@ function renderRoEffSummary() {
 function renderRoLogsTable() {
   const logs = state.ro.logs || [];
   const tbody = document.getElementById('roLogsTbody');
+  const tfoot = document.getElementById('roLogsTfoot');
   if (!logs.length) {
-    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">No RO maintenance logs recorded yet.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="15" style="text-align:center;padding:24px;color:#64748b;">No RO entries recorded yet. Set Initial Meter Hrs (e.g. 4190) and add your daily reading above.</td></tr>`;
+    if (tfoot) tfoot.innerHTML = '';
     return;
   }
-  tbody.innerHTML = logs.map(l => `
-    <tr>
-      <td data-label="Date">${escapeHtml(l.date)}</td>
-      <td data-label="Run Hrs"><strong>${Number(l.runHours || 0)} hrs</strong></td>
-      <td data-label="RO Pure (L)" style="color:#15803d;font-weight:700;">${Number(l.pureLitres || 0)} L</td>
-      <td data-label="Waste (L)" style="color:#b45309;">${Number(l.wasteLitres || 0)} L</td>
-      <td data-label="Efficiency">
-        <span class="badge ${Number(l.recoveryPct || 0) >= 50 ? 'badge-admitted' : 'badge-followup'}">${Number(l.recoveryPct || 0)}%</span>
-        ${l.litresPerHour ? `<div style="font-size:11px;color:#64748b;">${l.litresPerHour} L/hr</div>` : ''}
-      </td>
-      <td data-label="TDS (Raw / Pure)">${l.rawTds || '—'} / <strong>${l.pureTds || '—'}</strong></td>
-      <td data-label="Action / Filter"><span class="badge badge-muted">${escapeHtml(l.serviceType)}</span></td>
-      <td data-label="Cost (Rs.)">Rs. ${Number(l.cost || 0)}</td>
-      <td data-label="Remarks">${escapeHtml(l.remarks || '—')}</td>
-      <td data-label="Actions" class="no-print"><button class="btn-link danger" onclick="deleteRoLog('${escapeHtml(l.id)}')">Delete</button></td>
-    </tr>
-  `).join('');
+  const s = state.ro.summary || {};
+  tbody.innerHTML = logs.map(l => {
+    const pctColor = Number(l.roPct || 0) < 30 ? '#dc2626' : '#1e3a8a';
+    return `
+      <tr>
+        <td>${escapeHtml(l.date)}</td>
+        <td><strong>${Number(l.runningHrs || 0)}</strong> <span style="font-size:11px;color:#64748b;">(+${Number(l.hrsRun || 0)}h)</span></td>
+        <td>${Number(l.flowReject || 0)}</td>
+        <td>${Number(l.flowPermit || 0)}</td>
+        <td>${Number(l.pressureInlet || 0)}</td>
+        <td>${Number(l.pressureOutlet || 0)}</td>
+        <td>${Number(l.tdsOht || 0)}</td>
+        <td>${Number(l.tdsRoTank || 0)}</td>
+        <td class="ro-calc-cell">${Number(l.rawWater || 0).toLocaleString()}</td>
+        <td class="ro-calc-cell">${Number(l.roWater || 0).toLocaleString()}</td>
+        <td class="ro-calc-cell" style="color:${pctColor};">${Number(l.roPct || 0)}%</td>
+        <td class="ro-calc-cell">${Number(l.avgRawPerDay || 0).toLocaleString()}</td>
+        <td class="ro-calc-cell">${Number(l.avgRoPerDay || 0).toLocaleString()}</td>
+        <td>
+          <span class="badge badge-muted">${escapeHtml(l.serviceType)}</span>
+          ${l.remarks ? `<div style="font-size:11px;color:#64748b;">${escapeHtml(l.remarks)}</div>` : ''}
+        </td>
+        <td class="no-print"><button class="btn-link danger" onclick="deleteRoLog('${escapeHtml(l.id)}')">Delete</button></td>
+      </tr>
+    `;
+  }).join('');
+
+  if (tfoot) {
+    const totReject = logs.reduce((sum, l) => sum + Number(l.flowReject || 0), 0);
+    const totPermit = logs.reduce((sum, l) => sum + Number(l.flowPermit || 0), 0);
+    tfoot.innerHTML = `
+      <tr style="background:#e2e8f0;font-weight:800;">
+        <td>Total / Avg</td>
+        <td>${s.totalRunHours || 0} hrs</td>
+        <td>${totReject.toLocaleString()}</td>
+        <td>${totPermit.toLocaleString()}</td>
+        <td colspan="4"></td>
+        <td class="ro-calc-cell">${Number(s.totalRawWater || 0).toLocaleString()}</td>
+        <td class="ro-calc-cell">${Number(s.totalRoWater || 0).toLocaleString()}</td>
+        <td class="ro-calc-cell">${s.overallRoPct || 0}%</td>
+        <td class="ro-calc-cell">${Number(s.avgRawPerDay || 0).toLocaleString()}</td>
+        <td class="ro-calc-cell">${Number(s.avgRoPerDay || 0).toLocaleString()}</td>
+        <td colspan="2"></td>
+      </tr>
+    `;
+  }
 }
 
 async function saveRoLogForm(ev) {
   ev.preventDefault();
   const payload = {
     date: document.getElementById('roLogDate').value,
-    runHours: Number(document.getElementById('roRunHours').value) || 0,
-    pureLitres: Number(document.getElementById('roPureLitres').value) || 0,
-    wasteLitres: Number(document.getElementById('roWasteLitres').value) || 0,
-    rawTds: Number(document.getElementById('roRawTds').value) || 0,
-    pureTds: Number(document.getElementById('roPureTds').value) || 0,
+    runningHrs: Number(document.getElementById('roRunningHrs').value) || 0,
+    flowReject: Number(document.getElementById('roFlowReject').value) || 0,
+    flowPermit: Number(document.getElementById('roFlowPermit').value) || 0,
+    pressureInlet: Number(document.getElementById('roPressureInlet').value) || 0,
+    pressureOutlet: Number(document.getElementById('roPressureOutlet').value) || 0,
+    tdsOht: Number(document.getElementById('roTdsOht').value) || 0,
+    tdsRoTank: Number(document.getElementById('roTdsRoTank').value) || 0,
     serviceType: document.getElementById('roServiceType').value,
-    cost: Number(document.getElementById('roLogCost').value) || 0,
     remarks: document.getElementById('roLogRemarks').value.trim()
   };
   const res = await api('/api/ro/logs', { method: 'POST', body: JSON.stringify(payload) });
   state.ro.logs = res.logs || [];
   state.ro.summary = res.summary || {};
-  document.getElementById('roRunHours').value = '';
-  document.getElementById('roPureLitres').value = '';
-  document.getElementById('roWasteLitres').value = '';
-  document.getElementById('roRawTds').value = '';
-  document.getElementById('roPureTds').value = '';
-  document.getElementById('roLogCost').value = '0';
+  document.getElementById('roRunningHrs').value = '';
   document.getElementById('roLogRemarks').value = '';
   renderRoEffSummary();
   renderRoLogsTable();
-  showToast('RO efficiency & maintenance log saved');
+  showToast('RO entry saved & efficiency calculated');
 }
 
 window.deleteRoLog = async function(id) {
-  if (!confirm('Delete this RO log?')) return;
+  if (!confirm('Delete this RO entry?')) return;
   const res = await api(`/api/ro/logs/${id}`, { method: 'DELETE' });
   state.ro.logs = res.logs || [];
   state.ro.summary = res.summary || {};
   renderRoEffSummary();
   renderRoLogsTable();
-  showToast('RO log deleted');
+  showToast('RO entry deleted');
 };
 
 function exportRoLogsCsv() {
-  const header = ['Date', 'Run Hours', 'RO Pure (L)', 'Waste Water (L)', 'Recovery %', 'L/Hr', 'Raw TDS', 'RO Pure TDS', 'Action / Filter', 'Cost (Rs.)', 'Remarks', 'Saved By'];
-  const rows = (state.ro.logs || []).map(l => [l.date, l.runHours || 0, l.pureLitres || 0, l.wasteLitres || 0, l.recoveryPct || 0, l.litresPerHour || 0, l.rawTds, l.pureTds, l.serviceType, l.cost, l.remarks, l.savedBy]);
-  downloadCsv('ro_maintenance_logs.csv', [header, ...rows]);
+  const header = ['Date', 'Running Hrs', 'Hrs Run', 'Flow Reject', 'Flow Permit', 'Pressure Inlet', 'Pressure Outlet', 'TDS OHT', 'TDS RO Tank', 'Raw Water', 'RO Water', 'RO %', 'Avg Raw/Day', 'Avg RO/Day', 'Filter / Action', 'Remarks'];
+  const rows = (state.ro.logs || []).map(l => [
+    l.date, l.runningHrs, l.hrsRun, l.flowReject, l.flowPermit, l.pressureInlet, l.pressureOutlet, l.tdsOht, l.tdsRoTank,
+    l.rawWater, l.roWater, `${l.roPct}%`, l.avgRawPerDay, l.avgRoPerDay, l.serviceType, l.remarks
+  ]);
+  downloadCsv('ro_plant_log.csv', [header, ...rows]);
 }
 
 // Section Mapping / Swap for New Admissions
@@ -3265,6 +3315,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Maintenance -> RO listeners
   document.getElementById('btnRefreshRoLive').addEventListener('click', () => refreshRoLive(false));
+  document.getElementById('btnSaveRoBaseline').addEventListener('click', saveRoBaseline);
   document.getElementById('roLogForm').addEventListener('submit', saveRoLogForm);
   document.getElementById('btnExportRoLogs').addEventListener('click', exportRoLogsCsv);
 

@@ -86,6 +86,14 @@ function getDefaultUsers() {
       role: 'bufee',
       passwordHash: hashPassword('bufee123'),
       createdAt: new Date().toISOString()
+    },
+    {
+      id: 'usr-ro',
+      username: 'ro',
+      name: 'RO Plant Staff',
+      role: 'ro',
+      passwordHash: hashPassword('ro123'),
+      createdAt: new Date().toISOString()
     }
   ];
 }

@@ -215,7 +215,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Role-based API isolation
-    const VALID_ROLES = new Set(['admin', 'staff', 'mirror', 'hostel', 'bufee']);
+    const VALID_ROLES = new Set(['admin', 'staff', 'mirror', 'hostel', 'bufee', 'ro']);
     if (pathname.startsWith('/api/') && !pathname.startsWith('/api/auth/')) {
       const r = currentUser.role;
       const isReadOnlyDash = pathname === '/api/dashboard' && req.method === 'GET';
@@ -231,6 +231,9 @@ const server = http.createServer(async (req, res) => {
       }
       if (r === 'bufee' && !pathname.startsWith('/api/bu-fee') && !isSse) {
         return sendJson(res, 403, { error: 'B&U Fee login only has access to B&U Fee Calculator' });
+      }
+      if (r === 'ro' && !pathname.startsWith('/api/ro') && !isSse) {
+        return sendJson(res, 403, { error: 'RO login only has access to RO Plant Dashboard & Log' });
       }
     }
 
@@ -1480,7 +1483,7 @@ const server = http.createServer(async (req, res) => {
 
     // MAINTENANCE -> RO (Live iTank Sync + RO Service & TDS Log)
     if (pathname === '/api/ro/live' && req.method === 'GET') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (currentUser.role !== 'admin' && currentUser.role !== 'ro') return sendJson(res, 403, { error: 'RO or Admin access required' });
       try {
         const itankUser = process.env.ITANK_USER || 'mvm';
         const itankPass = process.env.ITANK_PASS || 'mvm';
@@ -1555,92 +1558,131 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    const buildRoLogsSummary = (rawLogs) => {
-      const logs = [...(rawLogs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-      let totalRunHours = 0;
-      let totalPureLitres = 0;
-      let totalWasteLitres = 0;
+    const buildRoLogsSummary = (data) => {
+      const baselineHrs = Number(data.roBaselineHrs || 0);
+      const asc = [...(data.roLogs || [])].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+      let prevHrs = baselineHrs;
+      let cumRaw = 0;
+      let cumRo = 0;
+      let totalHrsRun = 0;
+      const computedAsc = asc.map((l, idx) => {
+        const runningHrs = Number(l.runningHrs || 0);
+        const hrsRun = prevHrs > 0 && runningHrs >= prevHrs
+          ? Math.round((runningHrs - prevHrs) * 100) / 100
+          : Math.max(0, Number(l.runHours || 0));
+        if (runningHrs > 0) prevHrs = runningHrs;
+
+        const flowReject = Number(l.flowReject || 0);
+        const flowPermit = Number(l.flowPermit || 0);
+        const rawWater = (flowReject + flowPermit) > 0
+          ? Math.round((flowReject + flowPermit) * hrsRun)
+          : Math.round(Number(l.pureLitres || 0) + Number(l.wasteLitres || 0));
+        const roWater = flowPermit > 0
+          ? Math.round(flowPermit * hrsRun)
+          : Math.round(Number(l.pureLitres || 0));
+        const roPct = rawWater > 0 ? Math.round((roWater / rawWater) * 100) : 0;
+
+        totalHrsRun += hrsRun;
+        cumRaw += rawWater;
+        cumRo += roWater;
+        const days = idx + 1;
+        const avgRawPerDay = Math.round(cumRaw / days);
+        const avgRoPerDay = Math.round(cumRo / days);
+
+        return {
+          ...l,
+          hrsRun,
+          rawWater,
+          roWater,
+          roPct,
+          avgRawPerDay,
+          avgRoPerDay
+        };
+      });
+
       let hoursSinceFilter = 0;
       let hoursSinceMembrane = 0;
       let foundFilter = false;
       let foundMembrane = false;
-      for (const l of logs) {
-        const hrs = Number(l.runHours || 0);
-        const pure = Number(l.pureLitres || 0);
-        const waste = Number(l.wasteLitres || 0);
-        totalRunHours += hrs;
-        totalPureLitres += pure;
-        totalWasteLitres += waste;
+      for (let i = computedAsc.length - 1; i >= 0; i--) {
+        const l = computedAsc[i];
         const st = String(l.serviceType || '').toLowerCase();
         if (!foundFilter) {
           if (st.includes('filter')) foundFilter = true;
-          else hoursSinceFilter += hrs;
+          else hoursSinceFilter += l.hrsRun;
         }
         if (!foundMembrane) {
           if (st.includes('membrane')) foundMembrane = true;
-          else hoursSinceMembrane += hrs;
+          else hoursSinceMembrane += l.hrsRun;
         }
       }
-      const totalWater = totalPureLitres + totalWasteLitres;
-      const avgRecoveryPct = totalWater > 0 ? Math.round((totalPureLitres / totalWater) * 100) : 0;
+
+      const latest = computedAsc[computedAsc.length - 1] || null;
+      const overallRoPct = cumRaw > 0 ? Math.round((cumRo / cumRaw) * 100) : 0;
       return {
-        logs,
+        baselineHrs,
+        logs: [...computedAsc].reverse(),
         summary: {
-          totalRunHours: Math.round(totalRunHours * 10) / 10,
-          totalPureLitres: Math.round(totalPureLitres),
-          totalWasteLitres: Math.round(totalWasteLitres),
-          avgRecoveryPct,
+          totalRunHours: Math.round(totalHrsRun * 10) / 10,
+          totalRawWater: cumRaw,
+          totalRoWater: cumRo,
+          overallRoPct,
+          latestRoPct: latest ? latest.roPct : 0,
+          avgRawPerDay: latest ? latest.avgRawPerDay : 0,
+          avgRoPerDay: latest ? latest.avgRoPerDay : 0,
           hoursSinceFilter: Math.round(hoursSinceFilter * 10) / 10,
           hoursSinceMembrane: Math.round(hoursSinceMembrane * 10) / 10
         }
       };
     };
 
-    if (pathname === '/api/ro/logs' && req.method === 'GET') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+    if (pathname === '/api/ro/baseline' && req.method === 'PUT') {
+      if (currentUser.role !== 'admin' && currentUser.role !== 'ro') return sendJson(res, 403, { error: 'RO or Admin access required' });
+      const body = await parseBody(req);
       const data = readData();
-      return sendJson(res, 200, buildRoLogsSummary(data.roLogs));
+      data.roBaselineHrs = Math.max(0, Number(body.baselineHrs) || 0);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, buildRoLogsSummary(data));
+    }
+
+    if (pathname === '/api/ro/logs' && req.method === 'GET') {
+      if (currentUser.role !== 'admin' && currentUser.role !== 'ro') return sendJson(res, 403, { error: 'RO or Admin access required' });
+      const data = readData();
+      return sendJson(res, 200, buildRoLogsSummary(data));
     }
 
     if (pathname === '/api/ro/logs' && req.method === 'POST') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (currentUser.role !== 'admin' && currentUser.role !== 'ro') return sendJson(res, 403, { error: 'RO or Admin access required' });
       const body = await parseBody(req);
       const data = readData();
       data.roLogs = Array.isArray(data.roLogs) ? data.roLogs : [];
-      const runHours = Math.max(0, Number(body.runHours) || 0);
-      const pureLitres = Math.max(0, Number(body.pureLitres) || 0);
-      const wasteLitres = Math.max(0, Number(body.wasteLitres) || 0);
-      const totalWater = pureLitres + wasteLitres;
-      const recoveryPct = totalWater > 0 ? Math.round((pureLitres / totalWater) * 100) : 0;
-      const litresPerHour = runHours > 0 ? Math.round(pureLitres / runHours) : 0;
       const log = {
         id: `ro-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         date: String(body.date || new Date().toISOString().slice(0, 10)),
-        runHours,
-        pureLitres,
-        wasteLitres,
-        recoveryPct,
-        litresPerHour,
-        rawTds: Number(body.rawTds || 0),
-        pureTds: Number(body.pureTds || 0),
+        runningHrs: Math.max(0, Number(body.runningHrs) || 0),
+        flowReject: Math.max(0, Number(body.flowReject) || 0),
+        flowPermit: Math.max(0, Number(body.flowPermit) || 0),
+        pressureInlet: Number(body.pressureInlet || 0),
+        pressureOutlet: Number(body.pressureOutlet || 0),
+        tdsOht: Number(body.tdsOht || 0),
+        tdsRoTank: Number(body.tdsRoTank || 0),
         serviceType: String(body.serviceType || 'Daily Run Check').trim(),
-        cost: Math.max(0, Number(body.cost) || 0),
         remarks: String(body.remarks || '').trim(),
         savedBy: currentUser.name,
         createdAt: new Date().toISOString()
       };
       data.roLogs.push(log);
       await persistAndBroadcast(data);
-      return sendJson(res, 201, { log, ...buildRoLogsSummary(data.roLogs) });
+      return sendJson(res, 201, { log, ...buildRoLogsSummary(data) });
     }
 
     if (pathname.startsWith('/api/ro/logs/') && req.method === 'DELETE') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (currentUser.role !== 'admin' && currentUser.role !== 'ro') return sendJson(res, 403, { error: 'RO or Admin access required' });
       const id = pathname.split('/').pop();
       const data = readData();
       data.roLogs = (data.roLogs || []).filter(l => l.id !== id);
       await persistAndBroadcast(data);
-      return sendJson(res, 200, buildRoLogsSummary(data.roLogs));
+      return sendJson(res, 200, buildRoLogsSummary(data));
     }
 
     // User Management (Admin only)

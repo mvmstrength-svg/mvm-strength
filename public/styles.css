@@ -2509,3 +2509,14 @@ body {
     border-bottom: none;
   }
 }
+
+.ro-sheet-table th.ro-calc-head {
+  background: #bfdbfe !important;
+  color: #1e3a8a !important;
+}
+
+.ro-sheet-table td.ro-calc-cell {
+  background: #dbeafe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
