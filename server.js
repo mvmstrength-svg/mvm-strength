@@ -806,18 +806,73 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true });
     }
 
-    // B&U Fee (Books & Uniform Rates + Student Fee Calculator)
+    // B&U Fee (Books & Uniform Rates + 27-28 Student Fee Calculator)
     if (pathname === '/api/bu-fee' && req.method === 'GET') {
       const data = readData();
-      const year = urlObj.searchParams.get('year') === '26-27' ? '26-27' : '27-28';
+      const year = '27-28';
       const byYear = data.buStudentSelectionsByYear || {};
-      const selections = byYear[year] || (year === '26-27' ? (data.buStudentSelections || {}) : {});
+      const selections = byYear[year] || {};
+
+      const normName = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const tcs = data.tcs || [];
+      const tcSet = new Set();
+      tcs.forEach(t => {
+        if (!t || !t.studentName) return;
+        // Both Doubt and Confirm TCs are excluded from 27-28 B&U calculation
+        tcSet.add(`${normName(t.studentName)}|${String(t.grade || '').trim()}`);
+      });
+
+      const gradeOrder = new Map(GRADES.map((g, i) => [g, i]));
+      const buStudents = [];
+
+      // 1. Existing 26-27 students promoted +1 grade (excluding XII and excluding any TC Doubt/Confirm)
+      for (const s of (data.students || [])) {
+        if (tcSet.has(`${normName(s.name)}|${String(s.grade || '').trim()}`)) continue;
+        const idx = GRADES.indexOf(s.grade);
+        if (idx === -1 || idx >= GRADES.length - 1) continue; // XII passes out
+        const nextGrade = GRADES[idx + 1];
+        buStudents.push({
+          id: s.id,
+          sNo: s.sNo,
+          emisNo: s.emisNo || '',
+          name: s.name,
+          grade: nextGrade,
+          prevGrade: s.grade,
+          section: s.section || '',
+          gender: s.gender || '',
+          source: 'promoted'
+        });
+      }
+
+      // 2. New Admitted students from Admission Enquiry (for 27-28)
+      for (const e of (data.enquiries || [])) {
+        if (!e || e.status !== 'Admitted') continue;
+        if (tcSet.has(`${normName(e.childName)}|${String(e.grade || '').trim()}`)) continue;
+        buStudents.push({
+          id: e.id,
+          sNo: e.srNo || 'New',
+          emisNo: 'New Admn',
+          name: e.childName,
+          grade: e.grade,
+          prevGrade: null,
+          section: 'New Admn',
+          gender: '',
+          source: 'admitted'
+        });
+      }
+
+      buStudents.sort((a, b) =>
+        (gradeOrder.get(a.grade) ?? 99) - (gradeOrder.get(b.grade) ?? 99)
+        || String(a.section).localeCompare(String(b.section))
+        || (Number(a.sNo) || 9999) - (Number(b.sNo) || 9999)
+      );
+
       return sendJson(res, 200, {
         year,
         items: data.buItems || [],
         rates: data.buRates || [],
         selections,
-        students: data.students || []
+        students: buStudents
       });
     }
 

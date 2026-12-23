@@ -12,6 +12,7 @@ let state = {
   students: [],
   buRates: [],
   buSelections: {},
+  buStudents: [],
   mirror: { students: [], absentees: new Set(), record: null },
   hostel: { rooms: ['Room 1'], room: 'Room 1', students: [], absentees: new Set(), record: null },
   mess: { suppliers: [], items: [], purchases: [], payments: [], totals: { grandPurchased: 0, grandPaid: 0, grandBalance: 0 } },
@@ -1437,35 +1438,14 @@ let BU_ITEMS = [
   { key: 'idCard', label: 'ID Card' }
 ];
 
-function getBuCalcYearMode() {
-  const el = document.getElementById('buCalcYearMode');
-  return el && el.value === '26-27' ? '26-27' : '27-28';
-}
-
-function getNextGrade(grade) {
-  const idx = GRADES.indexOf(grade);
-  if (idx === -1 || idx >= GRADES.length - 1) return null; // XII passes out
-  return GRADES[idx + 1];
-}
-
-function getEffectiveBuStudent(s, mode) {
-  if (mode === '26-27') {
-    return { ...s, effectiveGrade: s.grade, prevGrade: null };
-  }
-  const nextG = getNextGrade(s.grade);
-  if (!nextG) return null;
-  return { ...s, effectiveGrade: nextG, prevGrade: s.grade };
-}
-
 async function loadBuFee() {
-  const yearMode = getBuCalcYearMode();
-  const data = await api(`/api/bu-fee?year=${encodeURIComponent(yearMode)}`);
+  const data = await api('/api/bu-fee');
   if (Array.isArray(data.items) && data.items.length) {
     BU_ITEMS = data.items;
   }
   state.buRates = data.rates || [];
   state.buSelections = data.selections || {};
-  state.students = data.students || state.students;
+  state.buStudents = data.students || [];
   const gradeSel = document.getElementById('buStuFilterGrade');
   if (!gradeSel.value) gradeSel.value = 'I';
   renderBuRatesTable();
@@ -1575,16 +1555,16 @@ function getStudentSelection(studentId) {
   if (!state.buSelections[studentId]) {
     const defaultQty = {};
     BU_ITEMS.forEach(it => { defaultQty[it.key] = 1; });
-    const stu = state.students.find(s => s.id === studentId);
+    const stu = (state.buStudents || []).find(s => s.id === studentId);
     const defaultGender = stu && stu.gender === 'GIRL' ? 'G' : 'B';
     state.buSelections[studentId] = { gender: defaultGender, items: defaultQty };
   }
   return state.buSelections[studentId];
 }
 
-function computeStudentBuTotal(student, sel, overrideGrade) {
-  const targetGrade = overrideGrade || student.effectiveGrade || student.grade;
-  const rateRow = state.buRates.find(r => r.grade === targetGrade && r.gender === sel.gender);
+function computeStudentBuTotal(student, sel) {
+  if (!student) return 0;
+  const rateRow = state.buRates.find(r => r.grade === student.grade && r.gender === sel.gender);
   if (!rateRow) return 0;
   return BU_ITEMS.reduce((sum, it) => {
     const qty = getQtyValue(sel.items[it.key]);
@@ -1597,26 +1577,22 @@ function renderBuCalcTable() {
     <tr>
       <th>S.No</th>
       <th>Student Name</th>
-      <th>Class</th>
+      <th>Class (27-28)</th>
       <th>Gender (B/G)</th>
       ${BU_ITEMS.map(it => `<th>${escapeHtml(it.label)}</th>`).join('')}
       <th>Total (Rs.)</th>
     </tr>
   `;
-  const yearMode = getBuCalcYearMode();
   const q = document.getElementById('buStuSearch').value.trim().toLowerCase();
   const grade = document.getElementById('buStuFilterGrade').value;
   const section = document.getElementById('buStuFilterSection').value;
 
-  const list = state.students
-    .map(s => getEffectiveBuStudent(s, yearMode))
-    .filter(Boolean)
-    .filter(s => {
-      if (grade && s.effectiveGrade !== grade) return false;
-      if (section && s.section !== section) return false;
-      if (q && !`${s.name} ${s.emisNo}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
+  const list = (state.buStudents || []).filter(s => {
+    if (grade && s.grade !== grade) return false;
+    if (section && s.section !== section) return false;
+    if (q && !`${s.name} ${s.emisNo}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
 
   const tbody = document.getElementById('buCalcTbody');
   if (!list.length) {
@@ -1626,18 +1602,21 @@ function renderBuCalcTable() {
   }
 
   let grandTotal = 0;
-  tbody.innerHTML = list.map(s => {
+  tbody.innerHTML = list.map((s, idx) => {
     const sel = getStudentSelection(s.id);
-    const rateRow = state.buRates.find(r => r.grade === s.effectiveGrade && r.gender === sel.gender) || {};
-    const total = computeStudentBuTotal(s, sel, s.effectiveGrade);
+    const rateRow = state.buRates.find(r => r.grade === s.grade && r.gender === sel.gender) || {};
+    const total = computeStudentBuTotal(s, sel);
     grandTotal += total;
+    const subTag = s.source === 'admitted'
+      ? `<div style="font-size:10.5px;color:#15803d;font-weight:700;">New Admn</div>`
+      : (s.prevGrade ? `<div style="font-size:10.5px;color:#2563eb;font-weight:600;">from ${escapeHtml(s.prevGrade)}</div>` : '');
     return `
-      <tr data-sid="${escapeHtml(s.id)}" data-eff-grade="${escapeHtml(s.effectiveGrade)}">
-        <td data-label="S.No">${escapeHtml(s.sNo)}</td>
+      <tr data-sid="${escapeHtml(s.id)}">
+        <td data-label="S.No">${idx + 1}</td>
         <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:#64748b">${escapeHtml(s.emisNo || 'No EMIS')}</div></td>
-        <td data-label="Class">
-          <strong>${escapeHtml(s.effectiveGrade)} ${escapeHtml(s.section)}</strong>
-          ${s.prevGrade ? `<div style="font-size:10.5px;color:#2563eb;font-weight:600;">from ${escapeHtml(s.prevGrade)}</div>` : ''}
+        <td data-label="Class (27-28)">
+          <strong>${escapeHtml(s.grade)} ${s.source === 'admitted' ? '' : escapeHtml(s.section)}</strong>
+          ${subTag}
         </td>
         <td data-label="Gender (B/G)">
           <select class="input select-sm bu-stu-gender" style="min-width:64px;padding:4px 6px;">
@@ -1667,8 +1646,7 @@ function renderBuCalcTable() {
 
   tbody.querySelectorAll('tr').forEach(tr => {
     const sid = tr.dataset.sid;
-    const effGrade = tr.dataset.effGrade;
-    const stu = state.students.find(x => x.id === sid);
+    const stu = (state.buStudents || []).find(x => x.id === sid);
     const genderSel = tr.querySelector('.bu-stu-gender');
     genderSel.addEventListener('change', () => {
       const sel = getStudentSelection(sid);
@@ -1680,14 +1658,14 @@ function renderBuCalcTable() {
         const sel = getStudentSelection(sid);
         const qty = Math.max(0, Number(inp.value) || 0);
         sel.items[inp.dataset.key] = qty;
-        const rateRow = state.buRates.find(r => r.grade === effGrade && r.gender === sel.gender) || {};
+        const rateRow = state.buRates.find(r => r.grade === stu.grade && r.gender === sel.gender) || {};
         const rate = Number(rateRow[inp.dataset.key] || 0);
         inp.parentElement.querySelector('.bu-item-amt').textContent = `Rs. ${qty * rate}`;
-        tr.querySelector('.bu-stu-total').textContent = `Rs. ${computeStudentBuTotal(stu, sel, effGrade)}`;
+        tr.querySelector('.bu-stu-total').textContent = `Rs. ${computeStudentBuTotal(stu, sel)}`;
         let gt = 0;
         tbody.querySelectorAll('tr').forEach(r => {
-          const st = state.students.find(x => x.id === r.dataset.sid);
-          gt += computeStudentBuTotal(st, getStudentSelection(r.dataset.sid), r.dataset.effGrade);
+          const st = (state.buStudents || []).find(x => x.id === r.dataset.sid);
+          gt += computeStudentBuTotal(st, getStudentSelection(r.dataset.sid));
         });
         document.getElementById('buGrandTotalBadge').textContent = `Total (${list.length} students): Rs. ${gt}`;
       });
@@ -1696,12 +1674,11 @@ function renderBuCalcTable() {
 }
 
 async function saveBuStudents() {
-  const yearMode = getBuCalcYearMode();
   await api('/api/bu-fee/students', {
     method: 'PUT',
-    body: JSON.stringify({ year: yearMode, selections: state.buSelections })
+    body: JSON.stringify({ year: '27-28', selections: state.buSelections })
   });
-  showToast(`Student B&U fee selections saved (${yearMode})`);
+  showToast('Student B&U fee selections saved (27-28)');
 }
 
 function exportBuRatesCsv() {
@@ -1713,21 +1690,17 @@ function exportBuRatesCsv() {
 }
 
 function exportBuCalcCsv() {
-  const yearMode = getBuCalcYearMode();
   const grade = document.getElementById('buStuFilterGrade').value;
   const section = document.getElementById('buStuFilterSection').value;
-  const list = state.students
-    .map(s => getEffectiveBuStudent(s, yearMode))
-    .filter(Boolean)
-    .filter(s => (!grade || s.effectiveGrade === grade) && (!section || s.section === section));
-  const header = ['S.No', 'EMIS No', 'Student Name', `Class (${yearMode})`, 'Prev Class', 'Section', 'Gender', ...BU_ITEMS.map(i => i.label), 'Total'];
-  const rows = list.map(s => {
+  const list = (state.buStudents || []).filter(s => (!grade || s.grade === grade) && (!section || s.section === section));
+  const header = ['S.No', 'EMIS No', 'Student Name', 'Class (27-28)', 'Prev Class / Source', 'Section', 'Gender', ...BU_ITEMS.map(i => i.label), 'Total'];
+  const rows = list.map((s, idx) => {
     const sel = getStudentSelection(s.id);
-    const rateRow = state.buRates.find(r => r.grade === s.effectiveGrade && r.gender === sel.gender) || {};
+    const rateRow = state.buRates.find(r => r.grade === s.grade && r.gender === sel.gender) || {};
     return [
-      s.sNo, s.emisNo, s.name, s.effectiveGrade, s.prevGrade || s.grade, s.section, sel.gender,
+      idx + 1, s.emisNo, s.name, s.grade, s.source === 'admitted' ? 'New Admn' : (s.prevGrade || s.grade), s.section, sel.gender,
       ...BU_ITEMS.map(i => getQtyValue(sel.items[i.key]) * Number(rateRow[i.key] || 0)),
-      computeStudentBuTotal(s, sel, s.effectiveGrade)
+      computeStudentBuTotal(s, sel)
     ];
   });
   downloadCsv('student_bu_fees.csv', [header, ...rows]);
@@ -2687,7 +2660,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnSaveBuStudents').addEventListener('click', saveBuStudents);
   document.getElementById('btnExportBuRates').addEventListener('click', exportBuRatesCsv);
   document.getElementById('btnExportBuCalc').addEventListener('click', exportBuCalcCsv);
-  document.getElementById('buCalcYearMode').addEventListener('change', loadBuFee);
   ['buStuSearch', 'buStuFilterGrade', 'buStuFilterSection'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderBuCalcTable);
     document.getElementById(id).addEventListener('change', renderBuCalcTable);
