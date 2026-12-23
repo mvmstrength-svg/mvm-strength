@@ -1203,7 +1203,7 @@ const server = http.createServer(async (req, res) => {
       const total = Math.round(rate * quantity * 100) / 100;
       const purchase = {
         id: `pur-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        date: new Date().toISOString().slice(0, 10),
+        date: String(body.date || new Date().toISOString().slice(0, 10)),
         supplierId: sup.id,
         supplierName: sup.name,
         itemId: itm.id,
@@ -1249,7 +1249,7 @@ const server = http.createServer(async (req, res) => {
       const payment = {
         id: `pay-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         receiptNo,
-        date: new Date().toISOString().slice(0, 10),
+        date: String(body.date || new Date().toISOString().slice(0, 10)),
         supplierId: sup.id,
         supplierName: sup.name,
         amount: Math.round(amount * 100) / 100,
