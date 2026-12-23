@@ -1963,7 +1963,7 @@ function renderMirrorNoteTable() {
   const list = state.mirror.students;
   const rec = state.mirror.record;
   document.getElementById('mnSavedInfo').textContent = rec
-    ? `Saved by ${rec.savedBy} (${rec.session})`
+    ? (rec.copiedFromMorning ? `Auto-copied from Morning (${rec.savedBy}) — edit if needed` : `Saved by ${rec.savedBy} (${rec.session})`)
     : 'Not saved yet — all defaulted to Present';
 
   const tbody = document.getElementById('mirrorTbody');
@@ -2025,7 +2025,9 @@ async function saveMirrorNote() {
   });
   state.mirror.record = res.record;
   renderMirrorNoteTable();
-  showToast(`Attendance saved (${payload.session}: ${res.record.presentCount} P, ${res.record.absentCount} A)`);
+  showToast(res.afternoonAutoSynced
+    ? `Morning saved & auto-copied to Afternoon (${res.record.presentCount} P, ${res.record.absentCount} A)`
+    : `Attendance saved (${payload.session}: ${res.record.presentCount} P, ${res.record.absentCount} A)`);
 }
 
 function exportMirrorNoteCsv() {
@@ -2081,7 +2083,7 @@ function renderHostelTable() {
   const list = state.hostel.students;
   const rec = state.hostel.record;
   document.getElementById('hsSavedInfo').textContent = rec
-    ? `Saved by ${rec.savedBy} (${rec.session})`
+    ? (rec.copiedFromMorning ? `Auto-copied from Morning (${rec.savedBy}) — edit if needed` : `Saved by ${rec.savedBy} (${rec.session})`)
     : 'Not saved yet — all defaulted to Present';
 
   const tbody = document.getElementById('hostelTbody');

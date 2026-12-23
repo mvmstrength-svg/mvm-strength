@@ -1137,12 +1137,29 @@ const server = http.createServer(async (req, res) => {
         absentCount: absentees.length,
         presentCount: Math.max(0, totalCount - absentees.length),
         totalCount,
+        copiedFromMorning: false,
         savedBy: currentUser.name,
         savedAt: new Date().toISOString()
       };
       data.mirrorNotes[key] = record;
+
+      // Auto-sync Morning attendance to Afternoon if Afternoon hasn't been manually edited
+      let afternoonAutoSynced = false;
+      if (session === 'Morning') {
+        const aftKey = `${date}|Afternoon|${grade}|${section}`;
+        const existingAft = data.mirrorNotes[aftKey];
+        if (!existingAft || existingAft.copiedFromMorning) {
+          data.mirrorNotes[aftKey] = {
+            ...record,
+            session: 'Afternoon',
+            copiedFromMorning: true
+          };
+          afternoonAutoSynced = true;
+        }
+      }
+
       await persistAndBroadcast(data);
-      return sendJson(res, 200, { ok: true, record });
+      return sendJson(res, 200, { ok: true, record, afternoonAutoSynced });
     }
 
     // Hostel Attendance & Room Management
@@ -1243,12 +1260,29 @@ const server = http.createServer(async (req, res) => {
         absentCount: absentees.length,
         presentCount: Math.max(0, roomStudents.length - absentees.length),
         totalCount: roomStudents.length,
+        copiedFromMorning: false,
         savedBy: currentUser.name,
         savedAt: new Date().toISOString()
       };
       data.hostelAttendance[key] = record;
+
+      // Auto-sync Morning hostel attendance to Afternoon if Afternoon hasn't been manually edited
+      let afternoonAutoSynced = false;
+      if (session === 'Morning') {
+        const aftKey = `${date}|Afternoon|${room}`;
+        const existingAft = data.hostelAttendance[aftKey];
+        if (!existingAft || existingAft.copiedFromMorning) {
+          data.hostelAttendance[aftKey] = {
+            ...record,
+            session: 'Afternoon',
+            copiedFromMorning: true
+          };
+          afternoonAutoSynced = true;
+        }
+      }
+
       await persistAndBroadcast(data);
-      return sendJson(res, 200, { ok: true, record });
+      return sendJson(res, 200, { ok: true, record, afternoonAutoSynced });
     }
 
     // MESS MANAGEMENT (Suppliers, Items, Purchases, Payments & Receipts)
