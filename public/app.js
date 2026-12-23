@@ -159,9 +159,11 @@ function applyRoleUI() {
   document.querySelector('.sub-nav-tab[data-tab="ro"]').style.display = admin ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="mess"]').style.display = admin ? 'inline-block' : 'none';
 
-  // B&U Fee: only admin sees Fee Rate Card; bufee staff only sees Student Fee Calculator
+  // B&U Fee: both admin and bufee see Fee Rate Card (read-only for bufee), Student Fee Calculator, and Summary
   const btnBuRates = document.getElementById('btnBuSubRates');
-  if (btnBuRates) btnBuRates.style.display = admin ? 'inline-block' : 'none';
+  if (btnBuRates) btnBuRates.style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
+  setDisp('btnAddBuItem', admin);
+  setDisp('btnSaveBuRates', admin);
   if (!admin && role === 'bufee') {
     switchBuSubTab('calc');
   }
@@ -1555,14 +1557,13 @@ async function loadBuFee() {
   }
   state.buRates = data.rates || [];
   state.buSelections = data.selections || {};
+  state.buSavedIds = new Set(Object.keys(data.selections || {}));
   state.buStudents = data.students || [];
   const gradeSel = document.getElementById('buStuFilterGrade');
   if (!gradeSel.value) gradeSel.value = 'I';
   renderBuRatesTable();
   renderBuCalcTable();
-  if (!isAdmin()) {
-    switchBuSubTab('calc');
-  }
+  renderBuSummary();
 }
 
 async function addNewBuItem() {
@@ -1584,14 +1585,20 @@ async function addNewBuItem() {
 }
 
 function switchBuSubTab(which) {
-  const isRates = isAdmin() && which === 'rates';
+  const isRates = which === 'rates';
+  const isCalc = which === 'calc';
+  const isSummary = which === 'summary';
   document.getElementById('btnBuSubRates').classList.toggle('active', isRates);
-  document.getElementById('btnBuSubCalc').classList.toggle('active', !isRates);
+  document.getElementById('btnBuSubCalc').classList.toggle('active', isCalc);
+  document.getElementById('btnBuSubSummary').classList.toggle('active', isSummary);
   document.getElementById('buRatesPanel').style.display = isRates ? 'block' : 'none';
-  document.getElementById('buCalcPanel').style.display = isRates ? 'none' : 'block';
+  document.getElementById('buCalcPanel').style.display = isCalc ? 'block' : 'none';
+  document.getElementById('buSummaryPanel').style.display = isSummary ? 'block' : 'none';
   document.getElementById('buRatesActions').style.display = isRates ? 'flex' : 'none';
-  document.getElementById('buCalcActions').style.display = isRates ? 'none' : 'flex';
-  if (!isRates && state.students && state.students.length) renderBuCalcTable();
+  document.getElementById('buCalcActions').style.display = isCalc ? 'flex' : 'none';
+  document.getElementById('buSummaryActions').style.display = isSummary ? 'flex' : 'none';
+  if (isCalc && state.buStudents && state.buStudents.length) renderBuCalcTable();
+  if (isSummary) renderBuSummary();
 }
 
 function computeRateRowTotal(r) {
@@ -1784,11 +1791,113 @@ function renderBuCalcTable() {
 }
 
 async function saveBuStudents() {
+  const savedSet = state.buSavedIds || new Set();
+  const visibleIds = Array.from(document.querySelectorAll('#buCalcTbody tr[data-sid]')).map(r => r.dataset.sid);
+  visibleIds.forEach(id => savedSet.add(id));
+  const toSave = {};
+  savedSet.forEach(id => {
+    if (state.buSelections[id]) toSave[id] = state.buSelections[id];
+  });
   await api('/api/bu-fee/students', {
     method: 'PUT',
-    body: JSON.stringify({ year: '27-28', selections: state.buSelections })
+    body: JSON.stringify({ year: '27-28', selections: toSave })
   });
+  state.buSavedIds = savedSet;
+  renderBuSummary();
   showToast('Student B&U fee selections saved (27-28)');
+}
+
+function buildBuSummaryRows() {
+  const savedSet = state.buSavedIds || new Set();
+  const groups = new Map();
+  for (const s of (state.buStudents || [])) {
+    const sec = s.section || 'A1';
+    const key = `${s.grade}|${sec}`;
+    if (!groups.has(key)) {
+      groups.set(key, { grade: s.grade, section: sec, totalStrength: 0, calculated: 0, pending: 0, totalAmount: 0 });
+    }
+    const g = groups.get(key);
+    g.totalStrength += 1;
+    if (savedSet.has(s.id) && state.buSelections[s.id]) {
+      g.calculated += 1;
+      g.totalAmount += computeStudentBuTotal(s, state.buSelections[s.id]);
+    } else {
+      g.pending += 1;
+    }
+  }
+  return Array.from(groups.values());
+}
+
+function renderBuSummary() {
+  const rows = buildBuSummaryRows();
+  let totStr = 0;
+  let totCalc = 0;
+  let totPend = 0;
+  let totAmt = 0;
+  rows.forEach(r => {
+    totStr += r.totalStrength;
+    totCalc += r.calculated;
+    totPend += r.pending;
+    totAmt += r.totalAmount;
+  });
+
+  const kpiEl = document.getElementById('buSummaryKpis');
+  if (kpiEl) {
+    kpiEl.innerHTML = [
+      { accent: 'kpi-accent-navy', tag: '27-28', label: 'Total Strength', value: totStr, sub: 'All active 27-28 students' },
+      { accent: 'kpi-accent-green', tag: 'DONE', label: 'Calculated Students', value: totCalc, sub: `${totStr ? Math.round((totCalc / totStr) * 100) : 0}% completed` },
+      { accent: 'kpi-accent-rose', tag: 'PENDING', label: 'Pending Students', value: totPend, sub: 'Not yet saved in calculator' },
+      { accent: 'kpi-accent-blue', tag: 'TOTAL', label: 'Total B&U Amount', value: `Rs. ${totAmt.toLocaleString()}`, sub: 'Sum of calculated students' }
+    ].map(c => `
+      <div class="kpi-card ${c.accent}">
+        <div class="kpi-top-row">
+          <div class="kpi-label">${c.label}</div>
+          <span class="kpi-tag">${c.tag}</span>
+        </div>
+        <div class="kpi-value">${c.value}</div>
+        <div class="kpi-sub">${c.sub}</div>
+      </div>
+    `).join('');
+  }
+
+  const tbody = document.getElementById('buSummaryTbody');
+  const tfoot = document.getElementById('buSummaryTfoot');
+  if (!tbody) return;
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:24px;color:#64748b;">No 27-28 students found.</td></tr>`;
+    if (tfoot) tfoot.innerHTML = '';
+    return;
+  }
+  tbody.innerHTML = rows.map((r, idx) => `
+    <tr>
+      <td data-label="S.No">${idx + 1}</td>
+      <td data-label="Class (27-28)"><strong>${escapeHtml(r.grade)}</strong></td>
+      <td data-label="Section">${escapeHtml(r.section)}</td>
+      <td data-label="Total Strength"><strong>${r.totalStrength}</strong></td>
+      <td data-label="Calculated"><span class="badge badge-admitted">${r.calculated}</span></td>
+      <td data-label="Pending"><span class="badge ${r.pending > 0 ? 'badge-confirm' : 'badge-muted'}">${r.pending}</span></td>
+      <td data-label="Total Amount (Rs.)"><strong>Rs. ${r.totalAmount.toLocaleString()}</strong></td>
+    </tr>
+  `).join('');
+
+  if (tfoot) {
+    tfoot.innerHTML = `
+      <tr style="background:#f1f5f9;font-weight:800;">
+        <td colspan="3">Grand Total</td>
+        <td>${totStr}</td>
+        <td style="color:#15803d;">${totCalc}</td>
+        <td style="color:#dc2626;">${totPend}</td>
+        <td>Rs. ${totAmt.toLocaleString()}</td>
+      </tr>
+    `;
+  }
+}
+
+function exportBuSummaryCsv() {
+  const rows = buildBuSummaryRows();
+  const header = ['S.No', 'Class (27-28)', 'Section', 'Total Strength', 'Calculated', 'Pending', 'Total Amount (Rs.)'];
+  const body = rows.map((r, idx) => [idx + 1, r.grade, r.section, r.totalStrength, r.calculated, r.pending, r.totalAmount]);
+  downloadCsv('bu_fee_summary_27_28.csv', [header, ...body]);
 }
 
 function exportBuRatesCsv() {
@@ -3066,11 +3175,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   // B&U Fee listeners
   document.getElementById('btnBuSubRates').addEventListener('click', () => switchBuSubTab('rates'));
   document.getElementById('btnBuSubCalc').addEventListener('click', () => switchBuSubTab('calc'));
+  document.getElementById('btnBuSubSummary').addEventListener('click', () => switchBuSubTab('summary'));
   document.getElementById('btnSaveBuRates').addEventListener('click', saveBuRates);
   document.getElementById('btnAddBuItem').addEventListener('click', addNewBuItem);
   document.getElementById('btnSaveBuStudents').addEventListener('click', saveBuStudents);
   document.getElementById('btnExportBuRates').addEventListener('click', exportBuRatesCsv);
   document.getElementById('btnExportBuCalc').addEventListener('click', exportBuCalcCsv);
+  document.getElementById('btnExportBuSummary').addEventListener('click', exportBuSummaryCsv);
   ['buStuSearch', 'buStuFilterGrade', 'buStuFilterSection'].forEach(id => {
     document.getElementById(id).addEventListener('input', renderBuCalcTable);
     document.getElementById(id).addEventListener('change', renderBuCalcTable);

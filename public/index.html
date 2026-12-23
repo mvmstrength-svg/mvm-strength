@@ -500,6 +500,7 @@
             <div class="cycle-tabs">
               <button type="button" class="cycle-tab active" id="btnBuSubRates">1. Fee Rate Card (B &amp; G)</button>
               <button type="button" class="cycle-tab" id="btnBuSubCalc">2. Student Fee Calculator</button>
+              <button type="button" class="cycle-tab" id="btnBuSubSummary">3. B&amp;U Summary</button>
             </div>
             <div class="toolbar-right" id="buRatesActions">
               <button class="btn btn-outline" id="btnExportBuRates">Export Rates CSV</button>
@@ -509,6 +510,9 @@
             <div class="toolbar-right" id="buCalcActions" style="display:none;">
               <button class="btn btn-outline" id="btnExportBuCalc">Export Student Fees CSV</button>
               <button class="btn btn-primary" id="btnSaveBuStudents">Save Student Fees</button>
+            </div>
+            <div class="toolbar-right" id="buSummaryActions" style="display:none;">
+              <button class="btn btn-outline" id="btnExportBuSummary">Export Summary CSV</button>
             </div>
           </div>
 
@@ -543,6 +547,28 @@
               <table class="data-table bu-calc-table" id="buCalcTable">
                 <thead id="buCalcThead"></thead>
                 <tbody id="buCalcTbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Sub-panel 3: B&U Class & Section Summary -->
+          <div id="buSummaryPanel" style="display:none;">
+            <div class="kpi-grid" id="buSummaryKpis" style="margin-bottom:14px;"></div>
+            <div class="table-wrap">
+              <table class="data-table" id="buSummaryTable">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Class (27-28)</th>
+                    <th>Section</th>
+                    <th>Total Strength</th>
+                    <th>Calculated</th>
+                    <th>Pending</th>
+                    <th>Total Amount (Rs.)</th>
+                  </tr>
+                </thead>
+                <tbody id="buSummaryTbody"></tbody>
+                <tfoot id="buSummaryTfoot"></tfoot>
               </table>
             </div>
           </div>
