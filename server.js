@@ -809,7 +809,7 @@ const server = http.createServer(async (req, res) => {
     // B&U Fee (Books & Uniform Rates + Student Fee Calculator)
     if (pathname === '/api/bu-fee' && req.method === 'GET') {
       const data = readData();
-      const year = reqUrl.searchParams.get('year') === '26-27' ? '26-27' : '27-28';
+      const year = urlObj.searchParams.get('year') === '26-27' ? '26-27' : '27-28';
       const byYear = data.buStudentSelectionsByYear || {};
       const selections = byYear[year] || (year === '26-27' ? (data.buStudentSelections || {}) : {});
       return sendJson(res, 200, {
