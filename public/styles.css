@@ -2380,11 +2380,132 @@ body {
   #messPurchasesTable tbody td::before,
   #messSuppliersTable tbody td::before,
   #messItemsTable tbody td::before,
-  #messPaymentsTable tbody td::before {
+  #messPaymentsTable tbody td::before,
+  #roLogsTable tbody td::before {
     content: attr(data-label);
     font-weight: 700;
     font-size: 11.5px;
     color: var(--muted);
     text-transform: uppercase;
+  }
+}
+
+/* Maintenance -> RO & Live iTank Monitor */
+.ro-live-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ro-campus-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: #f8fafc;
+}
+
+.ro-campus-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14.5px;
+}
+
+.ro-tanks-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.ro-tank-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.ro-tank-card.ro-tank-low {
+  border-color: #fca5a5;
+  background: #fef2f2;
+}
+
+.ro-tank-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13.5px;
+}
+
+.ro-tank-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ro-tank-meta {
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ro-log-bar {
+  display: grid;
+  grid-template-columns: 140px 110px 110px 1.2fr 100px 1.3fr 120px;
+  gap: 10px;
+  align-items: end;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 1024px) {
+  .ro-log-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .ro-log-bar {
+    grid-template-columns: 1fr;
+  }
+
+  #roLogsTable thead {
+    display: none;
+  }
+
+  #roLogsTable, #roLogsTable tbody, #roLogsTable tr, #roLogsTable td {
+    display: block;
+    width: 100%;
+  }
+
+  #roLogsTable tbody tr {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  #roLogsTable tbody td {
+    border-bottom: 1px dashed #e2e8f0;
+    padding: 6px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+
+  #roLogsTable tbody td:last-child {
+    border-bottom: none;
   }
 }

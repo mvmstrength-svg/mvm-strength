@@ -16,6 +16,7 @@ let state = {
   mirror: { students: [], absentees: new Set(), record: null },
   hostel: { rooms: ['Room 1'], room: 'Room 1', students: [], absentees: new Set(), record: null },
   mess: { suppliers: [], items: [], purchases: [], payments: [], totals: { grandPurchased: 0, grandPaid: 0, grandBalance: 0 } },
+  ro: { live: null, logs: [] },
   cycles: [],
   activeCycleId: '26-27_27-28',
   strength: null
@@ -95,6 +96,7 @@ function refreshActiveTab() {
   if (tabName === 'bufee') loadBuFee();
   if (tabName === 'mirrornote') loadMirrorNote();
   if (tabName === 'hostel') loadHostel();
+  if (tabName === 'ro') loadRo();
   if (tabName === 'mess') loadMess();
 }
 
@@ -123,7 +125,7 @@ function applyRoleUI() {
   document.querySelector('.nav-tab[data-tab="admission"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="attendance"]').style.display = (admin || role === 'mirror' || role === 'hostel') ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="mess"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="maintenance"]').style.display = admin ? 'inline-block' : 'none';
 
   // Admission sub-tabs
   document.querySelector('.sub-nav-tab[data-tab="enquiries"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
@@ -135,6 +137,10 @@ function applyRoleUI() {
   // Attendance sub-tabs
   document.querySelector('.sub-nav-tab[data-tab="mirrornote"]').style.display = (admin || role === 'mirror') ? 'inline-block' : 'none';
   document.querySelector('.sub-nav-tab[data-tab="hostel"]').style.display = (admin || role === 'hostel') ? 'inline-block' : 'none';
+
+  // Maintenance sub-tabs
+  document.querySelector('.sub-nav-tab[data-tab="ro"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="mess"]').style.display = admin ? 'inline-block' : 'none';
 
   // B&U Fee: only admin sees Fee Rate Card; bufee staff only sees Student Fee Calculator
   const btnBuRates = document.getElementById('btnBuSubRates');
@@ -217,6 +223,8 @@ function populateGradeSelects() {
 }
 
 // Navigation Tabs
+const MAINTENANCE_TABS = new Set(['ro', 'mess']);
+
 function switchTab(tabName) {
   if (tabName === 'admission') {
     tabName = state.lastAdmissionTab || 'enquiries';
@@ -224,20 +232,27 @@ function switchTab(tabName) {
   if (tabName === 'attendance') {
     tabName = state.lastAttendanceTab || (state.user?.role === 'hostel' ? 'hostel' : 'mirrornote');
   }
+  if (tabName === 'maintenance') {
+    tabName = state.lastMaintenanceTab || 'ro';
+  }
   const inAdmission = ADMISSION_TABS.has(tabName);
   const inAttendance = ATTENDANCE_TABS.has(tabName);
+  const inMaintenance = MAINTENANCE_TABS.has(tabName);
   if (inAdmission) state.lastAdmissionTab = tabName;
   if (inAttendance) state.lastAttendanceTab = tabName;
+  if (inMaintenance) state.lastMaintenanceTab = tabName;
 
   document.querySelectorAll('.nav-tab').forEach(btn => {
     const isMatch = btn.dataset.tab === tabName
       || (inAdmission && btn.dataset.tab === 'admission')
-      || (inAttendance && btn.dataset.tab === 'attendance');
+      || (inAttendance && btn.dataset.tab === 'attendance')
+      || (inMaintenance && btn.dataset.tab === 'maintenance');
     btn.classList.toggle('active', isMatch);
   });
 
   document.getElementById('admissionSubBar').style.display = inAdmission ? 'block' : 'none';
   document.getElementById('attendanceSubBar').style.display = inAttendance ? 'block' : 'none';
+  document.getElementById('maintenanceSubBar').style.display = inMaintenance ? 'block' : 'none';
   document.querySelectorAll('.sub-nav-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
   });
@@ -253,6 +268,7 @@ function switchTab(tabName) {
   if (tabName === 'bufee') loadBuFee();
   if (tabName === 'mirrornote') loadMirrorNote();
   if (tabName === 'hostel') loadHostel();
+  if (tabName === 'ro') loadRo();
   if (tabName === 'mess') loadMess();
 }
 
@@ -2499,6 +2515,179 @@ function exportMessPaymentsCsv() {
   downloadCsv('mess_payments.csv', [header, ...rows]);
 }
 
+// MAINTENANCE -> RO & WATER TANKS (Live iTank Sync + RO Log)
+async function loadRo() {
+  const dateEl = document.getElementById('roLogDate');
+  if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+  const [logsRes] = await Promise.all([
+    api('/api/ro/logs'),
+    refreshRoLive(true)
+  ]);
+  state.ro.logs = logsRes.logs || [];
+  renderRoLogsTable();
+}
+
+async function refreshRoLive(silent) {
+  const statusEl = document.getElementById('roSyncStatus');
+  if (statusEl) statusEl.textContent = 'Syncing live data from web.itank.io...';
+  try {
+    const live = await api('/api/ro/live');
+    state.ro.live = live;
+    renderRoLive(live);
+    if (!silent) showToast('iTank live data refreshed');
+  } catch (err) {
+    if (statusEl) statusEl.textContent = `iTank sync error: ${err.message}`;
+    document.getElementById('roLiveGrid').innerHTML = `<p style="color:#b91c1c;font-size:13px;">Could not load live iTank data: ${escapeHtml(err.message)}</p>`;
+  }
+}
+
+function renderRoLive(live) {
+  const devices = (live && live.devices) || [];
+  const allTanks = devices.flatMap(d => (d.tanks || []).map(t => ({ ...t, campus: d.name, updated: d.lastUpdateDate })));
+  const allMotors = devices.flatMap(d => (d.motors || []).map(m => ({ ...m, campus: d.name, updated: d.lastUpdateDate })));
+
+  const lowCount = allTanks.filter(t => t.level <= 25).length;
+  const goodCount = allTanks.filter(t => t.level > 25).length;
+  const motorOn = allMotors.filter(m => m.status === 'ON').length;
+
+  const statusEl = document.getElementById('roSyncStatus');
+  if (statusEl && live.syncedAt) {
+    statusEl.textContent = `Live synced from iTank (${new Date(live.syncedAt).toLocaleTimeString()})`;
+  }
+
+  document.getElementById('roLiveKpis').innerHTML = [
+    { accent: 'kpi-accent-blue', tag: 'iTANK', label: 'Total Tanks', value: allTanks.length, sub: `${devices.length} Campus Units` },
+    { accent: 'kpi-accent-green', tag: 'NORMAL', label: 'Healthy Tanks (>25%)', value: goodCount, sub: 'Sufficient water level' },
+    { accent: 'kpi-accent-rose', tag: 'ALERT', label: 'Low Tanks (<=25%)', value: lowCount, sub: lowCount ? 'Needs attention / motor' : 'All tanks ok' },
+    { accent: motorOn ? 'kpi-accent-green' : 'kpi-accent-amber', tag: 'BOREWELL', label: 'Motors ON / Total', value: `${motorOn} / ${allMotors.length}`, sub: allMotors[0] ? `VR: ${allMotors[0].vr}V • IR: ${allMotors[0].ir}A` : 'No motor data' }
+  ].map(c => `
+    <div class="kpi-card ${c.accent}">
+      <div class="kpi-top-row">
+        <div class="kpi-label">${c.label}</div>
+        <span class="kpi-tag">${c.tag}</span>
+      </div>
+      <div class="kpi-value">${c.value}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>
+  `).join('');
+
+  const svgTankGauge = (pct) => {
+    const r = 34;
+    const c = 2 * Math.PI * r;
+    const dash = (Math.min(100, Math.max(0, pct)) / 100) * c;
+    const color = pct <= 25 ? '#dc2626' : (pct <= 55 ? '#d97706' : '#16a34a');
+    const track = pct <= 25 ? '#fee2e2' : (pct <= 55 ? '#fef3c7' : '#dcfce7');
+    return `
+      <svg class="biz-donut" viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">
+        <circle cx="44" cy="44" r="${r}" fill="none" stroke="${track}" stroke-width="10" />
+        <circle cx="44" cy="44" r="${r}" fill="none" stroke="${color}" stroke-width="10"
+          stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${c.toFixed(1)}"
+          transform="rotate(-90 44 44)" />
+        <text x="44" y="49" text-anchor="middle" class="biz-donut-txt">${pct}%</text>
+      </svg>
+    `;
+  };
+
+  const gridHtml = devices.map(d => {
+    const tanksHtml = (d.tanks || []).map(t => `
+      <div class="ro-tank-card ${t.level <= 25 ? 'ro-tank-low' : ''}">
+        <div class="ro-tank-head">
+          <strong>${escapeHtml(t.tankName)}</strong>
+          <span class="badge ${t.level <= 25 ? 'badge-confirm' : 'badge-admitted'}">${escapeHtml(t.tankType || 'TANK')}</span>
+        </div>
+        <div class="ro-tank-body">
+          ${svgTankGauge(t.level)}
+          <div class="ro-tank-meta">
+            <div><strong>${Number(t.currentVolume).toLocaleString()} L</strong> / ${Number(t.capacity).toLocaleString()} L</div>
+            <div style="font-size:11.5px;color:#64748b;">High: ${t.high}% • Low: ${t.low}%</div>
+            <div style="font-size:11.5px;color:#64748b;">Battery: ${t.voltage}V • ${escapeHtml(t.fuse || '')}</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    const motorsHtml = (d.motors || []).map(m => `
+      <div class="ro-tank-card">
+        <div class="ro-tank-head">
+          <strong>Borewell Motor (${escapeHtml(m.type)})</strong>
+          <span class="badge ${m.status === 'ON' ? 'badge-admitted' : 'badge-confirm'}">${escapeHtml(m.status)}</span>
+        </div>
+        <div class="ro-tank-meta" style="margin-top:6px;">
+          <div>Voltage (VR): <strong>${m.vr} V</strong> • Current (IR): <strong>${m.ir} A</strong></div>
+          <div style="font-size:12px;color:#64748b;margin-top:4px;">Runtime: <strong>${escapeHtml(m.runtime)}</strong> • Idle: <strong>${escapeHtml(m.idletime)}</strong></div>
+        </div>
+      </div>
+    `).join('');
+
+    return `
+      <div class="ro-campus-block">
+        <div class="ro-campus-head">
+          <strong>${escapeHtml(d.name)}</strong>
+          <span style="font-size:12px;color:#64748b;">Updated: ${escapeHtml(d.lastUpdateDate)}</span>
+        </div>
+        <div class="ro-tanks-row">${tanksHtml}${motorsHtml}</div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('roLiveGrid').innerHTML = gridHtml || '<p style="color:#64748b;">No iTank devices found.</p>';
+}
+
+function renderRoLogsTable() {
+  const logs = state.ro.logs || [];
+  const tbody = document.getElementById('roLogsTbody');
+  if (!logs.length) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">No RO maintenance logs recorded yet.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = logs.map(l => `
+    <tr>
+      <td data-label="Date">${escapeHtml(l.date)}</td>
+      <td data-label="Raw TDS">${l.rawTds ? `${l.rawTds} ppm` : '—'}</td>
+      <td data-label="RO Pure TDS"><strong>${l.pureTds ? `${l.pureTds} ppm` : '—'}</strong></td>
+      <td data-label="Service Type"><span class="badge badge-muted">${escapeHtml(l.serviceType)}</span></td>
+      <td data-label="Cost (Rs.)">Rs. ${Number(l.cost || 0)}</td>
+      <td data-label="Remarks">${escapeHtml(l.remarks || '—')}</td>
+      <td data-label="Saved By">${escapeHtml(l.savedBy || '')}</td>
+      <td data-label="Actions" class="no-print"><button class="btn-link danger" onclick="deleteRoLog('${escapeHtml(l.id)}')">Delete</button></td>
+    </tr>
+  `).join('');
+}
+
+async function saveRoLogForm(ev) {
+  ev.preventDefault();
+  const payload = {
+    date: document.getElementById('roLogDate').value,
+    rawTds: Number(document.getElementById('roRawTds').value) || 0,
+    pureTds: Number(document.getElementById('roPureTds').value) || 0,
+    serviceType: document.getElementById('roServiceType').value,
+    cost: Number(document.getElementById('roLogCost').value) || 0,
+    remarks: document.getElementById('roLogRemarks').value.trim()
+  };
+  const res = await api('/api/ro/logs', { method: 'POST', body: JSON.stringify(payload) });
+  state.ro.logs = res.logs || [];
+  document.getElementById('roRawTds').value = '';
+  document.getElementById('roPureTds').value = '';
+  document.getElementById('roLogCost').value = '0';
+  document.getElementById('roLogRemarks').value = '';
+  renderRoLogsTable();
+  showToast('RO log saved');
+}
+
+window.deleteRoLog = async function(id) {
+  if (!confirm('Delete this RO log?')) return;
+  const res = await api(`/api/ro/logs/${id}`, { method: 'DELETE' });
+  state.ro.logs = res.logs || [];
+  renderRoLogsTable();
+  showToast('RO log deleted');
+};
+
+function exportRoLogsCsv() {
+  const header = ['Date', 'Raw TDS (ppm)', 'RO Pure TDS (ppm)', 'Service Type', 'Cost (Rs.)', 'Remarks', 'Saved By'];
+  const rows = (state.ro.logs || []).map(l => [l.date, l.rawTds, l.pureTds, l.serviceType, l.cost, l.remarks, l.savedBy]);
+  downloadCsv('ro_maintenance_logs.csv', [header, ...rows]);
+}
+
 // Event Wiring
 document.addEventListener('DOMContentLoaded', async () => {
   populateGradeSelects();
@@ -2732,6 +2921,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('messPayFilterSup').addEventListener('change', renderMessPaymentsTable);
   document.getElementById('btnExportMessPurchases').addEventListener('click', exportMessPurchasesCsv);
   document.getElementById('btnExportMessPayments').addEventListener('click', exportMessPaymentsCsv);
+
+  // Maintenance -> RO listeners
+  document.getElementById('btnRefreshRoLive').addEventListener('click', () => refreshRoLive(false));
+  document.getElementById('roLogForm').addEventListener('submit', saveRoLogForm);
+  document.getElementById('btnExportRoLogs').addEventListener('click', exportRoLogsCsv);
 
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {

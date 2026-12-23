@@ -1337,6 +1337,122 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, buildMessSummary(mess));
     }
 
+    // MAINTENANCE -> RO (Live iTank Sync + RO Service & TDS Log)
+    if (pathname === '/api/ro/live' && req.method === 'GET') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      try {
+        const itankUser = process.env.ITANK_USER || 'mvm';
+        const itankPass = process.env.ITANK_PASS || 'mvm';
+        const fetchDashboard = async (cookieHeader) => {
+          return fetch(`https://api.itank.io/web/devices/dashboard_data/${encodeURIComponent(itankUser)}`, {
+            headers: cookieHeader ? { Cookie: cookieHeader } : {}
+          });
+        };
+
+        if (!global.__itankCookie) {
+          const loginRes = await fetch('https://api.itank.io/web/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: itankUser, password: itankPass })
+          });
+          const setCookies = typeof loginRes.headers.getSetCookie === 'function' ? loginRes.headers.getSetCookie() : [];
+          global.__itankCookie = setCookies.map(c => c.split(';')[0]).join('; ');
+        }
+
+        let dashRes = await fetchDashboard(global.__itankCookie);
+        if (dashRes.status === 401 || dashRes.status === 403) {
+          const loginRes = await fetch('https://api.itank.io/web/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: itankUser, password: itankPass })
+          });
+          const setCookies = typeof loginRes.headers.getSetCookie === 'function' ? loginRes.headers.getSetCookie() : [];
+          global.__itankCookie = setCookies.map(c => c.split(';')[0]).join('; ');
+          dashRes = await fetchDashboard(global.__itankCookie);
+        }
+
+        const json = await dashRes.json();
+        if (!dashRes.ok || !json || !Array.isArray(json.data)) {
+          return sendJson(res, 502, { error: 'Unable to fetch live data from iTank' });
+        }
+
+        const devices = json.data.map(d => ({
+          id: d.id,
+          name: String(d.masterName || d.fullName || 'Campus').trim(),
+          fullName: String(d.fullName || '').trim(),
+          lastUpdateDate: d.lastUpdateDate || '',
+          vr: d.master_vr,
+          ir: d.master_ir,
+          tanks: Array.isArray(d.tank) ? d.tank.map(t => ({
+            tankName: t.tankName,
+            tankType: t.tankType,
+            level: Number(t.level || 0),
+            high: Number(t.high || 0),
+            low: Number(t.low || 0),
+            capacity: Number(t.capacity || 0),
+            currentVolume: Number(t.current_volume || 0),
+            voltage: t.voltage,
+            fuse: t.fuse || '',
+            solar: t.solar || ''
+          })) : [],
+          motors: Array.isArray(d.motor) ? d.motor.map(m => ({
+            type: m.type || 'Motor',
+            status: Number(m.motor_status || 0) === 1 ? 'ON' : 'OFF',
+            vr: m.VR,
+            ir: m.IR,
+            runtime: m.runtime || '00:00',
+            idletime: m.idletime || '00:00'
+          })) : []
+        }));
+
+        return sendJson(res, 200, {
+          syncedAt: new Date().toISOString(),
+          devices
+        });
+      } catch (err) {
+        return sendJson(res, 502, { error: `iTank sync error: ${err.message}` });
+      }
+    }
+
+    if (pathname === '/api/ro/logs' && req.method === 'GET') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const data = readData();
+      const logs = [...(data.roLogs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      return sendJson(res, 200, { logs });
+    }
+
+    if (pathname === '/api/ro/logs' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const data = readData();
+      data.roLogs = Array.isArray(data.roLogs) ? data.roLogs : [];
+      const log = {
+        id: `ro-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        date: String(body.date || new Date().toISOString().slice(0, 10)),
+        rawTds: Number(body.rawTds || 0),
+        pureTds: Number(body.pureTds || 0),
+        serviceType: String(body.serviceType || 'Daily Check').trim(),
+        cost: Math.max(0, Number(body.cost) || 0),
+        remarks: String(body.remarks || '').trim(),
+        savedBy: currentUser.name,
+        createdAt: new Date().toISOString()
+      };
+      data.roLogs.push(log);
+      await persistAndBroadcast(data);
+      const logs = [...data.roLogs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      return sendJson(res, 201, { log, logs });
+    }
+
+    if (pathname.startsWith('/api/ro/logs/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      data.roLogs = (data.roLogs || []).filter(l => l.id !== id);
+      await persistAndBroadcast(data);
+      const logs = [...data.roLogs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      return sendJson(res, 200, { logs });
+    }
+
     // User Management (Admin only)
     if (pathname === '/api/users' && req.method === 'GET') {
       if (currentUser.role !== 'admin') {
