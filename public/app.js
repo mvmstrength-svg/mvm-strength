@@ -123,11 +123,11 @@ function applyRoleUI() {
   document.getElementById('btnQuickNewEnquiry').style.display = (admin || role === 'staff') ? 'inline-flex' : 'none';
 
   // Strict per-role visibility
-  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = (role !== 'bufee' && role !== 'ro') ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = (role !== 'bufee' && role !== 'ro' && role !== 'mess') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="admission"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="attendance"]').style.display = (admin || role === 'mirror' || role === 'hostel') ? 'inline-block' : 'none';
-  document.querySelector('.nav-tab[data-tab="maintenance"]').style.display = (admin || role === 'ro') ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="maintenance"]').style.display = (admin || role === 'ro' || role === 'mess') ? 'inline-block' : 'none';
 
   // Role-scoped Dashboard card visibility (read-only views for staff, mirror, hostel)
   const showStrengthDash = admin || role === 'staff';
@@ -159,7 +159,7 @@ function applyRoleUI() {
 
   // Maintenance sub-tabs
   document.querySelector('.sub-nav-tab[data-tab="ro"]').style.display = (admin || role === 'ro') ? 'inline-block' : 'none';
-  document.querySelector('.sub-nav-tab[data-tab="mess"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="mess"]').style.display = (admin || role === 'mess') ? 'inline-block' : 'none';
 
   // B&U Fee: both admin and bufee see Fee Rate Card (read-only for bufee), Student Fee Calculator, and Summary (Summary opens first)
   const btnBuRates = document.getElementById('btnBuSubRates');
@@ -183,7 +183,8 @@ function showAppShell(user) {
     mirror: 'mirrornote',
     hostel: 'dashboard',
     bufee: 'bufee',
-    ro: 'ro'
+    ro: 'ro',
+    mess: 'mess'
   };
   switchTab(roleDefaultTab[user.role] || 'enquiries');
 }
@@ -2433,8 +2434,36 @@ function updateMessPurPreview() {
   document.getElementById('messPurTotalPreview').textContent = `Rs. ${total}`;
 }
 
+function cancelMessPurchaseEdit() {
+  document.getElementById('messPurId').value = '';
+  document.getElementById('messPurDate').value = new Date().toISOString().slice(0, 10);
+  document.getElementById('messPurRate').value = '';
+  document.getElementById('messPurQty').value = '';
+  document.getElementById('messPurBillNo').value = '';
+  document.getElementById('btnSaveMessPurchase').textContent = '+ Add Purchase';
+  document.getElementById('btnCancelMessPurEdit').style.display = 'none';
+  updateMessPurPreview();
+}
+
+window.editMessPurchase = function(id) {
+  const p = (state.mess.purchases || []).find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('messPurId').value = p.id;
+  document.getElementById('messPurDate').value = p.date || new Date().toISOString().slice(0, 10);
+  document.getElementById('messPurSupplier').value = p.supplierId;
+  document.getElementById('messPurItem').value = p.itemId;
+  document.getElementById('messPurRate').value = Number(p.rate || 0);
+  document.getElementById('messPurQty').value = Number(p.quantity || 0);
+  document.getElementById('messPurBillNo').value = p.billNo || '';
+  document.getElementById('btnSaveMessPurchase').textContent = 'Update Purchase';
+  document.getElementById('btnCancelMessPurEdit').style.display = 'inline-flex';
+  updateMessPurPreview();
+  document.getElementById('messPurchaseForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
 async function saveMessPurchaseForm(ev) {
   ev.preventDefault();
+  const id = document.getElementById('messPurId').value;
   const payload = {
     date: document.getElementById('messPurDate').value,
     supplierId: document.getElementById('messPurSupplier').value,
@@ -2445,16 +2474,16 @@ async function saveMessPurchaseForm(ev) {
   };
   if (!payload.supplierId) return alert('Please select or add a Supplier first.');
   if (!payload.itemId) return alert('Please select or add an Item first.');
-  const res = await api('/api/mess/purchases', { method: 'POST', body: JSON.stringify(payload) });
+  const res = id
+    ? await api(`/api/mess/purchases/${id}`, { method: 'PUT', body: JSON.stringify(payload) })
+    : await api('/api/mess/purchases', { method: 'POST', body: JSON.stringify(payload) });
   state.mess = res;
-  document.getElementById('messPurQty').value = '';
-  document.getElementById('messPurBillNo').value = '';
-  updateMessPurPreview();
+  cancelMessPurchaseEdit();
   renderMessKpis();
   renderMessDropdowns();
   renderMessPurchasesTable();
   renderMessSuppliersTable();
-  showToast('Mess purchase added');
+  showToast(id ? 'Mess purchase updated' : 'Mess purchase added');
 }
 
 window.deleteMessPurchase = async function(id) {
@@ -2488,7 +2517,10 @@ function renderMessPurchasesTable() {
       <td data-label="Total (Rs.)"><strong>Rs. ${p.total}</strong></td>
       <td data-label="Bill No.">${escapeHtml(p.billNo || '—')}</td>
       <td data-label="Actions" class="no-print">
-        <button class="btn-link danger" onclick="deleteMessPurchase('${escapeHtml(p.id)}')">Delete</button>
+        <div class="table-actions">
+          <button class="btn btn-sm btn-outline" onclick="editMessPurchase('${escapeHtml(p.id)}')">Edit</button>
+          <button class="btn-link danger" onclick="deleteMessPurchase('${escapeHtml(p.id)}')">Delete</button>
+        </div>
       </td>
     </tr>
   `).join('');
@@ -3389,6 +3421,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById(id).addEventListener('input', updateMessPurPreview);
   });
   document.getElementById('messPurchaseForm').addEventListener('submit', saveMessPurchaseForm);
+  document.getElementById('btnCancelMessPurEdit').addEventListener('click', cancelMessPurchaseEdit);
   document.getElementById('messPurFilterSup').addEventListener('change', renderMessPurchasesTable);
   document.getElementById('messPayFilterSup').addEventListener('change', renderMessPaymentsTable);
   document.getElementById('btnExportMessPurchases').addEventListener('click', exportMessPurchasesCsv);

@@ -310,7 +310,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     // Role-based API isolation
-    const VALID_ROLES = new Set(['admin', 'staff', 'mirror', 'hostel', 'bufee', 'ro']);
+    const VALID_ROLES = new Set(['admin', 'staff', 'mirror', 'hostel', 'bufee', 'ro', 'mess']);
     if (pathname.startsWith('/api/') && !pathname.startsWith('/api/auth/')) {
       const r = currentUser.role;
       const isReadOnlyDash = pathname === '/api/dashboard' && req.method === 'GET';
@@ -329,6 +329,9 @@ const server = http.createServer(async (req, res) => {
       }
       if (r === 'ro' && !pathname.startsWith('/api/ro') && !isSse) {
         return sendJson(res, 403, { error: 'RO login only has access to RO Plant Dashboard & Log' });
+      }
+      if (r === 'mess' && !pathname.startsWith('/api/mess') && !isSse) {
+        return sendJson(res, 403, { error: 'Mess login only has access to Mess Management' });
       }
     }
 
@@ -1426,15 +1429,17 @@ const server = http.createServer(async (req, res) => {
       };
     };
 
+    const canAccessMess = (u) => u && (u.role === 'admin' || u.role === 'mess');
+
     if (pathname === '/api/mess' && req.method === 'GET') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const data = readData();
       const mess = ensureMess(data);
       return sendJson(res, 200, buildMessSummary(mess));
     }
 
     if (pathname === '/api/mess/suppliers' && req.method === 'POST') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const body = await parseBody(req);
       const name = String(body.name || '').trim();
       if (!name) return sendJson(res, 400, { error: 'Supplier name is required' });
@@ -1453,7 +1458,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname.startsWith('/api/mess/suppliers/') && req.method === 'PUT') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const id = pathname.split('/').pop();
       const body = await parseBody(req);
       const data = readData();
@@ -1468,7 +1473,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname.startsWith('/api/mess/suppliers/') && req.method === 'DELETE') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const id = pathname.split('/').pop();
       const data = readData();
       const mess = ensureMess(data);
@@ -1478,7 +1483,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/mess/items' && req.method === 'POST') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const body = await parseBody(req);
       const name = String(body.name || '').trim();
       if (!name) return sendJson(res, 400, { error: 'Item name is required' });
@@ -1497,7 +1502,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname.startsWith('/api/mess/items/') && req.method === 'PUT') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const id = pathname.split('/').pop();
       const body = await parseBody(req);
       const data = readData();
@@ -1512,7 +1517,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname.startsWith('/api/mess/items/') && req.method === 'DELETE') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const id = pathname.split('/').pop();
       const data = readData();
       const mess = ensureMess(data);
@@ -1522,7 +1527,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/mess/purchases' && req.method === 'POST') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const body = await parseBody(req);
       const supplierId = String(body.supplierId || '').trim();
       const itemId = String(body.itemId || '').trim();
@@ -1558,8 +1563,40 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 201, { purchase, ...buildMessSummary(mess) });
     }
 
+    if (pathname.startsWith('/api/mess/purchases/') && req.method === 'PUT') {
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const data = readData();
+      const mess = ensureMess(data);
+      const pur = mess.purchases.find(p => p.id === id);
+      if (!pur) return sendJson(res, 404, { error: 'Purchase entry not found' });
+      const supplierId = String(body.supplierId || pur.supplierId).trim();
+      const itemId = String(body.itemId || pur.itemId).trim();
+      const sup = mess.suppliers.find(s => s.id === supplierId);
+      const itm = mess.items.find(i => i.id === itemId);
+      if (!sup || !itm) return sendJson(res, 400, { error: 'Invalid supplier or item' });
+      const rate = Math.max(0, Number(body.rate !== undefined ? body.rate : pur.rate) || 0);
+      const quantity = Math.max(0, Number(body.quantity !== undefined ? body.quantity : pur.quantity) || 0);
+      if (quantity <= 0) return sendJson(res, 400, { error: 'Quantity > 0 is required' });
+      pur.date = String(body.date || pur.date);
+      pur.supplierId = sup.id;
+      pur.supplierName = sup.name;
+      pur.itemId = itm.id;
+      pur.itemName = itm.name;
+      pur.unit = itm.unit || 'kg';
+      pur.rate = rate;
+      pur.quantity = quantity;
+      pur.total = Math.round(rate * quantity * 100) / 100;
+      if (body.billNo !== undefined) pur.billNo = String(body.billNo).trim();
+      pur.updatedBy = currentUser.name;
+      pur.updatedAt = new Date().toISOString();
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { purchase: pur, ...buildMessSummary(mess) });
+    }
+
     if (pathname.startsWith('/api/mess/purchases/') && req.method === 'DELETE') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const id = pathname.split('/').pop();
       const data = readData();
       const mess = ensureMess(data);
@@ -1569,7 +1606,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/mess/payments' && req.method === 'POST') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const body = await parseBody(req);
       const supplierId = String(body.supplierId || '').trim();
       const amount = Math.max(0, Number(body.amount) || 0);
@@ -1601,7 +1638,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname.startsWith('/api/mess/payments/') && req.method === 'DELETE') {
-      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      if (!canAccessMess(currentUser)) return sendJson(res, 403, { error: 'Mess or Admin access required' });
       const id = pathname.split('/').pop();
       const data = readData();
       const mess = ensureMess(data);

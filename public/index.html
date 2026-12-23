@@ -73,6 +73,7 @@
               <option value="bufee">B&amp;U Count</option>
               <option value="hostel">Hostel Attendance</option>
               <option value="ro">RO Plant</option>
+              <option value="mess">Mess</option>
             </select>
           </div>
 
@@ -808,6 +809,7 @@
           <!-- Sub-panel 1: Purchases -->
           <div id="messPurchasePanel">
             <form id="messPurchaseForm" class="mess-entry-bar no-print">
+              <input type="hidden" id="messPurId" />
               <div class="form-group">
                 <label for="messPurDate">Date *</label>
                 <input type="date" id="messPurDate" class="input" required />
@@ -837,7 +839,8 @@
                 <div id="messPurTotalPreview" class="mess-total-preview">Rs. 0</div>
               </div>
               <div class="form-group" style="align-self:end;">
-                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">+ Add Purchase</button>
+                <button type="submit" id="btnSaveMessPurchase" class="btn btn-primary" style="width:100%;justify-content:center;">+ Add Purchase</button>
+                <button type="button" id="btnCancelMessPurEdit" class="btn btn-outline btn-sm" style="display:none;width:100%;justify-content:center;margin-top:4px;">Cancel Edit</button>
               </div>
             </form>
 
@@ -1316,6 +1319,7 @@
             <option value="hostel">Hostel Attendance</option>
             <option value="bufee">B&amp;U Fee Calculator</option>
             <option value="ro">RO Plant (RO Log &amp; Dashboard)</option>
+            <option value="mess">Mess (Purchases, Suppliers, Items, Payments)</option>
             <option value="admin">Admin (All Access)</option>
           </select>
           <button type="submit" class="btn btn-primary">Add User</button>
