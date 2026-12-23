@@ -484,11 +484,16 @@ async function loadDashboard() {
     const mirrorCl = (attendanceSummary.continuousLeave || []).map(c => ({ ...c, source: 'Class' }));
     const hostelCl = (attendanceSummary.hostelContinuousLeave || []).map(c => ({ ...c, source: `Hostel • ${c.room || 'Room 1'}` }));
     const cl = [...mirrorCl, ...hostelCl];
+    state.activeContinuousLeave = cl;
+    state.reviewedLeaveAlerts = attendanceSummary.reviewedLeaveAlerts || [];
+    const revBtn = document.getElementById('btnOpenReviewedLeaveModal');
+    if (revBtn) revBtn.textContent = `Reviewed History (${state.reviewedLeaveAlerts.length})`;
+
     document.getElementById('continuousLeaveBadge').textContent = `${cl.length} Student${cl.length === 1 ? '' : 's'}`;
     document.getElementById('continuousLeaveList').innerHTML = cl.length
-      ? `<div class="cl-grid">${cl.map(c => `
+      ? `<div class="cl-grid">${cl.map((c, idx) => `
           <div class="cl-item">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <strong>${escapeHtml(c.name)}</strong>
               <span class="badge badge-confirm">${c.streakDays} Days</span>
             </div>
@@ -496,10 +501,13 @@ async function loadDashboard() {
               <span class="badge ${c.source.startsWith('Hostel') ? 'badge-followup' : 'badge-muted'}" style="margin-right:4px;">${escapeHtml(c.source)}</span>
               Class ${escapeHtml(c.grade)} ${escapeHtml(c.section)}${c.emisNo ? ` • ${escapeHtml(c.emisNo)}` : ''}
             </div>
-            <div style="font-size:11.5px;color:#991b1b;margin-top:4px;">Dates: ${c.dates.join(', ')}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
+              <span style="font-size:11.5px;color:#991b1b;">Dates: ${c.dates.join(', ')}</span>
+              <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;font-size:11px;white-space:nowrap;" onclick="markLeaveReviewed(${idx})">Mark Reviewed</button>
+            </div>
           </div>
         `).join('')}</div>`
-      : `<p style="font-size:13px;color:#64748b;">No students on 3+ consecutive days leave.</p>`;
+      : `<p style="font-size:13px;color:#64748b;">No active 3+ consecutive days leave alerts.</p>`;
   }
 
   // Chart
@@ -609,6 +617,15 @@ function renderEnquiriesTable() {
         <td data-label="Follow-ups">${filledFollowUps} / 4</td>
         <td data-label="Status">
           ${statusBadge(e.status)}
+          ${e.status === 'Admitted' ? `
+            <div style="margin-top:4px;">
+              <select class="input select-sm" style="padding:2px 6px;font-size:11.5px;min-width:95px;" onchange="updateEnquirySection('${escapeHtml(e.id)}', this.value)" title="Map or swap section">
+                <option value="" ${!e.section ? 'selected' : ''}>Sec: Unassigned</option>
+                <option value="A1" ${e.section === 'A1' ? 'selected' : ''}>Sec: A1</option>
+                <option value="A2" ${e.section === 'A2' ? 'selected' : ''}>Sec: A2</option>
+              </select>
+            </div>
+          ` : ''}
           ${e.enteredBy ? `<div style="font-size:11px;color:#64748b;margin-top:3px;">By: ${escapeHtml(e.enteredBy)}</div>` : ''}
         </td>
         <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
@@ -1632,7 +1649,15 @@ function renderBuCalcTable() {
         <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:#64748b">${escapeHtml(s.emisNo || 'No EMIS')}</div></td>
         <td data-label="Class (27-28)">
           <strong>${escapeHtml(s.grade)} ${s.source === 'admitted' ? '' : escapeHtml(s.section)}</strong>
-          ${subTag}
+          ${s.source === 'admitted' ? `
+            <div style="margin-top:3px;">
+              <select class="input select-sm" style="padding:2px 5px;font-size:11px;min-width:86px;" onchange="updateBuAdmnSection('${escapeHtml(s.id)}', this.value)" title="Map or swap section">
+                <option value="" ${s.section === 'New Admn' ? 'selected' : ''}>New Admn</option>
+                <option value="A1" ${s.section === 'A1' ? 'selected' : ''}>Sec: A1</option>
+                <option value="A2" ${s.section === 'A2' ? 'selected' : ''}>Sec: A2</option>
+              </select>
+            </div>
+          ` : subTag}
         </td>
         <td data-label="Gender (B/G)">
           <select class="input select-sm bu-stu-gender" style="min-width:64px;padding:4px 6px;">
@@ -2688,6 +2713,91 @@ function exportRoLogsCsv() {
   downloadCsv('ro_maintenance_logs.csv', [header, ...rows]);
 }
 
+// Section Mapping / Swap for New Admissions
+window.updateEnquirySection = async function(id, section) {
+  await api(`/api/enquiries/${id}/section`, {
+    method: 'PUT',
+    body: JSON.stringify({ section })
+  });
+  const enq = (state.enquiries || []).find(x => x.id === id);
+  if (enq) enq.section = section;
+  showToast(section ? `Mapped to Section ${section}` : 'Section set to Unassigned');
+};
+
+window.updateBuAdmnSection = async function(id, section) {
+  await api(`/api/bu-fee/enquiry-section/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify({ section })
+  });
+  const stu = (state.buStudents || []).find(x => x.id === id);
+  if (stu) stu.section = section || 'New Admn';
+  renderBuCalcTable();
+  showToast(section ? `Mapped to Section ${section}` : 'Section set to New Admn');
+};
+
+// 3+ Days Continuous Leave Review & History
+window.markLeaveReviewed = async function(idx) {
+  const item = (state.activeContinuousLeave || [])[idx];
+  if (!item) return;
+  await api('/api/attendance/continuous-leave/review', {
+    method: 'POST',
+    body: JSON.stringify({
+      studentId: item.id,
+      source: item.source,
+      name: item.name,
+      grade: item.grade,
+      section: item.section,
+      room: item.room || '',
+      streakDays: item.streakDays,
+      dates: item.dates
+    })
+  });
+  showToast(`Marked ${item.name} as reviewed`);
+  await loadDashboard();
+};
+
+function renderReviewedLeaveList() {
+  const list = state.reviewedLeaveAlerts || [];
+  const el = document.getElementById('reviewedLeaveList');
+  if (!list.length) {
+    el.innerHTML = '<p style="font-size:13px;color:#64748b;padding:12px 0;">No reviewed leave alerts yet.</p>';
+    return;
+  }
+  el.innerHTML = list.map(r => `
+    <div class="cl-item" style="background:#f8fafc;border-color:#cbd5e1;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong>${escapeHtml(r.name)}</strong>
+        <span class="badge badge-admitted">Reviewed • ${r.streakDays} Days</span>
+      </div>
+      <div style="font-size:12px;color:#475569;margin-top:3px;">
+        <span class="badge badge-muted" style="margin-right:4px;">${escapeHtml(r.source)}</span>
+        Class ${escapeHtml(r.grade)} ${escapeHtml(r.section)} • Dates: ${escapeHtml((r.dates || []).join(', '))}
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:11.5px;color:#64748b;">
+        <span>Reviewed by ${escapeHtml(r.reviewedBy)} (${new Date(r.reviewedAt).toLocaleString()})</span>
+        <button type="button" class="btn-link" onclick="restoreReviewedLeave('${escapeHtml(r.id)}')">Restore to Alert</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.openReviewedLeaveModal = function() {
+  renderReviewedLeaveList();
+  document.getElementById('reviewedLeaveModal').classList.add('open');
+};
+
+function closeReviewedLeaveModal() {
+  document.getElementById('reviewedLeaveModal').classList.remove('open');
+}
+
+window.restoreReviewedLeave = async function(id) {
+  const res = await api(`/api/attendance/continuous-leave/review/${id}`, { method: 'DELETE' });
+  state.reviewedLeaveAlerts = res.reviewedLeaveAlerts || [];
+  renderReviewedLeaveList();
+  await loadDashboard();
+  showToast('Restored to Dashboard alert');
+};
+
 // Event Wiring
 document.addEventListener('DOMContentLoaded', async () => {
   populateGradeSelects();
@@ -2926,6 +3036,11 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('btnRefreshRoLive').addEventListener('click', () => refreshRoLive(false));
   document.getElementById('roLogForm').addEventListener('submit', saveRoLogForm);
   document.getElementById('btnExportRoLogs').addEventListener('click', exportRoLogsCsv);
+
+  // Reviewed Leave History Modal listeners
+  document.getElementById('btnOpenReviewedLeaveModal').addEventListener('click', openReviewedLeaveModal);
+  document.getElementById('btnCloseReviewedLeaveModal').addEventListener('click', closeReviewedLeaveModal);
+  document.getElementById('btnCloseReviewedLeaveFooter').addEventListener('click', closeReviewedLeaveModal);
 
   // Register PWA Service Worker
   if ('serviceWorker' in navigator) {

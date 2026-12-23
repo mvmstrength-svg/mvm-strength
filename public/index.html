@@ -215,7 +215,10 @@
         <div class="card continuous-leave-card" id="continuousLeaveCard" style="margin-bottom: 18px;">
           <div class="card-header">
             <h2>3+ Days Continuous Leave Alert</h2>
-            <span class="badge badge-confirm" id="continuousLeaveBadge">0 Students</span>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm btn-outline" id="btnOpenReviewedLeaveModal">Reviewed History (0)</button>
+              <span class="badge badge-confirm" id="continuousLeaveBadge">0 Students</span>
+            </div>
           </div>
           <div id="continuousLeaveList"></div>
         </div>
@@ -1384,6 +1387,25 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" id="btnCloseMessReceipt">Close</button>
           <button type="button" class="btn btn-primary" id="btnPrintMessReceipt">Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEWED 3+ DAYS LEAVE HISTORY MODAL -->
+  <div class="modal-backdrop no-print" id="reviewedLeaveModal" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2>Reviewed 3+ Days Leave History</h2>
+          <p class="modal-sub">Previously reviewed continuous leave alerts</p>
+        </div>
+        <button class="btn-icon" id="btnCloseReviewedLeaveModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="reviewedLeaveList"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="btnCloseReviewedLeaveFooter">Close</button>
         </div>
       </div>
     </div>

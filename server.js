@@ -393,6 +393,11 @@ const server = http.createServer(async (req, res) => {
       hostelAfternoonList.sort((a, b) => a.room.localeCompare(b.room));
       const hostelContinuousLeave = detectContinuousLeave(hostelAbsentDates, true);
 
+      const reviewedList = Array.isArray(data.reviewedLeaveAlerts) ? data.reviewedLeaveAlerts : [];
+      const reviewedKeys = new Set(reviewedList.map(r => r.key));
+      const activeClassCl = continuousLeave.filter(c => !reviewedKeys.has(`Class|${c.id}|${(c.dates || []).join(',')}`));
+      const activeHostelCl = hostelContinuousLeave.filter(c => !reviewedKeys.has(`Hostel • ${c.room || 'Room 1'}|${c.id}|${(c.dates || []).join(',')}`));
+
       const students = data.students || [];
       let boysCount = 0;
       let girlsCount = 0;
@@ -426,8 +431,9 @@ const server = http.createServer(async (req, res) => {
           afternoonTotalAbsent,
           morning: morningList,
           afternoon: afternoonList,
-          continuousLeave,
-          hostelContinuousLeave,
+          continuousLeave: activeClassCl,
+          hostelContinuousLeave: activeHostelCl,
+          reviewedLeaveAlerts: [...reviewedList].reverse(),
           hostelMorningAbsent,
           hostelAfternoonAbsent,
           hostelMorning: hostelMorningList,
@@ -484,6 +490,7 @@ const server = http.createServer(async (req, res) => {
         previousSchooling: (body.previousSchooling || '').trim(),
         referralSource: body.referralSource || '',
         status: body.status || 'New',
+        section: String(body.section || '').trim(),
         enteredBy: currentUser.name,
         enteredByUsername: currentUser.username,
         updatedBy: currentUser.name,
@@ -505,6 +512,21 @@ const server = http.createServer(async (req, res) => {
       }
       await persistAndBroadcast(data);
       return sendJson(res, 201, { enquiry: newEnquiry });
+    }
+
+    if (pathname.startsWith('/api/enquiries/') && pathname.endsWith('/section') && req.method === 'PUT') {
+      const parts = pathname.split('/');
+      const id = parts[3];
+      const body = await parseBody(req);
+      const data = readData();
+      const idx = data.enquiries.findIndex(e => e.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'Enquiry not found' });
+      const sec = body.section === 'A1' || body.section === 'A2' ? body.section : '';
+      data.enquiries[idx].section = sec;
+      data.enquiries[idx].updatedBy = currentUser.name;
+      data.enquiries[idx].updatedAt = new Date().toISOString();
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { enquiry: data.enquiries[idx] });
     }
 
     if (pathname.startsWith('/api/enquiries/') && req.method === 'PUT') {
@@ -847,16 +869,17 @@ const server = http.createServer(async (req, res) => {
       // 2. New Admitted students from Admission Enquiry (for 27-28)
       for (const e of (data.enquiries || [])) {
         if (!e || e.status !== 'Admitted') continue;
-        if (tcSet.has(`${normName(e.childName)}|${String(e.grade || '').trim()}`)) continue;
+        const enqGrade = e.admissionSoughtIn || e.grade || 'Pre-KG';
+        if (tcSet.has(`${normName(e.childName)}|${String(enqGrade).trim()}`)) continue;
         buStudents.push({
           id: e.id,
           sNo: e.srNo || 'New',
           emisNo: 'New Admn',
           name: e.childName,
-          grade: e.grade,
+          grade: enqGrade,
           prevGrade: null,
-          section: 'New Admn',
-          gender: '',
+          section: e.section || 'New Admn',
+          gender: e.sex === 'Male' ? 'BOY' : (e.sex === 'Female' ? 'GIRL' : ''),
           source: 'admitted'
         });
       }
@@ -954,6 +977,57 @@ const server = http.createServer(async (req, res) => {
       if (year === '26-27') data.buStudentSelections = targetMap;
       await persistAndBroadcast(data);
       return sendJson(res, 200, { ok: true, year, selections: targetMap });
+    }
+
+    if (pathname.startsWith('/api/bu-fee/enquiry-section/') && req.method === 'PUT') {
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const data = readData();
+      const idx = (data.enquiries || []).findIndex(e => e.id === id);
+      if (idx === -1) return sendJson(res, 404, { error: 'Admission record not found' });
+      const sec = body.section === 'A1' || body.section === 'A2' ? body.section : '';
+      data.enquiries[idx].section = sec;
+      data.enquiries[idx].updatedBy = currentUser.name;
+      data.enquiries[idx].updatedAt = new Date().toISOString();
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { ok: true, section: sec || 'New Admn' });
+    }
+
+    if (pathname === '/api/attendance/continuous-leave/review' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const data = readData();
+      data.reviewedLeaveAlerts = Array.isArray(data.reviewedLeaveAlerts) ? data.reviewedLeaveAlerts : [];
+      const dates = Array.isArray(body.dates) ? body.dates : [];
+      const source = String(body.source || 'Class');
+      const key = `${source}|${body.studentId}|${dates.join(',')}`;
+      if (!data.reviewedLeaveAlerts.some(r => r.key === key)) {
+        data.reviewedLeaveAlerts.push({
+          id: `rev-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          key,
+          studentId: body.studentId,
+          source,
+          name: String(body.name || ''),
+          grade: String(body.grade || ''),
+          section: String(body.section || ''),
+          room: String(body.room || ''),
+          streakDays: Number(body.streakDays || dates.length || 3),
+          dates,
+          reviewedBy: currentUser.name,
+          reviewedAt: new Date().toISOString()
+        });
+      }
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { ok: true, reviewedLeaveAlerts: [...data.reviewedLeaveAlerts].reverse() });
+    }
+
+    if (pathname.startsWith('/api/attendance/continuous-leave/review/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      data.reviewedLeaveAlerts = (data.reviewedLeaveAlerts || []).filter(r => r.id !== id);
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { ok: true, reviewedLeaveAlerts: [...data.reviewedLeaveAlerts].reverse() });
     }
 
     // Mirror Note (Attendance: Date + Morning/Afternoon + Class + Section)
