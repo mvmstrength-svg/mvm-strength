@@ -2457,7 +2457,7 @@ body {
 
 .ro-log-bar {
   display: grid;
-  grid-template-columns: 140px 110px 110px 1.2fr 100px 1.3fr 120px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   align-items: end;
   background: #f8fafc;

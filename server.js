@@ -465,6 +465,11 @@ const server = http.createServer(async (req, res) => {
       const srNo = body.srNo ? Number(body.srNo) : getNextSrNo(data.enquiries);
       const nowIso = new Date().toISOString();
 
+      const fMob = String(body.fatherMobile || '').trim();
+      const mMob = String(body.motherMobile || '').trim();
+      if (!/^\d{10}$/.test(fMob) || !/^\d{10}$/.test(mMob)) {
+        return sendJson(res, 400, { error: 'Father Mobile and Mother Mobile must be exact 10-digit numbers' });
+      }
       const newEnquiry = {
         id: `enq-${Date.now()}`,
         srNo,
@@ -537,6 +542,11 @@ const server = http.createServer(async (req, res) => {
       if (idx === -1) return sendJson(res, 404, { error: 'Enquiry not found' });
 
       const existing = data.enquiries[idx];
+      const fMob = body.fatherMobile !== undefined ? String(body.fatherMobile).trim() : String(existing.fatherMobile || '').trim();
+      const mMob = body.motherMobile !== undefined ? String(body.motherMobile).trim() : String(existing.motherMobile || '').trim();
+      if (!/^\d{10}$/.test(fMob) || !/^\d{10}$/.test(mMob)) {
+        return sendJson(res, 400, { error: 'Father Mobile and Mother Mobile must be exact 10-digit numbers' });
+      }
       const updated = {
         ...existing,
         ...body,
@@ -741,10 +751,65 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    // Student List CRUD (EMIS No. compulsory)
+    // Student List CRUD (26-27 Current & 27-28 Promoted + New Admissions)
+    const build27_28Students = (data) => {
+      const normName = (v) => String(v || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const tcSet = new Set();
+      (data.tcs || []).forEach(t => {
+        if (!t || !t.studentName) return;
+        tcSet.add(`${normName(t.studentName)}|${String(t.grade || '').trim()}`);
+      });
+      const gradeOrder = new Map(GRADES.map((g, i) => [g, i]));
+      const list = [];
+      for (const s of (data.students || [])) {
+        if (tcSet.has(`${normName(s.name)}|${String(s.grade || '').trim()}`)) continue;
+        const idx = GRADES.indexOf(s.grade);
+        if (idx === -1 || idx >= GRADES.length - 1) continue;
+        list.push({
+          id: s.id,
+          sNo: s.sNo,
+          emisNo: s.emisNo || '',
+          name: s.name,
+          grade: GRADES[idx + 1],
+          prevGrade: s.grade,
+          section: s.section || 'A1',
+          gender: s.gender || '',
+          boarding: s.boarding || 'Day Scholar',
+          source: 'promoted'
+        });
+      }
+      for (const e of (data.enquiries || [])) {
+        if (!e || e.status !== 'Admitted') continue;
+        const enqGrade = e.admissionSoughtIn || e.grade || 'Pre-KG';
+        if (tcSet.has(`${normName(e.childName)}|${String(enqGrade).trim()}`)) continue;
+        list.push({
+          id: e.id,
+          sNo: e.srNo || 'New',
+          emisNo: 'New Admn',
+          name: e.childName,
+          grade: enqGrade,
+          prevGrade: null,
+          section: e.section || 'New Admn',
+          gender: e.sex === 'Male' ? 'BOY' : (e.sex === 'Female' ? 'GIRL' : ''),
+          boarding: e.dayScholarOrHostel || 'Day Scholar',
+          source: 'admitted'
+        });
+      }
+      list.sort((a, b) =>
+        (gradeOrder.get(a.grade) ?? 99) - (gradeOrder.get(b.grade) ?? 99)
+        || String(a.section).localeCompare(String(b.section))
+        || (Number(a.sNo) || 9999) - (Number(b.sNo) || 9999)
+      );
+      return list;
+    };
+
     if (pathname === '/api/students' && req.method === 'GET') {
       const data = readData();
-      return sendJson(res, 200, { students: data.students || [] });
+      const year = urlObj.searchParams.get('year') === '27-28' ? '27-28' : '26-27';
+      return sendJson(res, 200, {
+        year,
+        students: year === '27-28' ? build27_28Students(data) : (data.students || [])
+      });
     }
 
     if (pathname === '/api/students' && req.method === 'POST') {
@@ -1488,11 +1553,51 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
+    const buildRoLogsSummary = (rawLogs) => {
+      const logs = [...(rawLogs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      let totalRunHours = 0;
+      let totalPureLitres = 0;
+      let totalWasteLitres = 0;
+      let hoursSinceFilter = 0;
+      let hoursSinceMembrane = 0;
+      let foundFilter = false;
+      let foundMembrane = false;
+      for (const l of logs) {
+        const hrs = Number(l.runHours || 0);
+        const pure = Number(l.pureLitres || 0);
+        const waste = Number(l.wasteLitres || 0);
+        totalRunHours += hrs;
+        totalPureLitres += pure;
+        totalWasteLitres += waste;
+        const st = String(l.serviceType || '').toLowerCase();
+        if (!foundFilter) {
+          if (st.includes('filter')) foundFilter = true;
+          else hoursSinceFilter += hrs;
+        }
+        if (!foundMembrane) {
+          if (st.includes('membrane')) foundMembrane = true;
+          else hoursSinceMembrane += hrs;
+        }
+      }
+      const totalWater = totalPureLitres + totalWasteLitres;
+      const avgRecoveryPct = totalWater > 0 ? Math.round((totalPureLitres / totalWater) * 100) : 0;
+      return {
+        logs,
+        summary: {
+          totalRunHours: Math.round(totalRunHours * 10) / 10,
+          totalPureLitres: Math.round(totalPureLitres),
+          totalWasteLitres: Math.round(totalWasteLitres),
+          avgRecoveryPct,
+          hoursSinceFilter: Math.round(hoursSinceFilter * 10) / 10,
+          hoursSinceMembrane: Math.round(hoursSinceMembrane * 10) / 10
+        }
+      };
+    };
+
     if (pathname === '/api/ro/logs' && req.method === 'GET') {
       if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
       const data = readData();
-      const logs = [...(data.roLogs || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-      return sendJson(res, 200, { logs });
+      return sendJson(res, 200, buildRoLogsSummary(data.roLogs));
     }
 
     if (pathname === '/api/ro/logs' && req.method === 'POST') {
@@ -1500,12 +1605,23 @@ const server = http.createServer(async (req, res) => {
       const body = await parseBody(req);
       const data = readData();
       data.roLogs = Array.isArray(data.roLogs) ? data.roLogs : [];
+      const runHours = Math.max(0, Number(body.runHours) || 0);
+      const pureLitres = Math.max(0, Number(body.pureLitres) || 0);
+      const wasteLitres = Math.max(0, Number(body.wasteLitres) || 0);
+      const totalWater = pureLitres + wasteLitres;
+      const recoveryPct = totalWater > 0 ? Math.round((pureLitres / totalWater) * 100) : 0;
+      const litresPerHour = runHours > 0 ? Math.round(pureLitres / runHours) : 0;
       const log = {
         id: `ro-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         date: String(body.date || new Date().toISOString().slice(0, 10)),
+        runHours,
+        pureLitres,
+        wasteLitres,
+        recoveryPct,
+        litresPerHour,
         rawTds: Number(body.rawTds || 0),
         pureTds: Number(body.pureTds || 0),
-        serviceType: String(body.serviceType || 'Daily Check').trim(),
+        serviceType: String(body.serviceType || 'Daily Run Check').trim(),
         cost: Math.max(0, Number(body.cost) || 0),
         remarks: String(body.remarks || '').trim(),
         savedBy: currentUser.name,
@@ -1513,8 +1629,7 @@ const server = http.createServer(async (req, res) => {
       };
       data.roLogs.push(log);
       await persistAndBroadcast(data);
-      const logs = [...data.roLogs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-      return sendJson(res, 201, { log, logs });
+      return sendJson(res, 201, { log, ...buildRoLogsSummary(data.roLogs) });
     }
 
     if (pathname.startsWith('/api/ro/logs/') && req.method === 'DELETE') {
@@ -1523,8 +1638,7 @@ const server = http.createServer(async (req, res) => {
       const data = readData();
       data.roLogs = (data.roLogs || []).filter(l => l.id !== id);
       await persistAndBroadcast(data);
-      const logs = [...data.roLogs].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
-      return sendJson(res, 200, { logs });
+      return sendJson(res, 200, buildRoLogsSummary(data.roLogs));
     }
 
     // User Management (Admin only)

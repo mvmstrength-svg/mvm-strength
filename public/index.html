@@ -433,6 +433,17 @@
       <!-- STUDENT LIST TAB -->
       <section id="tab-students" class="tab-panel">
         <div class="card">
+          <div class="cycle-bar no-print">
+            <div class="cycle-tabs">
+              <button type="button" class="cycle-tab active" data-stu-year="26-27">26-27 Student List</button>
+              <button type="button" class="cycle-tab" data-stu-year="27-28">27-28 Student List (Promoted + New Admn)</button>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-outline" id="btnExportStudents">Export CSV</button>
+              <button class="btn btn-primary" id="btnNewStudent">+ Add Student</button>
+            </div>
+          </div>
+
           <div class="toolbar no-print">
             <div class="toolbar-left">
               <input type="search" id="stuSearch" class="input search-input" placeholder="Search student name or EMIS No..." />
@@ -443,6 +454,7 @@
                 <option value="">All Sections</option>
                 <option value="A1">A1</option>
                 <option value="A2">A2</option>
+                <option value="New Admn">Unassigned (New Admn)</option>
               </select>
               <select id="stuFilterGender" class="input select-sm">
                 <option value="">All Gender</option>
@@ -455,10 +467,6 @@
                 <option value="Hostel">Hostel</option>
               </select>
               <span class="badge badge-muted" id="studentsCountBadge">0 Students</span>
-            </div>
-            <div class="toolbar-right">
-              <button class="btn btn-outline" id="btnExportStudents">Export CSV</button>
-              <button class="btn btn-primary" id="btnNewStudent">+ Add Student</button>
             </div>
           </div>
 
@@ -648,14 +656,28 @@
 
         <div class="card">
           <div class="card-header">
-            <h2>RO Plant TDS &amp; Maintenance Log</h2>
+            <h2>RO Plant Efficiency, Run Hours &amp; Filter/Membrane Log</h2>
             <button class="btn btn-outline" id="btnExportRoLogs">Export CSV</button>
           </div>
+
+          <div class="kpi-grid" id="roEffSummary" style="margin-bottom:14px;"></div>
 
           <form id="roLogForm" class="ro-log-bar no-print">
             <div class="form-group">
               <label for="roLogDate">Date *</label>
               <input type="date" id="roLogDate" class="input" required />
+            </div>
+            <div class="form-group">
+              <label for="roRunHours">Motor Run (Hrs) *</label>
+              <input type="number" id="roRunHours" class="input" min="0" step="0.1" placeholder="e.g. 4.5" required />
+            </div>
+            <div class="form-group">
+              <label for="roPureLitres">RO Tank Filled (L) *</label>
+              <input type="number" id="roPureLitres" class="input" min="0" step="1" placeholder="e.g. 1800" required />
+            </div>
+            <div class="form-group">
+              <label for="roWasteLitres">Waste Water (L) *</label>
+              <input type="number" id="roWasteLitres" class="input" min="0" step="1" placeholder="e.g. 1200" required />
             </div>
             <div class="form-group">
               <label for="roRawTds">Raw TDS (ppm)</label>
@@ -666,11 +688,12 @@
               <input type="number" id="roPureTds" class="input" min="0" placeholder="e.g. 45" />
             </div>
             <div class="form-group">
-              <label for="roServiceType">Check / Service Type *</label>
+              <label for="roServiceType">Action / Filter / Membrane *</label>
               <select id="roServiceType" class="input" required>
-                <option value="Daily TDS Check">Daily TDS Check</option>
-                <option value="Filter Cleaning">Filter Cleaning</option>
-                <option value="Membrane Replacement">Membrane Replacement</option>
+                <option value="Daily Run Check">Daily Run Check</option>
+                <option value="Sediment Filter Changed">Sediment Filter Changed</option>
+                <option value="Carbon Filter Changed">Carbon Filter Changed</option>
+                <option value="RO Membrane Replaced">RO Membrane Replaced</option>
                 <option value="Pump / Motor Service">Pump / Motor Service</option>
                 <option value="Tank Cleaning">Tank Cleaning</option>
               </select>
@@ -693,12 +716,14 @@
               <thead>
                 <tr>
                   <th>Date</th>
-                  <th>Raw TDS</th>
-                  <th>RO Pure TDS</th>
-                  <th>Service Type</th>
+                  <th>Run Hrs</th>
+                  <th>RO Pure (L)</th>
+                  <th>Waste (L)</th>
+                  <th>Efficiency</th>
+                  <th>TDS (Raw / Pure)</th>
+                  <th>Action / Filter</th>
                   <th>Cost (Rs.)</th>
                   <th>Remarks</th>
-                  <th>Saved By</th>
                   <th class="no-print">Actions</th>
                 </tr>
               </thead>
@@ -971,12 +996,12 @@
 
         <div class="form-row form-row-2">
           <div class="form-group">
-            <label for="fFatherMobile">Father's Mobile No. *</label>
-            <input type="tel" id="fFatherMobile" class="input" placeholder="10-digit mobile" required />
+            <label for="fFatherMobile">Father's Mobile No. (10 digits) *</label>
+            <input type="tel" id="fFatherMobile" class="input" placeholder="10-digit mobile" pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" title="Enter exact 10-digit mobile number" required />
           </div>
           <div class="form-group">
-            <label for="fMotherMobile">Mother's Mobile No. *</label>
-            <input type="tel" id="fMotherMobile" class="input" placeholder="10-digit mobile" required />
+            <label for="fMotherMobile">Mother's Mobile No. (10 digits) *</label>
+            <input type="tel" id="fMotherMobile" class="input" placeholder="10-digit mobile" pattern="[0-9]{10}" minlength="10" maxlength="10" inputmode="numeric" title="Enter exact 10-digit mobile number" required />
           </div>
         </div>
 

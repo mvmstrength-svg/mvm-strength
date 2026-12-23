@@ -617,15 +617,6 @@ function renderEnquiriesTable() {
         <td data-label="Follow-ups">${filledFollowUps} / 4</td>
         <td data-label="Status">
           ${statusBadge(e.status)}
-          ${e.status === 'Admitted' ? `
-            <div style="margin-top:4px;">
-              <select class="input select-sm" style="padding:2px 6px;font-size:11.5px;min-width:95px;" onchange="updateEnquirySection('${escapeHtml(e.id)}', this.value)" title="Map or swap section">
-                <option value="" ${!e.section ? 'selected' : ''}>Sec: Unassigned</option>
-                <option value="A1" ${e.section === 'A1' ? 'selected' : ''}>Sec: A1</option>
-                <option value="A2" ${e.section === 'A2' ? 'selected' : ''}>Sec: A2</option>
-              </select>
-            </div>
-          ` : ''}
           ${e.enteredBy ? `<div style="font-size:11px;color:#64748b;margin-top:3px;">By: ${escapeHtml(e.enteredBy)}</div>` : ''}
         </td>
         <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
@@ -756,6 +747,18 @@ function closeEnquiryModal() {
 async function saveEnquiryForm(ev) {
   ev.preventDefault();
   const id = document.getElementById('enqId').value;
+  const fMob = document.getElementById('fFatherMobile').value.trim();
+  const mMob = document.getElementById('fMotherMobile').value.trim();
+  if (!/^\d{10}$/.test(fMob)) {
+    alert("Father's Mobile No. must be an exact 10-digit number.");
+    document.getElementById('fFatherMobile').focus();
+    return;
+  }
+  if (!/^\d{10}$/.test(mMob)) {
+    alert("Mother's Mobile No. must be an exact 10-digit number.");
+    document.getElementById('fMotherMobile').focus();
+    return;
+  }
 
   const followUps = [0, 1, 2, 3].map(idx => ({
     date: document.querySelector(`.fu-date[data-idx="${idx}"]`).value,
@@ -1324,10 +1327,37 @@ function exportStrengthCsv() {
 
 // STUDENT LIST (EMIS No. Compulsory)
 async function loadStudents() {
-  const data = await api('/api/students');
+  const year = state.studentYear || '26-27';
+  const data = await api(`/api/students?year=${encodeURIComponent(year)}`);
   state.students = data.students || [];
+  document.querySelectorAll('[data-stu-year]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.stuYear === year);
+  });
+  const btnAddStu = document.getElementById('btnNewStudent');
+  if (btnAddStu) btnAddStu.style.display = year === '26-27' ? 'inline-flex' : 'none';
   renderStudentsTable();
 }
+
+window.swapStudentSection = async function(id, section) {
+  await api(`/api/students/${id}`, {
+    method: 'PUT',
+    body: JSON.stringify({ section })
+  });
+  const stu = (state.students || []).find(s => s.id === id);
+  if (stu) stu.section = section;
+  showToast(`Swapped to Section ${section}`);
+};
+
+window.mapNewAdmnSection = async function(id, section) {
+  await api(`/api/enquiries/${id}/section`, {
+    method: 'PUT',
+    body: JSON.stringify({ section })
+  });
+  const stu = (state.students || []).find(s => s.id === id);
+  if (stu) stu.section = section || 'New Admn';
+  renderStudentsTable();
+  showToast(section ? `Mapped to Section ${section}` : 'Section set to Unassigned');
+};
 
 function getFilteredStudents() {
   const q = document.getElementById('stuSearch').value.trim().toLowerCase();
@@ -1350,8 +1380,9 @@ function getFilteredStudents() {
 }
 
 function renderStudentsTable() {
+  const year = state.studentYear || '26-27';
   const list = getFilteredStudents();
-  document.getElementById('studentsCountBadge').textContent = `${list.length} Students`;
+  document.getElementById('studentsCountBadge').textContent = `${list.length} Students (${year})`;
   const tbody = document.getElementById('studentsTbody');
 
   if (!list.length) {
@@ -1359,28 +1390,46 @@ function renderStudentsTable() {
     return;
   }
 
-  tbody.innerHTML = list.map(s => {
+  tbody.innerHTML = list.map((s, idx) => {
     const boardingVal = s.boarding === 'Hostel' ? 'Hostel' : 'Day Scholar';
     const boardingBadge = boardingVal === 'Hostel' ? 'badge-followup' : 'badge-muted';
     const genderBadge = s.gender === 'BOY'
       ? '<span class="gender-badge-b">BOY</span>'
       : (s.gender === 'GIRL' ? '<span class="gender-badge-g">GIRL</span>' : '—');
+    const isAdmitted = s.source === 'admitted';
+    const sectionCell = isAdmitted
+      ? `<select class="input select-sm" style="padding:3px 6px;font-size:12px;min-width:110px;" onchange="mapNewAdmnSection('${escapeHtml(s.id)}', this.value)">
+          <option value="" ${s.section === 'New Admn' ? 'selected' : ''}>Unassigned</option>
+          <option value="A1" ${s.section === 'A1' ? 'selected' : ''}>A1</option>
+          <option value="A2" ${s.section === 'A2' ? 'selected' : ''}>A2</option>
+        </select>`
+      : `<select class="input select-sm" style="padding:3px 6px;font-size:12px;min-width:74px;" onchange="swapStudentSection('${escapeHtml(s.id)}', this.value)">
+          <option value="A1" ${s.section === 'A1' ? 'selected' : ''}>A1</option>
+          <option value="A2" ${s.section === 'A2' ? 'selected' : ''}>A2</option>
+        </select>`;
+
+    const subClass = isAdmitted
+      ? `<span class="badge badge-admitted" style="font-size:10px;margin-left:4px;">New Admn</span>`
+      : (s.prevGrade ? `<span style="font-size:10.5px;color:#2563eb;margin-left:4px;">from ${escapeHtml(s.prevGrade)}</span>` : '');
+
     return `
     <tr>
-      <td data-label="S.No"><strong>${escapeHtml(s.sNo)}</strong></td>
+      <td data-label="S.No"><strong>${year === '27-28' ? idx + 1 : escapeHtml(s.sNo)}</strong></td>
       <td data-label="EMIS No.">
-        ${s.emisNo
-          ? `<code>${escapeHtml(s.emisNo)}</code>`
-          : `<span class="badge badge-followup">EMIS Required</span>`}
+        ${isAdmitted
+          ? `<span class="badge badge-admitted">New Admn</span>`
+          : (s.emisNo ? `<code>${escapeHtml(s.emisNo)}</code>` : `<span class="badge badge-followup">EMIS Required</span>`)}
       </td>
       <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong></td>
-      <td data-label="Class"><strong>${escapeHtml(s.grade)}</strong></td>
-      <td data-label="Section">${escapeHtml(s.section)}</td>
+      <td data-label="Class"><strong>${escapeHtml(s.grade)}</strong>${subClass}</td>
+      <td data-label="Section">${sectionCell}</td>
       <td data-label="Gender">${genderBadge}</td>
       <td data-label="Day Scholar / Hostel"><span class="badge ${boardingBadge}">${boardingVal}</span></td>
       <td data-label="Actions" class="no-print actions-cell" style="white-space:nowrap;">
-        <button class="btn btn-sm btn-outline" onclick="openEditStudent('${s.id}')">Edit</button>
-        ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteStudent('${s.id}')">Delete</button>` : ''}
+        ${isAdmitted
+          ? `<span style="font-size:11.5px;color:#64748b;">Map/Swap Section</span>`
+          : `<button class="btn btn-sm btn-outline" onclick="openEditStudent('${s.id}')">Edit</button>
+             ${isAdmin() ? `<button class="btn btn-sm btn-danger-text" onclick="deleteStudent('${s.id}')">Delete</button>` : ''}`}
       </td>
     </tr>
   `;
@@ -1648,16 +1697,8 @@ function renderBuCalcTable() {
         <td data-label="S.No">${idx + 1}</td>
         <td data-label="Student Name"><strong>${escapeHtml(s.name)}</strong><div style="font-size:11px;color:#64748b">${escapeHtml(s.emisNo || 'No EMIS')}</div></td>
         <td data-label="Class (27-28)">
-          <strong>${escapeHtml(s.grade)} ${s.source === 'admitted' ? '' : escapeHtml(s.section)}</strong>
-          ${s.source === 'admitted' ? `
-            <div style="margin-top:3px;">
-              <select class="input select-sm" style="padding:2px 5px;font-size:11px;min-width:86px;" onchange="updateBuAdmnSection('${escapeHtml(s.id)}', this.value)" title="Map or swap section">
-                <option value="" ${s.section === 'New Admn' ? 'selected' : ''}>New Admn</option>
-                <option value="A1" ${s.section === 'A1' ? 'selected' : ''}>Sec: A1</option>
-                <option value="A2" ${s.section === 'A2' ? 'selected' : ''}>Sec: A2</option>
-              </select>
-            </div>
-          ` : subTag}
+          <strong>${escapeHtml(s.grade)} ${s.source === 'admitted' ? escapeHtml(s.section === 'New Admn' ? '' : s.section) : escapeHtml(s.section)}</strong>
+          ${subTag}
         </td>
         <td data-label="Gender (B/G)">
           <select class="input select-sm bu-stu-gender" style="min-width:64px;padding:4px 6px;">
@@ -2540,7 +2581,7 @@ function exportMessPaymentsCsv() {
   downloadCsv('mess_payments.csv', [header, ...rows]);
 }
 
-// MAINTENANCE -> RO & WATER TANKS (Live iTank Sync + RO Log)
+// MAINTENANCE -> RO & WATER TANKS (Live iTank Sync + RO Efficiency & Filter/Membrane Log)
 async function loadRo() {
   const dateEl = document.getElementById('roLogDate');
   if (dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
@@ -2549,6 +2590,8 @@ async function loadRo() {
     refreshRoLive(true)
   ]);
   state.ro.logs = logsRes.logs || [];
+  state.ro.summary = logsRes.summary || {};
+  renderRoEffSummary();
   renderRoLogsTable();
 }
 
@@ -2658,22 +2701,47 @@ function renderRoLive(live) {
   document.getElementById('roLiveGrid').innerHTML = gridHtml || '<p style="color:#64748b;">No iTank devices found.</p>';
 }
 
+function renderRoEffSummary() {
+  const s = state.ro.summary || { totalRunHours: 0, totalPureLitres: 0, totalWasteLitres: 0, avgRecoveryPct: 0, hoursSinceFilter: 0, hoursSinceMembrane: 0 };
+  const cards = [
+    { accent: 'kpi-accent-blue', tag: 'FILTER', label: 'Hours Since Filter Change', value: `${s.hoursSinceFilter} hrs`, sub: 'Total run hours on current filter' },
+    { accent: 'kpi-accent-navy', tag: 'MEMBRANE', label: 'Hours Since Membrane Change', value: `${s.hoursSinceMembrane} hrs`, sub: 'Total run hours on current membrane' },
+    { accent: 'kpi-accent-green', tag: 'OUTPUT', label: 'Total RO Pure / Waste', value: `${s.totalPureLitres} L`, sub: `Waste Water: ${s.totalWasteLitres} L` },
+    { accent: 'kpi-accent-amber', tag: 'EFFICIENCY', label: 'Avg Recovery Efficiency', value: `${s.avgRecoveryPct}%`, sub: `Total Motor Run: ${s.totalRunHours} hrs` }
+  ];
+  document.getElementById('roEffSummary').innerHTML = cards.map(c => `
+    <div class="kpi-card ${c.accent}">
+      <div class="kpi-top-row">
+        <div class="kpi-label">${c.label}</div>
+        <span class="kpi-tag">${c.tag}</span>
+      </div>
+      <div class="kpi-value">${c.value}</div>
+      <div class="kpi-sub">${c.sub}</div>
+    </div>
+  `).join('');
+}
+
 function renderRoLogsTable() {
   const logs = state.ro.logs || [];
   const tbody = document.getElementById('roLogsTbody');
   if (!logs.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:24px;color:#64748b;">No RO maintenance logs recorded yet.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">No RO maintenance logs recorded yet.</td></tr>`;
     return;
   }
   tbody.innerHTML = logs.map(l => `
     <tr>
       <td data-label="Date">${escapeHtml(l.date)}</td>
-      <td data-label="Raw TDS">${l.rawTds ? `${l.rawTds} ppm` : '—'}</td>
-      <td data-label="RO Pure TDS"><strong>${l.pureTds ? `${l.pureTds} ppm` : '—'}</strong></td>
-      <td data-label="Service Type"><span class="badge badge-muted">${escapeHtml(l.serviceType)}</span></td>
+      <td data-label="Run Hrs"><strong>${Number(l.runHours || 0)} hrs</strong></td>
+      <td data-label="RO Pure (L)" style="color:#15803d;font-weight:700;">${Number(l.pureLitres || 0)} L</td>
+      <td data-label="Waste (L)" style="color:#b45309;">${Number(l.wasteLitres || 0)} L</td>
+      <td data-label="Efficiency">
+        <span class="badge ${Number(l.recoveryPct || 0) >= 50 ? 'badge-admitted' : 'badge-followup'}">${Number(l.recoveryPct || 0)}%</span>
+        ${l.litresPerHour ? `<div style="font-size:11px;color:#64748b;">${l.litresPerHour} L/hr</div>` : ''}
+      </td>
+      <td data-label="TDS (Raw / Pure)">${l.rawTds || '—'} / <strong>${l.pureTds || '—'}</strong></td>
+      <td data-label="Action / Filter"><span class="badge badge-muted">${escapeHtml(l.serviceType)}</span></td>
       <td data-label="Cost (Rs.)">Rs. ${Number(l.cost || 0)}</td>
       <td data-label="Remarks">${escapeHtml(l.remarks || '—')}</td>
-      <td data-label="Saved By">${escapeHtml(l.savedBy || '')}</td>
       <td data-label="Actions" class="no-print"><button class="btn-link danger" onclick="deleteRoLog('${escapeHtml(l.id)}')">Delete</button></td>
     </tr>
   `).join('');
@@ -2683,6 +2751,9 @@ async function saveRoLogForm(ev) {
   ev.preventDefault();
   const payload = {
     date: document.getElementById('roLogDate').value,
+    runHours: Number(document.getElementById('roRunHours').value) || 0,
+    pureLitres: Number(document.getElementById('roPureLitres').value) || 0,
+    wasteLitres: Number(document.getElementById('roWasteLitres').value) || 0,
     rawTds: Number(document.getElementById('roRawTds').value) || 0,
     pureTds: Number(document.getElementById('roPureTds').value) || 0,
     serviceType: document.getElementById('roServiceType').value,
@@ -2691,25 +2762,32 @@ async function saveRoLogForm(ev) {
   };
   const res = await api('/api/ro/logs', { method: 'POST', body: JSON.stringify(payload) });
   state.ro.logs = res.logs || [];
+  state.ro.summary = res.summary || {};
+  document.getElementById('roRunHours').value = '';
+  document.getElementById('roPureLitres').value = '';
+  document.getElementById('roWasteLitres').value = '';
   document.getElementById('roRawTds').value = '';
   document.getElementById('roPureTds').value = '';
   document.getElementById('roLogCost').value = '0';
   document.getElementById('roLogRemarks').value = '';
+  renderRoEffSummary();
   renderRoLogsTable();
-  showToast('RO log saved');
+  showToast('RO efficiency & maintenance log saved');
 }
 
 window.deleteRoLog = async function(id) {
   if (!confirm('Delete this RO log?')) return;
   const res = await api(`/api/ro/logs/${id}`, { method: 'DELETE' });
   state.ro.logs = res.logs || [];
+  state.ro.summary = res.summary || {};
+  renderRoEffSummary();
   renderRoLogsTable();
   showToast('RO log deleted');
 };
 
 function exportRoLogsCsv() {
-  const header = ['Date', 'Raw TDS (ppm)', 'RO Pure TDS (ppm)', 'Service Type', 'Cost (Rs.)', 'Remarks', 'Saved By'];
-  const rows = (state.ro.logs || []).map(l => [l.date, l.rawTds, l.pureTds, l.serviceType, l.cost, l.remarks, l.savedBy]);
+  const header = ['Date', 'Run Hours', 'RO Pure (L)', 'Waste Water (L)', 'Recovery %', 'L/Hr', 'Raw TDS', 'RO Pure TDS', 'Action / Filter', 'Cost (Rs.)', 'Remarks', 'Saved By'];
+  const rows = (state.ro.logs || []).map(l => [l.date, l.runHours || 0, l.pureLitres || 0, l.wasteLitres || 0, l.recoveryPct || 0, l.litresPerHour || 0, l.rawTds, l.pureTds, l.serviceType, l.cost, l.remarks, l.savedBy]);
   downloadCsv('ro_maintenance_logs.csv', [header, ...rows]);
 }
 
@@ -2941,6 +3019,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Student List listeners
+  document.querySelectorAll('[data-stu-year]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.studentYear = btn.dataset.stuYear;
+      loadStudents();
+    });
+  });
   document.getElementById('btnNewStudent').addEventListener('click', openNewStudentModal);
   document.getElementById('btnCloseStudentModal').addEventListener('click', closeStudentModal);
   document.getElementById('btnCancelStudentModal').addEventListener('click', closeStudentModal);
