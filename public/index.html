@@ -158,7 +158,7 @@
         <div class="biz-analytics-grid" id="dashBusinessCharts"></div>
 
         <!-- Attendance Split (Morning vs Evening/Afternoon) + 3+ Days Continuous Leave -->
-        <div class="card" style="margin-bottom: 18px;">
+        <div class="card" id="dashMirrorCard" style="margin-bottom: 18px;">
           <div class="card-header">
             <h2>Daily Attendance (Morning vs Afternoon / Evening)</h2>
             <div style="display:flex;align-items:center;gap:8px;">
@@ -187,10 +187,13 @@
         </div>
 
         <!-- Hostel Attendance Split (Morning vs Afternoon / Evening) -->
-        <div class="card" style="margin-bottom: 18px;">
+        <div class="card" id="dashHostelCard" style="margin-bottom: 18px;">
           <div class="card-header">
             <h2>Hostel Attendance (Morning vs Afternoon / Evening)</h2>
-            <button class="btn btn-sm btn-ghost" data-goto="hostel">Hostel Attendance →</button>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <input type="date" id="dashHostelDate" class="input select-sm" />
+              <button class="btn btn-sm btn-ghost" data-goto="hostel">Hostel Attendance →</button>
+            </div>
           </div>
 
           <div class="att-split-grid">
@@ -223,7 +226,7 @@
           <div id="continuousLeaveList"></div>
         </div>
 
-        <div class="dashboard-grid">
+        <div class="dashboard-grid" id="dashBottomGrid">
           <div class="card">
             <div class="card-header">
               <h2 id="dashChartTitle">Grade-wise Strength (26-27 vs 27-28)</h2>

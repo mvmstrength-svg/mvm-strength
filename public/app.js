@@ -121,11 +121,28 @@ function applyRoleUI() {
   document.getElementById('btnQuickNewEnquiry').style.display = (admin || role === 'staff') ? 'inline-flex' : 'none';
 
   // Strict per-role visibility
-  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.nav-tab[data-tab="dashboard"]').style.display = (role !== 'bufee') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="admission"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="bufee"]').style.display = (admin || role === 'bufee') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="attendance"]').style.display = (admin || role === 'mirror' || role === 'hostel') ? 'inline-block' : 'none';
   document.querySelector('.nav-tab[data-tab="maintenance"]').style.display = admin ? 'inline-block' : 'none';
+
+  // Role-scoped Dashboard card visibility (read-only views for staff, mirror, hostel)
+  const showStrengthDash = admin || role === 'staff';
+  const showMirrorDash = admin || role === 'mirror';
+  const showHostelDash = admin || role === 'hostel';
+  const showLeaveDash = admin || role === 'mirror' || role === 'hostel';
+  const setDisp = (id, show) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = show ? '' : 'none';
+  };
+  setDisp('dashboardKpis', showStrengthDash);
+  setDisp('dashBusinessCharts', showStrengthDash);
+  setDisp('dashBottomGrid', showStrengthDash);
+  setDisp('dashMirrorCard', showMirrorDash);
+  setDisp('dashHostelCard', showHostelDash);
+  setDisp('continuousLeaveCard', showLeaveDash);
+  setDisp('btnOpenReviewedLeaveModal', admin);
 
   // Admission sub-tabs
   document.querySelector('.sub-nav-tab[data-tab="enquiries"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
@@ -275,10 +292,16 @@ function switchTab(tabName) {
 // DASHBOARD
 async function loadDashboard() {
   const attDateEl = document.getElementById('dashAttDate');
-  if (attDateEl && !attDateEl.value) {
-    attDateEl.value = new Date().toISOString().slice(0, 10);
-  }
-  const attQuery = attDateEl && attDateEl.value ? `?attDate=${encodeURIComponent(attDateEl.value)}` : '';
+  const hostelDateEl = document.getElementById('dashHostelDate');
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (attDateEl && !attDateEl.value) attDateEl.value = todayStr;
+  if (hostelDateEl && !hostelDateEl.value) hostelDateEl.value = attDateEl ? attDateEl.value : todayStr;
+  const activeDate = (state.user && state.user.role === 'hostel' && hostelDateEl && hostelDateEl.value)
+    ? hostelDateEl.value
+    : (attDateEl && attDateEl.value ? attDateEl.value : todayStr);
+  if (attDateEl) attDateEl.value = activeDate;
+  if (hostelDateEl) hostelDateEl.value = activeDate;
+  const attQuery = activeDate ? `?attDate=${encodeURIComponent(activeDate)}` : '';
   const data = await api(`/api/dashboard${attQuery}`);
   state.dashboard = data;
 
@@ -480,9 +503,14 @@ async function loadDashboard() {
     document.getElementById('dashHostelMorningList').innerHTML = renderHostelSessionList(attendanceSummary.hostelMorning);
     document.getElementById('dashHostelAfternoonList').innerHTML = renderHostelSessionList(attendanceSummary.hostelAfternoon);
 
-    // 3+ Days Continuous Leave Alert (Mirror Note + Hostel)
-    const mirrorCl = (attendanceSummary.continuousLeave || []).map(c => ({ ...c, source: 'Class' }));
-    const hostelCl = (attendanceSummary.hostelContinuousLeave || []).map(c => ({ ...c, source: `Hostel • ${c.room || 'Room 1'}` }));
+    // 3+ Days Continuous Leave Alert (Mirror Note + Hostel, filtered by role)
+    const role = state.user ? state.user.role : 'admin';
+    const mirrorCl = (role === 'admin' || role === 'mirror')
+      ? (attendanceSummary.continuousLeave || []).map(c => ({ ...c, source: 'Class' }))
+      : [];
+    const hostelCl = (role === 'admin' || role === 'hostel')
+      ? (attendanceSummary.hostelContinuousLeave || []).map(c => ({ ...c, source: `Hostel • ${c.room || 'Room 1'}` }))
+      : [];
     const cl = [...mirrorCl, ...hostelCl];
     state.activeContinuousLeave = cl;
     state.reviewedLeaveAlerts = attendanceSummary.reviewedLeaveAlerts || [];
@@ -503,7 +531,7 @@ async function loadDashboard() {
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
               <span style="font-size:11.5px;color:#991b1b;">Dates: ${c.dates.join(', ')}</span>
-              <button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;font-size:11px;white-space:nowrap;" onclick="markLeaveReviewed(${idx})">Mark Reviewed</button>
+              ${isAdmin() ? `<button type="button" class="btn btn-sm btn-outline" style="padding:3px 8px;font-size:11px;white-space:nowrap;" onclick="markLeaveReviewed(${idx})">Mark Reviewed</button>` : ''}
             </div>
           </div>
         `).join('')}</div>`
@@ -3066,7 +3094,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('hostelStudentForm').addEventListener('submit', saveHostelStudentForm);
   document.getElementById('btnSaveHostel').addEventListener('click', saveHostelAttendance);
   document.getElementById('btnExportHostel').addEventListener('click', exportHostelCsv);
-  document.getElementById('dashAttDate').addEventListener('change', loadDashboard);
+  document.getElementById('dashAttDate').addEventListener('change', () => {
+    const h = document.getElementById('dashHostelDate');
+    if (h) h.value = document.getElementById('dashAttDate').value;
+    loadDashboard();
+  });
+  document.getElementById('dashHostelDate').addEventListener('change', () => {
+    document.getElementById('dashAttDate').value = document.getElementById('dashHostelDate').value;
+    loadDashboard();
+  });
   document.getElementById('btnPrintStrength').addEventListener('click', () => {
     document.body.classList.remove('printing-enquiry');
     window.print();

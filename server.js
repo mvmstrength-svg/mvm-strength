@@ -218,16 +218,18 @@ const server = http.createServer(async (req, res) => {
     const VALID_ROLES = new Set(['admin', 'staff', 'mirror', 'hostel', 'bufee']);
     if (pathname.startsWith('/api/') && !pathname.startsWith('/api/auth/')) {
       const r = currentUser.role;
-      if (r === 'staff' && !pathname.startsWith('/api/enquiries')) {
-        return sendJson(res, 403, { error: 'Staff login only has access to Admission Enquiry' });
+      const isReadOnlyDash = pathname === '/api/dashboard' && req.method === 'GET';
+      const isSse = pathname === '/api/events' && req.method === 'GET';
+      if (r === 'staff' && !pathname.startsWith('/api/enquiries') && !isReadOnlyDash && !isSse) {
+        return sendJson(res, 403, { error: 'Staff login only has access to Admission Enquiry and Dashboard view' });
       }
-      if (r === 'mirror' && !pathname.startsWith('/api/mirror-note')) {
-        return sendJson(res, 403, { error: 'Mirror login only has access to Mirror Note Attendance' });
+      if (r === 'mirror' && !pathname.startsWith('/api/mirror-note') && !isReadOnlyDash && !isSse) {
+        return sendJson(res, 403, { error: 'Mirror login only has access to Mirror Note Attendance and Summary view' });
       }
-      if (r === 'hostel' && !pathname.startsWith('/api/hostel')) {
-        return sendJson(res, 403, { error: 'Hostel login only has access to Hostel Attendance' });
+      if (r === 'hostel' && !pathname.startsWith('/api/hostel') && !isReadOnlyDash && !isSse) {
+        return sendJson(res, 403, { error: 'Hostel login only has access to Hostel Attendance and Summary view' });
       }
-      if (r === 'bufee' && !pathname.startsWith('/api/bu-fee')) {
+      if (r === 'bufee' && !pathname.startsWith('/api/bu-fee') && !isSse) {
         return sendJson(res, 403, { error: 'B&U Fee login only has access to B&U Fee Calculator' });
       }
     }
