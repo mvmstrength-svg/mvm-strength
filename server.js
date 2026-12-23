@@ -809,10 +809,14 @@ const server = http.createServer(async (req, res) => {
     // B&U Fee (Books & Uniform Rates + Student Fee Calculator)
     if (pathname === '/api/bu-fee' && req.method === 'GET') {
       const data = readData();
+      const year = reqUrl.searchParams.get('year') === '26-27' ? '26-27' : '27-28';
+      const byYear = data.buStudentSelectionsByYear || {};
+      const selections = byYear[year] || (year === '26-27' ? (data.buStudentSelections || {}) : {});
       return sendJson(res, 200, {
+        year,
         items: data.buItems || [],
         rates: data.buRates || [],
-        selections: data.buStudentSelections || {},
+        selections,
         students: data.students || []
       });
     }
@@ -879,18 +883,22 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === '/api/bu-fee/students' && req.method === 'PUT') {
       const body = await parseBody(req);
+      const year = body.year === '26-27' ? '26-27' : '27-28';
       const data = readData();
-      data.buStudentSelections = data.buStudentSelections || {};
+      data.buStudentSelectionsByYear = data.buStudentSelectionsByYear || {};
+      const targetMap = data.buStudentSelectionsByYear[year] || (year === '26-27' ? (data.buStudentSelections || {}) : {});
       if (body.selections && typeof body.selections === 'object') {
         for (const [sid, sel] of Object.entries(body.selections)) {
-          data.buStudentSelections[sid] = {
+          targetMap[sid] = {
             gender: sel.gender === 'G' ? 'G' : 'B',
             items: sel.items || {}
           };
         }
       }
+      data.buStudentSelectionsByYear[year] = targetMap;
+      if (year === '26-27') data.buStudentSelections = targetMap;
       await persistAndBroadcast(data);
-      return sendJson(res, 200, { ok: true, selections: data.buStudentSelections });
+      return sendJson(res, 200, { ok: true, year, selections: targetMap });
     }
 
     // Mirror Note (Attendance: Date + Morning/Afternoon + Class + Section)
