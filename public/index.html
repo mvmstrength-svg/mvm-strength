@@ -117,6 +117,7 @@
 
       <div class="topbar-actions">
         <button class="btn btn-primary" id="btnQuickNewEnquiry">+ New Enquiry</button>
+        <button class="btn btn-topbar-ghost" id="btnManageBackups" style="display:none;">Backup</button>
         <button class="btn btn-topbar-ghost" id="btnManageUsers" style="display:none;">Users</button>
         <div class="user-pill" id="currentUserBadge"></div>
         <button class="btn btn-topbar-ghost" id="btnLogout">Logout</button>
@@ -1465,6 +1466,57 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline" id="btnCloseMessReceipt">Close</button>
           <button type="button" class="btn btn-primary" id="btnPrintMessReceipt">Print Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACKUP & RESTORE MODAL (Admin Only) -->
+  <div class="modal-backdrop no-print" id="backupModal" aria-hidden="true">
+    <div class="modal-dialog" style="max-width: 740px;">
+      <div class="modal-header">
+        <div>
+          <h2>Automatic Backup &amp; Restore</h2>
+          <p class="modal-sub">Automatic scheduled snapshots + 1-click JSON download &amp; restore</p>
+        </div>
+        <button class="btn-icon" id="btnCloseBackupModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="toolbar" style="background:#f8fafc;padding:12px;border-radius:10px;border:1px solid var(--border);margin-bottom:14px;">
+          <div class="toolbar-left" style="gap:10px;">
+            <label class="checkbox-inline" style="font-weight:700;">
+              <input type="checkbox" id="bkpAutoEnabled" checked />
+              Automatic Backup Enabled
+            </label>
+            <select id="bkpIntervalHrs" class="input select-sm">
+              <option value="24">Every 24 Hours (Daily)</option>
+              <option value="12">Every 12 Hours</option>
+              <option value="6">Every 6 Hours</option>
+              <option value="168">Weekly</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-outline" id="btnSaveBackupSettings">Save Schedule</button>
+          </div>
+          <div class="toolbar-right">
+            <a href="/api/backups/download-live" class="btn btn-sm btn-outline" download>Download Full JSON</a>
+            <button type="button" class="btn btn-sm btn-primary" id="btnTakeBackupNow">+ Backup Now</button>
+          </div>
+        </div>
+
+        <div style="font-size:12px;color:#64748b;margin-bottom:10px;" id="bkpLastAutoInfo">Last Auto Backup: —</div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Type</th>
+                <th>Data Summary</th>
+                <th>Size</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="backupsTbody"></tbody>
+          </table>
         </div>
       </div>
     </div>

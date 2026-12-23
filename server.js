@@ -1793,6 +1793,115 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true });
     }
 
+    // Automatic & Manual Backup / Restore (Admin only)
+    if (pathname === '/api/backups' && req.method === 'GET') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const data = readData();
+      const settings = ensureBackupSettings(data);
+      const list = (data.backups || []).map(b => ({
+        id: b.id,
+        type: b.type,
+        createdAt: b.createdAt,
+        createdBy: b.createdBy,
+        sizeKb: b.sizeKb,
+        stats: b.stats
+      })).reverse();
+      return sendJson(res, 200, { settings, backups: list });
+    }
+
+    if (pathname === '/api/backups/settings' && req.method === 'PUT') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const body = await parseBody(req);
+      const data = readData();
+      const settings = ensureBackupSettings(data);
+      settings.enabled = Boolean(body.enabled);
+      const hrs = Number(body.intervalHours);
+      settings.intervalHours = [6, 12, 24, 168].includes(hrs) ? hrs : 24;
+      await persistAndBroadcast(data);
+      return sendJson(res, 200, { ok: true, settings });
+    }
+
+    if (pathname === '/api/backups' && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const data = readData();
+      const entry = createBackupSnapshot(data, 'manual', currentUser.name);
+      await persistAndBroadcast(data);
+      const list = (data.backups || []).map(b => ({
+        id: b.id,
+        type: b.type,
+        createdAt: b.createdAt,
+        createdBy: b.createdBy,
+        sizeKb: b.sizeKb,
+        stats: b.stats
+      })).reverse();
+      return sendJson(res, 201, { backup: { id: entry.id, type: entry.type, createdAt: entry.createdAt }, backups: list });
+    }
+
+    if (pathname === '/api/backups/download-live' && req.method === 'GET') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const data = readData();
+      const clone = { ...data };
+      delete clone.backups;
+      const fname = `mvm_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Content-Disposition': `attachment; filename="${fname}"`
+      });
+      return res.end(JSON.stringify(clone, null, 2));
+    }
+
+    if (pathname.startsWith('/api/backups/') && pathname.endsWith('/download') && req.method === 'GET') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/')[3];
+      const data = readData();
+      const bkp = (data.backups || []).find(b => b.id === id);
+      if (!bkp || !bkp.snapshot) return sendJson(res, 404, { error: 'Backup not found' });
+      const fname = `mvm_backup_${String(bkp.createdAt || '').slice(0, 10)}_${id}.json`;
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Content-Disposition': `attachment; filename="${fname}"`
+      });
+      return res.end(JSON.stringify(bkp.snapshot, null, 2));
+    }
+
+    if (pathname.startsWith('/api/backups/') && pathname.endsWith('/restore') && req.method === 'POST') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/')[3];
+      const data = readData();
+      const bkp = (data.backups || []).find(b => b.id === id);
+      if (!bkp || !bkp.snapshot) return sendJson(res, 404, { error: 'Backup not found' });
+      // Save safety snapshot before restoring
+      createBackupSnapshot(data, 'pre-restore', currentUser.name);
+      const preservedUsers = data.users;
+      const preservedBackups = data.backups;
+      const preservedSettings = data.backupSettings;
+      const restored = {
+        ...JSON.parse(JSON.stringify(bkp.snapshot)),
+        users: preservedUsers,
+        backups: preservedBackups,
+        backupSettings: preservedSettings
+      };
+      await persistAndBroadcast(restored);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    if (pathname.startsWith('/api/backups/') && req.method === 'DELETE') {
+      if (currentUser.role !== 'admin') return sendJson(res, 403, { error: 'Admin access required' });
+      const id = pathname.split('/').pop();
+      const data = readData();
+      data.backups = (data.backups || []).filter(b => b.id !== id);
+      await persistAndBroadcast(data);
+      const list = data.backups.map(b => ({
+        id: b.id,
+        type: b.type,
+        createdAt: b.createdAt,
+        createdBy: b.createdBy,
+        sizeKb: b.sizeKb,
+        stats: b.stats
+      })).reverse();
+      return sendJson(res, 200, { backups: list });
+    }
+
     // Static files
     let filePath = pathname === '/' ? '/index.html' : pathname;
     const safePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
@@ -1820,9 +1929,66 @@ process.on('uncaughtException', (err) => {
   console.error('Uncaught Exception (kept alive):', err);
 });
 
+function ensureBackupSettings(data) {
+  if (!data.backupSettings || typeof data.backupSettings !== 'object') {
+    data.backupSettings = { enabled: true, intervalHours: 24, lastAutoBackupAt: null };
+  }
+  if (data.backupSettings.enabled === undefined) data.backupSettings.enabled = true;
+  if (!data.backupSettings.intervalHours) data.backupSettings.intervalHours = 24;
+  return data.backupSettings;
+}
+
+function createBackupSnapshot(data, type = 'auto', createdBy = 'Auto Backup') {
+  data.backups = Array.isArray(data.backups) ? data.backups : [];
+  const snap = { ...data };
+  delete snap.backups;
+  delete snap.backupSettings;
+  const serialized = JSON.stringify(snap);
+  const entry = {
+    id: `bkp-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+    type,
+    createdAt: new Date().toISOString(),
+    createdBy,
+    sizeKb: Math.max(1, Math.round(Buffer.byteLength(serialized, 'utf8') / 1024)),
+    stats: {
+      students: (data.students || []).length,
+      enquiries: (data.enquiries || []).length,
+      tcs: (data.tcs || []).length
+    },
+    snapshot: JSON.parse(serialized)
+  };
+  data.backups.push(entry);
+  if (data.backups.length > 12) {
+    data.backups = data.backups.slice(-12);
+  }
+  return entry;
+}
+
+async function runAutoBackupIfDue() {
+  try {
+    await dbReadyPromise;
+    const data = readData();
+    const settings = ensureBackupSettings(data);
+    if (!settings.enabled) return;
+    const lastMs = settings.lastAutoBackupAt ? new Date(settings.lastAutoBackupAt).getTime() : 0;
+    const intervalMs = (Number(settings.intervalHours) || 24) * 3600 * 1000;
+    if (!lastMs || (Date.now() - lastMs) >= intervalMs) {
+      createBackupSnapshot(data, 'auto', 'Auto Backup');
+      settings.lastAutoBackupAt = new Date().toISOString();
+      await persistAndBroadcast(data);
+      console.log('Auto backup snapshot saved at', settings.lastAutoBackupAt);
+    }
+  } catch (err) {
+    console.error('Auto backup warning:', err.message);
+  }
+}
+
 const dbReadyPromise = initDb().catch((err) => {
   console.error('Database initialization warning:', err.message);
 });
+
+setTimeout(() => runAutoBackupIfDue(), 15000);
+setInterval(() => runAutoBackupIfDue(), 30 * 60 * 1000);
 
 server.listen(PORT, () => {
   console.log(`MVM Admission Enquiry & School Strength App running at http://localhost:${PORT}`);

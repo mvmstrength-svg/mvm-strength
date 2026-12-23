@@ -116,6 +116,8 @@ function applyRoleUI() {
     <span class="role-tag ${admin ? 'role-admin' : 'role-staff'}">${escapeHtml(role)}</span>
   `;
   document.getElementById('btnManageUsers').style.display = admin ? 'inline-flex' : 'none';
+  const btnBkp = document.getElementById('btnManageBackups');
+  if (btnBkp) btnBkp.style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('btnSaveStrength').style.display = admin ? 'inline-flex' : 'none';
   document.getElementById('strengthReadOnlyNotice').style.display = admin ? 'none' : 'inline-block';
   document.getElementById('btnQuickNewEnquiry').style.display = (admin || role === 'staff') ? 'inline-flex' : 'none';
@@ -2266,6 +2268,79 @@ window.deleteUserAccount = async function(id) {
   await loadUsers();
 };
 
+// Automatic Backup & Restore (Admin only)
+async function openBackupModal() {
+  document.getElementById('backupModal').classList.add('open');
+  await loadBackups();
+}
+
+function closeBackupModal() {
+  document.getElementById('backupModal').classList.remove('open');
+}
+
+async function loadBackups() {
+  const res = await api('/api/backups');
+  const s = res.settings || { enabled: true, intervalHours: 24, lastAutoBackupAt: null };
+  document.getElementById('bkpAutoEnabled').checked = Boolean(s.enabled);
+  document.getElementById('bkpIntervalHrs').value = String(s.intervalHours || 24);
+  document.getElementById('bkpLastAutoInfo').textContent = s.lastAutoBackupAt
+    ? `Last Auto Backup: ${new Date(s.lastAutoBackupAt).toLocaleString()}`
+    : 'Last Auto Backup: Scheduled (will run automatically)';
+  renderBackupsTable(res.backups || []);
+}
+
+function renderBackupsTable(list) {
+  const tbody = document.getElementById('backupsTbody');
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:20px;color:#64748b;">No backups yet. Click "+ Backup Now" or wait for automatic backup.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = list.map(b => `
+    <tr>
+      <td><strong>${new Date(b.createdAt).toLocaleString()}</strong><div style="font-size:11px;color:#64748b;">By: ${escapeHtml(b.createdBy || '')}</div></td>
+      <td><span class="badge ${b.type === 'auto' ? 'badge-admitted' : 'badge-muted'}">${escapeHtml(String(b.type || 'auto').toUpperCase())}</span></td>
+      <td style="font-size:12px;">${b.stats ? `${b.stats.students} Students • ${b.stats.enquiries} Enq • ${b.stats.tcs} TC` : '—'}</td>
+      <td>${b.sizeKb || 0} KB</td>
+      <td style="white-space:nowrap;">
+        <a href="/api/backups/${escapeHtml(b.id)}/download" class="btn btn-sm btn-outline" download>Download</a>
+        <button type="button" class="btn btn-sm btn-outline" onclick="restoreBackup('${escapeHtml(b.id)}')">Restore</button>
+        <button type="button" class="btn-link danger" onclick="deleteBackup('${escapeHtml(b.id)}')">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function saveBackupSettings() {
+  const payload = {
+    enabled: document.getElementById('bkpAutoEnabled').checked,
+    intervalHours: Number(document.getElementById('bkpIntervalHrs').value) || 24
+  };
+  await api('/api/backups/settings', { method: 'PUT', body: JSON.stringify(payload) });
+  showToast('Auto-backup schedule saved');
+  await loadBackups();
+}
+
+async function takeBackupNow() {
+  const res = await api('/api/backups', { method: 'POST' });
+  renderBackupsTable(res.backups || []);
+  showToast('Manual backup created');
+}
+
+window.restoreBackup = async function(id) {
+  if (!confirm('Restore all school data from this backup? A safety backup of current data will be saved first.')) return;
+  await api(`/api/backups/${id}/restore`, { method: 'POST' });
+  showToast('Backup restored successfully');
+  await loadBackups();
+  refreshActiveTab();
+};
+
+window.deleteBackup = async function(id) {
+  if (!confirm('Delete this backup snapshot?')) return;
+  const res = await api(`/api/backups/${id}`, { method: 'DELETE' });
+  renderBackupsTable(res.backups || []);
+  showToast('Backup deleted');
+};
+
 // MESS MANAGEMENT (Suppliers, Items, Purchases, Payments & Receipts)
 let activeMessReceiptHtml = '';
 
@@ -3121,6 +3196,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   document.getElementById('btnManageUsers').addEventListener('click', openUsersModal);
+  document.getElementById('btnManageBackups').addEventListener('click', openBackupModal);
+  document.getElementById('btnCloseBackupModal').addEventListener('click', closeBackupModal);
+  document.getElementById('btnSaveBackupSettings').addEventListener('click', saveBackupSettings);
+  document.getElementById('btnTakeBackupNow').addEventListener('click', takeBackupNow);
   document.getElementById('btnCloseUsersModal').addEventListener('click', closeUsersModal);
   document.getElementById('addUserForm').addEventListener('submit', async (e) => {
     e.preventDefault();
