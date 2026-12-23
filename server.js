@@ -220,8 +220,8 @@ const server = http.createServer(async (req, res) => {
       const r = currentUser.role;
       const isReadOnlyDash = pathname === '/api/dashboard' && req.method === 'GET';
       const isSse = pathname === '/api/events' && req.method === 'GET';
-      if (r === 'staff' && !pathname.startsWith('/api/enquiries') && !isReadOnlyDash && !isSse) {
-        return sendJson(res, 403, { error: 'Staff login only has access to Admission Enquiry and Dashboard view' });
+      if (r === 'staff' && !pathname.startsWith('/api/enquiries') && !pathname.startsWith('/api/tcs') && !pathname.startsWith('/api/strength') && !pathname.startsWith('/api/students') && !isReadOnlyDash && !isSse) {
+        return sendJson(res, 403, { error: 'Staff login only has access to Dashboard and Admission modules' });
       }
       if (r === 'mirror' && !pathname.startsWith('/api/mirror-note') && !isReadOnlyDash && !isSse) {
         return sendJson(res, 403, { error: 'Mirror login only has access to Mirror Note Attendance and Summary view' });

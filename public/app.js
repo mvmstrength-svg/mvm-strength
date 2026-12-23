@@ -144,11 +144,11 @@ function applyRoleUI() {
   setDisp('continuousLeaveCard', showLeaveDash);
   setDisp('btnOpenReviewedLeaveModal', admin);
 
-  // Admission sub-tabs
+  // Admission sub-tabs (staff gets all 4 Admission sub-tabs)
   document.querySelector('.sub-nav-tab[data-tab="enquiries"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
-  document.querySelector('.sub-nav-tab[data-tab="tc"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.sub-nav-tab[data-tab="strength"]').style.display = admin ? 'inline-block' : 'none';
-  document.querySelector('.sub-nav-tab[data-tab="students"]').style.display = admin ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="tc"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="strength"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
+  document.querySelector('.sub-nav-tab[data-tab="students"]').style.display = (admin || role === 'staff') ? 'inline-block' : 'none';
   document.getElementById('btnCreateNextCycle').style.display = admin ? 'inline-flex' : 'none';
 
   // Attendance sub-tabs
@@ -175,7 +175,7 @@ function showAppShell(user) {
   connectLiveSync();
   const roleDefaultTab = {
     admin: 'dashboard',
-    staff: 'enquiries',
+    staff: 'dashboard',
     mirror: 'mirrornote',
     hostel: 'hostel',
     bufee: 'bufee'
