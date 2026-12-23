@@ -18,8 +18,72 @@ const {
 const PORT = process.env.PORT || 3480;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const SESSION_COOKIE = 'mvm_session';
-const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const sessions = new Map();
+
+// Brute-force login rate limiter (max 5 failed attempts per 15 mins per IP+username)
+const loginAttempts = new Map();
+const MAX_LOGIN_FAILS = 5;
+const LOGIN_LOCK_MS = 15 * 60 * 1000;
+
+function getClientIp(req) {
+  const fwd = req.headers['x-forwarded-for'];
+  if (fwd) return String(fwd).split(',')[0].trim();
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function isLoginBlocked(key) {
+  const rec = loginAttempts.get(key);
+  if (!rec) return 0;
+  if (rec.lockedUntil && Date.now() < rec.lockedUntil) {
+    return Math.ceil((rec.lockedUntil - Date.now()) / 1000);
+  }
+  if (Date.now() - rec.firstAt > LOGIN_LOCK_MS) {
+    loginAttempts.delete(key);
+    return 0;
+  }
+  return 0;
+}
+
+function recordLoginFailure(key) {
+  const now = Date.now();
+  const rec = loginAttempts.get(key);
+  if (!rec || (now - rec.firstAt > LOGIN_LOCK_MS)) {
+    loginAttempts.set(key, { count: 1, firstAt: now, lockedUntil: 0 });
+    return;
+  }
+  rec.count += 1;
+  if (rec.count >= MAX_LOGIN_FAILS) {
+    rec.lockedUntil = now + LOGIN_LOCK_MS;
+  }
+}
+
+setInterval(() => {
+  const now = Date.now();
+  for (const [k, s] of sessions.entries()) {
+    if (now > s.expiresAt) sessions.delete(k);
+  }
+  for (const [k, r] of loginAttempts.entries()) {
+    if (now - r.firstAt > LOGIN_LOCK_MS && (!r.lockedUntil || now > r.lockedUntil)) {
+      loginAttempts.delete(k);
+    }
+  }
+}, 10 * 60 * 1000);
+
+function setSecurityHeaders(req, res, isApi = false) {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  res.setHeader('X-XSS-Protection', '1; mode=block');
+  if (req.headers['x-forwarded-proto'] === 'https') {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
+  if (isApi) {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.setHeader('Pragma', 'no-cache');
+  }
+}
 
 function parseCookies(req) {
   const header = req.headers.cookie || '';
@@ -46,12 +110,14 @@ function getSessionUser(req) {
   return { token, ...sess.user };
 }
 
-function setSessionCookie(res, token) {
-  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=${token}; HttpOnly; Path=/; SameSite=Lax; Max-Age=86400`);
+function setSessionCookie(req, res, token) {
+  const isHttps = req.headers['x-forwarded-proto'] === 'https';
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=${token}; HttpOnly; Path=/; SameSite=Strict; Max-Age=43200${isHttps ? '; Secure' : ''}`);
 }
 
-function clearSessionCookie(res) {
-  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; Path=/; SameSite=Lax; Max-Age=0`);
+function clearSessionCookie(req, res) {
+  const isHttps = req.headers['x-forwarded-proto'] === 'https';
+  res.setHeader('Set-Cookie', `${SESSION_COOKIE}=; HttpOnly; Path=/; SameSite=Strict; Max-Age=0${isHttps ? '; Secure' : ''}`);
 }
 
 function sanitizeUser(u) {
@@ -65,6 +131,9 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon'
 };
 
@@ -142,10 +211,28 @@ setInterval(() => {
 }, 25000);
 
 const server = http.createServer(async (req, res) => {
-  const urlObj = new URL(req.url, `http://${req.headers.host}`);
+  const host = req.headers.host || 'localhost';
+  const urlObj = new URL(req.url, `http://${host}`);
   const pathname = urlObj.pathname;
+  const isApi = pathname.startsWith('/api/');
+  setSecurityHeaders(req, res, isApi);
 
   try {
+    // CSRF Origin check on state-changing API requests
+    if (isApi && ['POST', 'PUT', 'DELETE', 'PATCH'].includes(req.method)) {
+      const origin = req.headers.origin;
+      if (origin) {
+        try {
+          const originHost = new URL(origin).host;
+          if (originHost !== host) {
+            return sendJson(res, 403, { error: 'Cross-origin request blocked' });
+          }
+        } catch {
+          return sendJson(res, 403, { error: 'Invalid origin header' });
+        }
+      }
+    }
+
     // API Routes
     if (pathname === '/api/health' && req.method === 'GET') {
       return sendJson(res, 200, {
@@ -155,7 +242,7 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
-    if (pathname.startsWith('/api/')) {
+    if (isApi) {
       await dbReadyPromise;
     }
 
@@ -164,24 +251,32 @@ const server = http.createServer(async (req, res) => {
       const body = await parseBody(req);
       const username = String(body.username || '').trim().toLowerCase();
       const password = String(body.password || '');
+      const attemptKey = `${getClientIp(req)}|${username}`;
+      const waitSecs = isLoginBlocked(attemptKey);
+      if (waitSecs > 0) {
+        const mins = Math.ceil(waitSecs / 60);
+        return sendJson(res, 429, { error: `Too many failed login attempts. Try again in ${mins} minute(s).` });
+      }
       const data = readData();
       const user = data.users.find(u => u.username.toLowerCase() === username);
       if (!user || !verifyPassword(password, user.passwordHash)) {
+        recordLoginFailure(attemptKey);
         return sendJson(res, 401, { error: 'Invalid username or password' });
       }
-      const token = crypto.randomBytes(24).toString('hex');
+      loginAttempts.delete(attemptKey);
+      const token = crypto.randomBytes(32).toString('hex');
       sessions.set(token, {
         user: sanitizeUser(user),
         expiresAt: Date.now() + SESSION_TTL_MS
       });
-      setSessionCookie(res, token);
+      setSessionCookie(req, res, token);
       return sendJson(res, 200, { user: sanitizeUser(user) });
     }
 
     if (pathname === '/api/auth/logout' && req.method === 'POST') {
       const cookies = parseCookies(req);
       if (cookies[SESSION_COOKIE]) sessions.delete(cookies[SESSION_COOKIE]);
-      clearSessionCookie(res);
+      clearSessionCookie(req, res);
       return sendJson(res, 200, { ok: true });
     }
 
@@ -1902,10 +1997,14 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { backups: list });
     }
 
-    // Static files
+    // Static files (strictly confined to PUBLIC_DIR)
     let filePath = pathname === '/' ? '/index.html' : pathname;
     const safePath = path.normalize(filePath).replace(/^(\.\.[/\\])+/, '');
-    const fullPath = path.join(PUBLIC_DIR, safePath);
+    const fullPath = path.resolve(PUBLIC_DIR, '.' + safePath);
+    if (!fullPath.startsWith(PUBLIC_DIR + path.sep) && fullPath !== path.join(PUBLIC_DIR, 'index.html')) {
+      res.writeHead(403, { 'Content-Type': 'text/plain' });
+      return res.end('Forbidden');
+    }
 
     if (fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
       const ext = path.extname(fullPath).toLowerCase();
@@ -1917,7 +2016,7 @@ const server = http.createServer(async (req, res) => {
     res.end('Not Found');
   } catch (err) {
     console.error(err);
-    sendJson(res, 500, { error: err.message || 'Internal server error' });
+    sendJson(res, 500, { error: 'Internal server error' });
   }
 });
 
